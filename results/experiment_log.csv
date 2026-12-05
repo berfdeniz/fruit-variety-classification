@@ -1,0 +1,8 @@
+finished_at,name,run_by,model_builder,pretrained,optimizer,lr,weight_decay,batch_size,max_epochs,epochs_run,early_stopping_patience,stopped_early,scheduler,loss,seed,color,resolution,input_size,normalization,augment,color_jitter,best_epoch,best_val_macro_f1,best_val_accuracy,train_time_s,device,n_params
+2026-12-05T16:11:54+00:00,e1_baseline_rgb_ce_s0,B,fruitcls.models.scratch:baseline_cnn,False,adamw,0.001,0.0001,64,30,8,5,True,cosine,ce,0,rgb,100,100,train_stats,True,False,3,1.0,1.0,93.7,mps,243764
+2026-12-05T16:13:37+00:00,e1_baseline_rgb_weighted_ce_s0,B,fruitcls.models.scratch:baseline_cnn,False,adamw,0.001,0.0001,64,30,8,5,True,cosine,weighted_ce,0,rgb,100,100,train_stats,True,False,3,1.0,1.0,99.4,mps,243764
+2026-12-05T16:15:06+00:00,e1_baseline_rgb_ce_s1,B,fruitcls.models.scratch:baseline_cnn,False,adamw,0.001,0.0001,64,30,6,5,True,cosine,ce,1,rgb,100,100,train_stats,True,False,1,1.0,1.0,75.6,mps,243764
+2026-12-05T16:16:50+00:00,e1_baseline_rgb_ce_s2,B,fruitcls.models.scratch:baseline_cnn,False,adamw,0.001,0.0001,64,30,8,5,True,cosine,ce,2,rgb,100,100,train_stats,True,False,3,1.0,1.0,100.1,mps,243764
+2026-12-05T16:20:38+00:00,e1_residual_rgb_ce_s0,B,fruitcls.models.scratch:compact_residual_cnn,False,adamw,0.001,0.0001,64,30,9,5,True,cosine,ce,0,rgb,100,100,train_stats,True,False,4,1.0,1.0,224.0,mps,270740
+2026-12-05T16:24:04+00:00,e1_residual_rgb_ce_s1,B,fruitcls.models.scratch:compact_residual_cnn,False,adamw,0.001,0.0001,64,30,8,5,True,cosine,ce,1,rgb,100,100,train_stats,True,False,3,1.0,1.0,202.8,mps,270740
+2026-12-05T16:29:16+00:00,e1_residual_rgb_ce_s2,B,fruitcls.models.scratch:compact_residual_cnn,False,adamw,0.001,0.0001,64,30,12,5,True,cosine,ce,2,rgb,100,100,train_stats,True,False,7,1.0,1.0,308.0,mps,270740
