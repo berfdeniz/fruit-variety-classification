@@ -1,0 +1,16 @@
+{
+  "name": "e4_residual_rgb_jitter_ce_s0",
+  "best_epoch": 7,
+  "best_val_macro_f1": 0.9730451295705272,
+  "best_val_accuracy": 0.9712320200125079,
+  "epochs_run": 12,
+  "stopped_early": true,
+  "train_time_s": 333.7,
+  "device": "mps",
+  "n_params": 270740,
+  "n_trainable_params": 270740,
+  "n_train": 7609,
+  "n_val": 1599,
+  "class_weights": null,
+  "torch_version": "2.15.0"
+}
