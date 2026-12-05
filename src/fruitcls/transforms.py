@@ -1,14 +1,27 @@
 import hashlib
 import json
+import random
 import tempfile
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 from torchvision import transforms
+from torchvision.transforms import functional as F
 
 IMAGENET_MEAN = (0.485, 0.456, 0.406)
 IMAGENET_STD = (0.229, 0.224, 0.225)
+E4_SHIFT_SEED = 42
+
+
+def e4_color_shift(image):
+    generator = random.Random(E4_SHIFT_SEED)
+    brightness = generator.uniform(0.72, 0.85)
+    saturation = generator.uniform(0.70, 0.85)
+    hue = generator.uniform(0.10, 0.15)
+    image = F.adjust_brightness(image, brightness)
+    image = F.adjust_saturation(image, saturation)
+    return F.adjust_hue(image, hue)
 
 
 def spatial_transform(image, color, resolution, input_size):
@@ -66,6 +79,7 @@ class FruitTransform:
         self.color = data_cfg.get("color", "rgb")
         self.resolution = data_cfg.get("resolution", 100)
         self.input_size = data_cfg.get("input_size", 100)
+        self.color_shift = data_cfg.get("color_shift", "none")
         if self.color not in ("rgb", "gray"):
             raise ValueError(f"Unknown color mode: {self.color!r}")
         if self.resolution not in (100, 64, 32):
@@ -73,7 +87,12 @@ class FruitTransform:
         if type(self.input_size) is not int or self.input_size <= 0:
             raise ValueError("input_size must be a positive integer")
 
+        if self.color_shift not in ("none", "e4"):
+            raise ValueError(f"Unknown color shift: {self.color_shift!r}")
+
         operations = []
+        if split in ("val", "test") and self.color_shift == "e4":
+            operations.append(transforms.Lambda(e4_color_shift))
         if split == "train" and data_cfg.get("augment", False):
             operations.extend([
                 transforms.RandomHorizontalFlip(p=0.5),

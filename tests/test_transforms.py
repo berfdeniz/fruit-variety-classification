@@ -1,4 +1,5 @@
 import json
+import random
 from types import SimpleNamespace
 
 import pytest
@@ -76,3 +77,30 @@ def test_train_augmentation_changes_rgb_image():
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(7)
         assert not torch.equal(train(image), val(image))
+
+
+@pytest.mark.parametrize("split", ["val", "test"])
+def test_e4_shift_changes_rgb_without_using_global_random_state(split):
+    image = Image.new("RGB", (100, 100), (230, 80, 20))
+    clean = FruitTransform(split, {}, None)
+    shifted = FruitTransform(split, {"color_shift": "e4"}, None)
+
+    state = random.getstate()
+    first = shifted(image)
+    assert random.getstate() == state
+    assert not torch.equal(clean(image), first)
+    assert torch.equal(first, shifted(image))
+    assert first.shape == (3, 100, 100)
+
+
+def test_e4_shift_is_ignored_during_training():
+    image = Image.new("RGB", (100, 100), (230, 80, 20))
+    clean = FruitTransform("train", {}, None)
+    shifted = FruitTransform("train", {"color_shift": "e4"}, None)
+
+    assert torch.equal(clean(image), shifted(image))
+
+
+def test_unknown_color_shift_raises():
+    with pytest.raises(ValueError, match="Unknown color shift"):
+        FruitTransform("test", {"color_shift": "unknown"}, None)
