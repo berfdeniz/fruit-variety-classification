@@ -45,6 +45,17 @@ python -m fruitcls.split
 Deterministically writes `splits/split.csv` (train / val / unused / test for every image), `splits/split_manifest.json`
 and per-class / per-video counts in `reports/split/`. Method and results: [docs/dataset_decisions.md](docs/dataset_decisions.md) (D5, D7).
 
+## Training and evaluation
+
+```bash
+python -m fruitcls.train --config configs/experiments/<name>.yaml [--set train.lr=3e-4 ...]
+python -m fruitcls.evaluate --run results/runs/<name> --split val
+python -m fruitcls.evaluate --run results/runs/<name> --split test --final
+```
+
+Defaults are in `configs/defaults.yaml`. The dataset/model contract, config keys and outputs are described in
+[docs/interface.md](docs/interface.md).
+
 ## Tests
 
 ```bash
