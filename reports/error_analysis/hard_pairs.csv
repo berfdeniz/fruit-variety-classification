@@ -1,0 +1,43 @@
+run,class_a,class_b,a_as_b,b_as_a,a_support,b_support
+e1_baseline_rgb_ce_s0,Peach 1,Nectarine 1,0,0,74,74
+e1_baseline_rgb_ce_s0,Lemon 1,Lemon Meyer 1,0,0,74,74
+e1_baseline_rgb_ce_s0,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e1_baseline_rgb_ce_s0,Apple Golden 1,Pear Williams 1,0,0,73,74
+e1_baseline_rgb_ce_s0,Cherry 1,Plum 1,0,0,74,68
+e1_baseline_rgb_ce_s0,Grape Blue 1,Plum 1,0,0,148,68
+e1_baseline_rgb_ce_s1,Peach 1,Nectarine 1,0,0,74,74
+e1_baseline_rgb_ce_s1,Lemon 1,Lemon Meyer 1,0,0,74,74
+e1_baseline_rgb_ce_s1,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e1_baseline_rgb_ce_s1,Apple Golden 1,Pear Williams 1,0,0,73,74
+e1_baseline_rgb_ce_s1,Cherry 1,Plum 1,0,0,74,68
+e1_baseline_rgb_ce_s1,Grape Blue 1,Plum 1,0,0,148,68
+e1_baseline_rgb_ce_s2,Peach 1,Nectarine 1,0,0,74,74
+e1_baseline_rgb_ce_s2,Lemon 1,Lemon Meyer 1,0,0,74,74
+e1_baseline_rgb_ce_s2,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e1_baseline_rgb_ce_s2,Apple Golden 1,Pear Williams 1,0,0,73,74
+e1_baseline_rgb_ce_s2,Cherry 1,Plum 1,0,0,74,68
+e1_baseline_rgb_ce_s2,Grape Blue 1,Plum 1,0,0,148,68
+e1_residual_rgb_ce_s0,Peach 1,Nectarine 1,0,0,74,74
+e1_residual_rgb_ce_s0,Lemon 1,Lemon Meyer 1,0,0,74,74
+e1_residual_rgb_ce_s0,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e1_residual_rgb_ce_s0,Apple Golden 1,Pear Williams 1,0,0,73,74
+e1_residual_rgb_ce_s0,Cherry 1,Plum 1,0,0,74,68
+e1_residual_rgb_ce_s0,Grape Blue 1,Plum 1,0,0,148,68
+e1_residual_rgb_ce_s1,Peach 1,Nectarine 1,0,0,74,74
+e1_residual_rgb_ce_s1,Lemon 1,Lemon Meyer 1,0,0,74,74
+e1_residual_rgb_ce_s1,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e1_residual_rgb_ce_s1,Apple Golden 1,Pear Williams 1,0,0,73,74
+e1_residual_rgb_ce_s1,Cherry 1,Plum 1,0,0,74,68
+e1_residual_rgb_ce_s1,Grape Blue 1,Plum 1,0,0,148,68
+e1_residual_rgb_ce_s2,Peach 1,Nectarine 1,0,0,74,74
+e1_residual_rgb_ce_s2,Lemon 1,Lemon Meyer 1,0,0,74,74
+e1_residual_rgb_ce_s2,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e1_residual_rgb_ce_s2,Apple Golden 1,Pear Williams 1,0,0,73,74
+e1_residual_rgb_ce_s2,Cherry 1,Plum 1,0,0,74,68
+e1_residual_rgb_ce_s2,Grape Blue 1,Plum 1,0,0,148,68
+e4_residual_rgb_jitter_ce_s0,Peach 1,Nectarine 1,2,0,74,74
+e4_residual_rgb_jitter_ce_s0,Lemon 1,Lemon Meyer 1,0,0,74,74
+e4_residual_rgb_jitter_ce_s0,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e4_residual_rgb_jitter_ce_s0,Apple Golden 1,Pear Williams 1,0,0,73,74
+e4_residual_rgb_jitter_ce_s0,Cherry 1,Plum 1,0,0,74,68
+e4_residual_rgb_jitter_ce_s0,Grape Blue 1,Plum 1,0,0,148,68
