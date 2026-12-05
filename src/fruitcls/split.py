@@ -1,19 +1,3 @@
-"""Validation split: one circular angular sector per video + per-video buffer.
-
-Approved method (docs/dataset_decisions.md, D5):
-- angle = frame index mod P for periodic videos (circular distance), plain index otherwise (linear distance);
-- per video, B_v = max(B50_RMSE, B50_corr), measured on the video's training frames (same code as the EDA);
-- validation = one contiguous angular window holding ceil(0.15 * n_train) training frames, chosen deterministically
-  as the window that loses the fewest training frames to the buffer (ties: smallest start angle);
-- training frames within angular distance <= B_v of any validation frame are marked "unused" (never deleted);
-- empirical safety net: training frames as similar to a validation frame as two consecutive frames are
-  (RGB RMSE or grayscale correlation distance <= the video's adjacent-frame median) are also marked "unused".
-Only training files are partitioned; official test files are listed with split="test" and never reassigned.
-
-Usage:  python -m fruitcls.split
-Outputs: splits/split.csv, splits/split_manifest.json, reports/split/*.csv
-"""
-
 import hashlib
 import json
 import math
@@ -34,7 +18,6 @@ SPLITS = ("train", "val", "unused", "test")
 
 
 def angular_distance(a, b, period):
-    """|a_i - b_j| in frames; circular (mod period) when period is given."""
     d = np.abs(np.asarray(a)[:, None] - np.asarray(b)[None, :])
     if period:
         d = np.minimum(d, period - d)
@@ -42,7 +25,6 @@ def angular_distance(a, b, period):
 
 
 def choose_sector(angles, period, n_val, buffer):
-    """Return (val_mask, unused_mask, info) for the window of n_val angle-consecutive frames with minimal buffer loss."""
     n = len(angles)
     order = np.lexsort((np.arange(n), angles))
     starts = range(n) if period else range(n - n_val + 1)
@@ -66,14 +48,12 @@ def rise_level(curve, level=PRIMARY_RISE):
 
 
 def nearest_val_distances(X, val, train):
-    """For each train frame: min RGB RMSE and min grayscale correlation distance to any val frame."""
     rmse = pairwise_rmse(X[train], X[val]).min(1)
     c = corr_dist(to_gray_thumb(np.vstack([X[train], X[val]])))
     return rmse, c[:train.sum(), train.sum():].min(1)
 
 
 def split_video(idx, X):
-    """Partition one video's training frames. idx: frame indices, X: 32x32 RGB thumbnails (rows)."""
     stats, curve, ccurve, _ = analyse_video(idx, X)
     period = stats["period"]
     buffer = int(max(stats["B50"], stats["B50_corr"]))
@@ -82,8 +62,6 @@ def split_video(idx, X):
     val, unused, info = choose_sector(angles, period, n_val, buffer)
     n_unused_angular = int(unused.sum())
 
-    # Empirical safety net (independent of the period estimate): a train frame that is as similar to a validation
-    # frame as two consecutive frames are (in either metric) is a near-duplicate and is also marked unused.
     adj_r, adj_c = float(curve[1]), float(ccurve[1])
     train = ~val & ~unused
     rmse, corr = nearest_val_distances(X, val, train)
@@ -105,7 +83,6 @@ def split_video(idx, X):
 
 
 def build_split(cfg=None):
-    """Deterministically build the split. Returns (per-image DataFrame, per-video DataFrame)."""
     cfg = cfg or load_dataset_config()
     df, unexpected = scan(cfg)
     if unexpected:

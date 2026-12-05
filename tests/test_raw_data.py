@@ -1,5 +1,3 @@
-"""Integrity checks for the downloaded raw data (run after `python -m fruitcls.download`)."""
-
 import re
 
 import pytest

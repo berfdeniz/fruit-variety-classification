@@ -1,7 +1,3 @@
-# Single source of truth for the dataset subset used in this project.
-# Expected counts were verified against the GitHub repository listing on 2026-12-05
-# (dataset README version 2026.10.27.0). The download step re-checks them.
-
 dataset:
   name: Fruits-360 (100x100)
   repo_url: https://github.com/fruits-360/fruits-360-100x100.git
@@ -11,7 +7,6 @@ dataset:
   test_dir: Test
   image_size: [100, 100]
 
-# family: groups visually related varieties of the same fruit (used for error analysis).
 classes:
   - {name: Apple Golden 1,        family: apple,  train: 480, test: 160}
   - {name: Apple Granny Smith 1,  family: apple,  train: 492, test: 164}

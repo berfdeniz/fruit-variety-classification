@@ -1,5 +1,3 @@
-"""Project paths and the class configuration loader."""
-
 from dataclasses import dataclass
 from pathlib import Path
 
