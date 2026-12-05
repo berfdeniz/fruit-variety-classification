@@ -1,0 +1,4 @@
+name: e1_residual
+run_by: B
+model:
+  builder: fruitcls.models.scratch:compact_residual_cnn

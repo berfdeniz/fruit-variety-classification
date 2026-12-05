@@ -1,0 +1,4 @@
+name: e1_baseline
+run_by: B
+model:
+  builder: fruitcls.models.scratch:baseline_cnn
