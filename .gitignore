@@ -11,3 +11,4 @@ checkpoints/
 .env
 claude.md
 CLAUDE.md
+*.egg-info/

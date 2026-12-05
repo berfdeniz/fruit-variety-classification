@@ -1,0 +1,21 @@
+cls,train,test,family,train_plain,train_r2_,train_r_
+Apple Golden 1,480,160,apple,234,0,246
+Apple Granny Smith 1,492,164,apple,246,0,246
+Apple Red Delicious 1,490,166,apple,245,0,245
+Pear Williams 1,490,166,pear,245,0,245
+Pear Red 1,666,222,pear,222,222,222
+Cherry 1,492,164,cherry,246,0,246
+Cherry Rainier 1,738,246,cherry,246,246,246
+Lemon 1,492,164,lemon,246,0,246
+Lemon Meyer 1,490,166,lemon,245,0,245
+Grape Blue 1,984,328,grape,492,0,492
+Grape White 1,490,166,grape,245,0,245
+Peach 1,492,164,peach,246,0,246
+Nectarine 1,492,164,peach,246,0,246
+Banana 1,490,166,banana,245,0,245
+Kiwi 1,466,156,kiwi,220,0,246
+Mango 1,490,166,mango,245,0,245
+Pineapple 1,490,166,pineapple,245,0,245
+Strawberry 1,492,164,strawberry,246,0,246
+Plum 1,447,151,plum,204,0,243
+Avocado 1,427,143,avocado,181,0,246

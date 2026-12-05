@@ -1,0 +1,376 @@
+{
+  "parameters": {
+    "thumb": 32,
+    "min_pairs": 4,
+    "period_min_lag": 150,
+    "period_ref_lag": 5,
+    "rise_levels": [
+      0.4,
+      0.5,
+      0.6
+    ],
+    "primary_rise": 0.5,
+    "bg_threshold": 235
+  },
+  "distribution": {
+    "train": {
+      "min": 427,
+      "min_class": "Avocado 1",
+      "max": 984,
+      "max_class": "Grape Blue 1",
+      "mean": 529.5,
+      "median": 490.0,
+      "std": 128.1,
+      "total": 10590,
+      "imbalance_ratio": 2.3
+    },
+    "test": {
+      "min": 143,
+      "min_class": "Avocado 1",
+      "max": 328,
+      "max_class": "Grape Blue 1",
+      "mean": 177.6,
+      "median": 165.0,
+      "std": 42.3,
+      "total": 3552,
+      "imbalance_ratio": 2.29
+    }
+  },
+  "closest_pairs_color": [
+    {
+      "a": "Nectarine 1",
+      "b": "Strawberry 1",
+      "color": 0.386,
+      "gray": 0.53
+    },
+    {
+      "a": "Peach 1",
+      "b": "Nectarine 1",
+      "color": 0.631,
+      "gray": 0.541
+    },
+    {
+      "a": "Pear Red 1",
+      "b": "Peach 1",
+      "color": 0.643,
+      "gray": 0.943
+    },
+    {
+      "a": "Pear Red 1",
+      "b": "Nectarine 1",
+      "color": 0.699,
+      "gray": 0.778
+    },
+    {
+      "a": "Lemon 1",
+      "b": "Banana 1",
+      "color": 0.72,
+      "gray": 1.125
+    },
+    {
+      "a": "Pear Williams 1",
+      "b": "Lemon 1",
+      "color": 0.887,
+      "gray": 0.859
+    },
+    {
+      "a": "Peach 1",
+      "b": "Strawberry 1",
+      "color": 0.915,
+      "gray": 1.18
+    },
+    {
+      "a": "Apple Golden 1",
+      "b": "Lemon 1",
+      "color": 0.961,
+      "gray": 1.151
+    },
+    {
+      "a": "Apple Red Delicious 1",
+      "b": "Plum 1",
+      "color": 0.993,
+      "gray": 1.974
+    },
+    {
+      "a": "Cherry Rainier 1",
+      "b": "Nectarine 1",
+      "color": 1.007,
+      "gray": 0.845
+    }
+  ],
+  "closest_pairs_gray": [
+    {
+      "a": "Peach 1",
+      "b": "Mango 1",
+      "color": 1.879,
+      "gray": 0.265
+    },
+    {
+      "a": "Apple Golden 1",
+      "b": "Pear Williams 1",
+      "color": 1.291,
+      "gray": 0.39
+    },
+    {
+      "a": "Nectarine 1",
+      "b": "Avocado 1",
+      "color": 1.976,
+      "gray": 0.517
+    },
+    {
+      "a": "Plum 1",
+      "b": "Avocado 1",
+      "color": 2.435,
+      "gray": 0.52
+    },
+    {
+      "a": "Nectarine 1",
+      "b": "Strawberry 1",
+      "color": 0.386,
+      "gray": 0.53
+    },
+    {
+      "a": "Cherry Rainier 1",
+      "b": "Peach 1",
+      "color": 1.084,
+      "gray": 0.534
+    },
+    {
+      "a": "Peach 1",
+      "b": "Nectarine 1",
+      "color": 0.631,
+      "gray": 0.541
+    },
+    {
+      "a": "Apple Granny Smith 1",
+      "b": "Lemon 1",
+      "color": 1.703,
+      "gray": 0.571
+    },
+    {
+      "a": "Cherry Rainier 1",
+      "b": "Banana 1",
+      "color": 1.503,
+      "gray": 0.611
+    },
+    {
+      "a": "Strawberry 1",
+      "b": "Avocado 1",
+      "color": 2.374,
+      "gray": 0.652
+    }
+  ],
+  "largest_gray_drop": [
+    {
+      "a": "Apple Granny Smith 1",
+      "b": "Lemon Meyer 1",
+      "color": 7.319,
+      "gray": 1.862
+    },
+    {
+      "a": "Apple Golden 1",
+      "b": "Lemon Meyer 1",
+      "color": 6.475,
+      "gray": 1.806
+    },
+    {
+      "a": "Lemon Meyer 1",
+      "b": "Grape White 1",
+      "color": 4.672,
+      "gray": 0.989
+    },
+    {
+      "a": "Apple Golden 1",
+      "b": "Kiwi 1",
+      "color": 4.636,
+      "gray": 1.402
+    },
+    {
+      "a": "Pear Williams 1",
+      "b": "Lemon Meyer 1",
+      "color": 3.941,
+      "gray": 1.139
+    },
+    {
+      "a": "Lemon Meyer 1",
+      "b": "Avocado 1",
+      "color": 5.432,
+      "gray": 2.886
+    },
+    {
+      "a": "Apple Granny Smith 1",
+      "b": "Kiwi 1",
+      "color": 4.784,
+      "gray": 2.26
+    },
+    {
+      "a": "Lemon Meyer 1",
+      "b": "Kiwi 1",
+      "color": 4.984,
+      "gray": 2.622
+    }
+  ],
+  "integrity": {
+    "n_files": 14142,
+    "unexpected_files": [],
+    "corrupted_or_wrong_format": [],
+    "exact_duplicate_groups": [],
+    "perceptual": {
+      "threshold_rmse": 0.0172,
+      "cross_class_pairs_le_threshold": 0,
+      "cross_class_min_rmse": 0.0911,
+      "cross_class_closest": [
+        "Apple Golden 1/167_100.jpg",
+        "Lemon 1/r_229_100.jpg"
+      ],
+      "test_nn_le_threshold": 486,
+      "test_nn_le_2x_threshold": 1114,
+      "test_nn_median": 0.0527,
+      "test_count": 3552
+    }
+  },
+  "videos": {
+    "n_videos": 42,
+    "periodic": 32,
+    "period_min": 279.0,
+    "period_max": 319.0,
+    "period_median": 305.0,
+    "non_periodic": [
+      "Pear Red 1 [plain]",
+      "Pear Red 1 [r2_]",
+      "Pear Red 1 [r_]",
+      "Lemon 1 [r_]",
+      "Lemon Meyer 1 [r_]",
+      "Grape Blue 1 [plain]",
+      "Grape Blue 1 [r_]",
+      "Kiwi 1 [plain]",
+      "Plum 1 [plain]",
+      "Avocado 1 [plain]"
+    ],
+    "multi_turn": []
+  },
+  "buffer": {
+    "B40": {
+      "min": 4,
+      "median": 14.0,
+      "p90": 22.9,
+      "max": 35,
+      "max_video": "Lemon 1 plain",
+      "missing": 0
+    },
+    "B50": {
+      "min": 5,
+      "median": 19.5,
+      "p90": 32.8,
+      "max": 49,
+      "max_video": "Lemon 1 plain",
+      "missing": 0
+    },
+    "B60": {
+      "min": 6,
+      "median": 26.5,
+      "p90": 41.0,
+      "max": 71,
+      "max_video": "Lemon 1 plain",
+      "missing": 0
+    },
+    "candidates": [
+      {
+        "B": 5,
+        "videos_covered": 1,
+        "videos_total": 42,
+        "buffer_frames_one_side": 210,
+        "median_loss_one_side": 0.02,
+        "max_loss_one_side": 0.028
+      },
+      {
+        "B": 10,
+        "videos_covered": 1,
+        "videos_total": 42,
+        "buffer_frames_one_side": 420,
+        "median_loss_one_side": 0.041,
+        "max_loss_one_side": 0.055
+      },
+      {
+        "B": 15,
+        "videos_covered": 9,
+        "videos_total": 42,
+        "buffer_frames_one_side": 630,
+        "median_loss_one_side": 0.061,
+        "max_loss_one_side": 0.083
+      },
+      {
+        "B": 20,
+        "videos_covered": 24,
+        "videos_total": 42,
+        "buffer_frames_one_side": 840,
+        "median_loss_one_side": 0.082,
+        "max_loss_one_side": 0.11
+      },
+      {
+        "B": 25,
+        "videos_covered": 30,
+        "videos_total": 42,
+        "buffer_frames_one_side": 1050,
+        "median_loss_one_side": 0.102,
+        "max_loss_one_side": 0.138
+      },
+      {
+        "B": 30,
+        "videos_covered": 36,
+        "videos_total": 42,
+        "buffer_frames_one_side": 1260,
+        "median_loss_one_side": 0.122,
+        "max_loss_one_side": 0.166
+      },
+      {
+        "B": 35,
+        "videos_covered": 39,
+        "videos_total": 42,
+        "buffer_frames_one_side": 1470,
+        "median_loss_one_side": 0.143,
+        "max_loss_one_side": 0.193
+      },
+      {
+        "B": 40,
+        "videos_covered": 41,
+        "videos_total": 42,
+        "buffer_frames_one_side": 1680,
+        "median_loss_one_side": 0.163,
+        "max_loss_one_side": 0.221
+      },
+      {
+        "B": 45,
+        "videos_covered": 41,
+        "videos_total": 42,
+        "buffer_frames_one_side": 1890,
+        "median_loss_one_side": 0.184,
+        "max_loss_one_side": 0.249
+      },
+      {
+        "B": 50,
+        "videos_covered": 42,
+        "videos_total": 42,
+        "buffer_frames_one_side": 2100,
+        "median_loss_one_side": 0.204,
+        "max_loss_one_side": 0.276
+      },
+      {
+        "B": 55,
+        "videos_covered": 42,
+        "videos_total": 42,
+        "buffer_frames_one_side": 2310,
+        "median_loss_one_side": 0.224,
+        "max_loss_one_side": 0.304
+      },
+      {
+        "B": 60,
+        "videos_covered": 42,
+        "videos_total": 42,
+        "buffer_frames_one_side": 2520,
+        "median_loss_one_side": 0.245,
+        "max_loss_one_side": 0.331
+      }
+    ]
+  }
+}
