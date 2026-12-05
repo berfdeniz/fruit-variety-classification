@@ -1,0 +1,23 @@
+{
+  "method": "circular angular sector + per-video buffer B_v = max(B50_RMSE, B50_corr) + empirical near-duplicate exclusion (<= adjacent-frame distance)",
+  "dataset_commit": "bed1c24ee70de1569272de3882fbde88211c08b5",
+  "val_fraction": 0.15,
+  "rise_level": 0.5,
+  "totals": {
+    "train": 7609,
+    "val": 1599,
+    "unused": 1382,
+    "test": 3552
+  },
+  "train_folder_total": 10590,
+  "shares": {
+    "train": 0.7185,
+    "val": 0.151,
+    "unused": 0.1305
+  },
+  "n_videos": 42,
+  "periodic_videos": 32,
+  "unused_angular": 1353,
+  "unused_empirical": 29,
+  "split_csv_sha256": "35dfc756ad38aae9a9030b295dc80a2839bb8ae59edf3a64908d0876f5a53260"
+}

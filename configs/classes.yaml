@@ -1,0 +1,35 @@
+# Single source of truth for the dataset subset used in this project.
+# Expected counts were verified against the GitHub repository listing on 2026-12-05
+# (dataset README version 2026.10.27.0). The download step re-checks them.
+
+dataset:
+  name: Fruits-360 (100x100)
+  repo_url: https://github.com/fruits-360/fruits-360-100x100.git
+  branch: main
+  local_dir: data/raw/fruits-360-100x100
+  train_dir: Training
+  test_dir: Test
+  image_size: [100, 100]
+
+# family: groups visually related varieties of the same fruit (used for error analysis).
+classes:
+  - {name: Apple Golden 1,        family: apple,  train: 480, test: 160}
+  - {name: Apple Granny Smith 1,  family: apple,  train: 492, test: 164}
+  - {name: Apple Red Delicious 1, family: apple,  train: 490, test: 166}
+  - {name: Pear Williams 1,       family: pear,   train: 490, test: 166}
+  - {name: Pear Red 1,            family: pear,   train: 666, test: 222}
+  - {name: Cherry 1,              family: cherry, train: 492, test: 164}
+  - {name: Cherry Rainier 1,      family: cherry, train: 738, test: 246}
+  - {name: Lemon 1,               family: lemon,  train: 492, test: 164}
+  - {name: Lemon Meyer 1,         family: lemon,  train: 490, test: 166}
+  - {name: Grape Blue 1,          family: grape,  train: 984, test: 328}
+  - {name: Grape White 1,         family: grape,  train: 490, test: 166}
+  - {name: Peach 1,               family: peach,  train: 492, test: 164}
+  - {name: Nectarine 1,           family: peach,  train: 492, test: 164}
+  - {name: Banana 1,              family: banana,     train: 490, test: 166}
+  - {name: Kiwi 1,                family: kiwi,       train: 466, test: 156}
+  - {name: Mango 1,               family: mango,      train: 490, test: 166}
+  - {name: Pineapple 1,           family: pineapple,  train: 490, test: 166}
+  - {name: Strawberry 1,          family: strawberry, train: 492, test: 164}
+  - {name: Plum 1,                family: plum,       train: 447, test: 151}
+  - {name: Avocado 1,             family: avocado,    train: 427, test: 143}
