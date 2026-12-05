@@ -1,0 +1,34 @@
+seed: 0
+device: auto
+run_by: ""
+
+paths:
+  runs_dir: results/runs
+  log_file: results/experiment_log.csv
+  test_log_file: results/test_evaluations.csv
+
+data:
+  builder: fruitcls.data:build_dataset
+  color: rgb
+  resolution: 100
+  input_size: 100
+  normalization: train_stats
+  augment: true
+  color_jitter: false
+  color_shift: none
+
+model:
+  builder: null
+  pretrained: false
+  kwargs: {}
+
+train:
+  epochs: 30
+  batch_size: 64
+  optimizer: adamw
+  lr: 0.001
+  weight_decay: 0.0001
+  scheduler: cosine
+  early_stopping_patience: 5
+  loss: ce
+  num_workers: 0

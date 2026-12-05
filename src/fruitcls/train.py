@@ -1,0 +1,338 @@
+import argparse
+import copy
+import csv
+import importlib
+import json
+import random
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import torch
+import yaml
+from sklearn.metrics import f1_score
+from torch import nn
+from torch.utils.data import DataLoader
+
+from fruitcls.config import PROJECT_ROOT, load_dataset_config
+
+DEFAULTS = PROJECT_ROOT / "configs" / "defaults.yaml"
+TRAINING_SPLITS = ("train", "val")
+LOG_FIELDS = [
+    "finished_at", "name", "run_by", "model_builder", "pretrained", "optimizer", "lr", "weight_decay",
+    "batch_size", "max_epochs", "epochs_run", "early_stopping_patience", "stopped_early", "scheduler", "loss",
+    "seed", "color", "resolution", "input_size", "normalization", "augment", "color_jitter",
+    "best_epoch", "best_val_macro_f1", "best_val_accuracy", "train_time_s", "device", "n_params",
+]
+
+
+def deep_merge(base, override):
+    out = copy.deepcopy(base)
+    for key, value in (override or {}).items():
+        if isinstance(value, dict) and isinstance(out.get(key), dict):
+            out[key] = deep_merge(out[key], value)
+        else:
+            out[key] = value
+    return out
+
+
+def _parse_value(text):
+    value = yaml.safe_load(text)
+    if isinstance(value, str):
+        try:
+            return float(value)
+        except ValueError:
+            return value
+    return value
+
+
+def parse_overrides(items):
+    out = {}
+    for item in items or []:
+        key, sep, value = item.partition("=")
+        if not sep or not key:
+            raise ValueError(f"Override must look like section.key=value, got: {item}")
+        node = out
+        parts = key.split(".")
+        for part in parts[:-1]:
+            node = node.setdefault(part, {})
+        node[parts[-1]] = _parse_value(value)
+    return out
+
+
+def load_config(path=None, overrides=None, defaults=DEFAULTS):
+    cfg = yaml.safe_load(Path(defaults).read_text())
+    if path:
+        cfg = deep_merge(cfg, yaml.safe_load(Path(path).read_text()) or {})
+    cfg = deep_merge(cfg, overrides)
+    if not cfg.get("name"):
+        raise ValueError("Config must define a non-empty 'name'")
+    if not cfg["model"].get("builder"):
+        raise ValueError("Config must define model.builder as 'module:function'")
+    if "class_names" not in cfg:
+        cfg["class_names"] = load_dataset_config().class_names
+    cfg.setdefault("num_classes", len(cfg["class_names"]))
+    if cfg["num_classes"] != len(cfg["class_names"]):
+        raise ValueError("num_classes does not match class_names")
+    return cfg
+
+
+def resolve(spec):
+    if callable(spec):
+        return spec
+    module, sep, attr = str(spec).partition(":")
+    if not sep:
+        raise ValueError(f"Builder must look like 'package.module:function', got: {spec}")
+    return getattr(importlib.import_module(module), attr)
+
+
+def spec_name(spec):
+    if callable(spec):
+        return f"{spec.__module__}:{spec.__qualname__}"
+    return spec
+
+
+def serializable(cfg):
+    if isinstance(cfg, dict):
+        return {k: serializable(v) for k, v in cfg.items()}
+    if isinstance(cfg, (list, tuple)):
+        return [serializable(v) for v in cfg]
+    if callable(cfg):
+        return spec_name(cfg)
+    return cfg
+
+
+def project_path(path):
+    path = Path(path)
+    return path if path.is_absolute() else PROJECT_ROOT / path
+
+
+def select_device(name):
+    if name == "auto":
+        return torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+    return torch.device(name)
+
+
+def set_seed(seed):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+
+
+def build_dataset(cfg, split):
+    if split not in TRAINING_SPLITS + ("test",):
+        raise ValueError(f"Unknown split: {split}")
+    dataset = resolve(cfg["data"]["builder"])(split, cfg["data"])
+    if not hasattr(dataset, "targets"):
+        raise TypeError("Dataset must expose a 'targets' sequence of integer labels")
+    return dataset
+
+
+def build_model(cfg):
+    return resolve(cfg["model"]["builder"])(cfg["num_classes"], **(cfg["model"].get("kwargs") or {}))
+
+
+def make_loader(dataset, cfg, shuffle):
+    generator = torch.Generator().manual_seed(cfg["seed"])
+    return DataLoader(dataset, batch_size=cfg["train"]["batch_size"], shuffle=shuffle,
+                      num_workers=cfg["train"]["num_workers"], generator=generator)
+
+
+def compute_class_weights(targets, num_classes):
+    counts = np.bincount(np.asarray(targets, dtype=int), minlength=num_classes)
+    if len(counts) != num_classes or (counts == 0).any():
+        raise ValueError(f"Every class needs at least one training image, counts: {counts.tolist()}")
+    return torch.tensor(len(targets) / (num_classes * counts), dtype=torch.float32)
+
+
+def build_loss(cfg, train_targets):
+    kind = cfg["train"]["loss"]
+    if kind == "ce":
+        return nn.CrossEntropyLoss(), None
+    if kind == "weighted_ce":
+        weights = compute_class_weights(train_targets, cfg["num_classes"])
+        return nn.CrossEntropyLoss(weight=weights), weights
+    raise ValueError(f"Unknown loss: {kind}")
+
+
+def build_optimizer(cfg, model):
+    params = [p for p in model.parameters() if p.requires_grad]
+    if cfg["train"]["optimizer"] == "adamw":
+        return torch.optim.AdamW(params, lr=cfg["train"]["lr"], weight_decay=cfg["train"]["weight_decay"])
+    raise ValueError(f"Unknown optimizer: {cfg['train']['optimizer']}")
+
+
+def build_scheduler(cfg, optimizer):
+    kind = cfg["train"]["scheduler"]
+    if kind == "cosine":
+        return torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=cfg["train"]["epochs"])
+    if kind in (None, "none"):
+        return None
+    raise ValueError(f"Unknown scheduler: {kind}")
+
+
+def run_epoch(model, loader, loss_fn, device, optimizer=None):
+    training = optimizer is not None
+    model.train(training)
+    total, n = 0.0, 0
+    targets, preds = [], []
+    with torch.set_grad_enabled(training):
+        for x, y in loader:
+            x, y = x.to(device), torch.as_tensor(y).to(device)
+            logits = model(x)
+            loss = loss_fn(logits, y)
+            if training:
+                optimizer.zero_grad()
+                loss.backward()
+                optimizer.step()
+            total += loss.item() * len(y)
+            n += len(y)
+            targets.append(y.cpu())
+            preds.append(logits.argmax(1).cpu())
+    return total / n, torch.cat(targets).numpy(), torch.cat(preds).numpy()
+
+
+def predict(model, loader, device):
+    model.eval()
+    targets, preds = [], []
+    with torch.no_grad():
+        for x, y in loader:
+            preds.append(model(x.to(device)).argmax(1).cpu())
+            targets.append(torch.as_tensor(y))
+    return torch.cat(targets).numpy(), torch.cat(preds).numpy()
+
+
+def summarize(targets, preds, num_classes):
+    return dict(accuracy=float((targets == preds).mean()),
+                macro_f1=float(f1_score(targets, preds, labels=list(range(num_classes)),
+                                        average="macro", zero_division=0)))
+
+
+def check_output_shape(model, dataset, cfg, device):
+    x, _ = dataset[0]
+    with torch.no_grad():
+        out = model.eval()(x.unsqueeze(0).to(device))
+    if tuple(out.shape) != (1, cfg["num_classes"]):
+        raise ValueError(f"Model output shape {tuple(out.shape)} != (1, {cfg['num_classes']})")
+
+
+def plot_curves(history, path):
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4))
+    axes[0].plot(history.epoch, history.train_loss, label="train")
+    axes[0].plot(history.epoch, history.val_loss, label="val")
+    axes[0].set_xlabel("epoch")
+    axes[0].set_ylabel("loss")
+    axes[0].legend()
+    axes[1].plot(history.epoch, history.train_macro_f1, label="train")
+    axes[1].plot(history.epoch, history.val_macro_f1, label="val")
+    axes[1].set_xlabel("epoch")
+    axes[1].set_ylabel("macro-F1")
+    axes[1].legend()
+    fig.tight_layout()
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
+
+
+def append_csv(path, fields, row):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    new = not path.exists()
+    with path.open("a", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fields)
+        if new:
+            writer.writeheader()
+        writer.writerow({k: row.get(k, "") for k in fields})
+
+
+def train(cfg):
+    set_seed(cfg["seed"])
+    device = select_device(cfg["device"])
+    run_dir = project_path(cfg["paths"]["runs_dir"]) / cfg["name"]
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "config.yaml").write_text(yaml.safe_dump(serializable(cfg), sort_keys=False))
+
+    train_ds, val_ds = build_dataset(cfg, "train"), build_dataset(cfg, "val")
+    model = build_model(cfg).to(device)
+    check_output_shape(model, val_ds, cfg, device)
+    loss_fn, class_weights = build_loss(cfg, train_ds.targets)
+    loss_fn = loss_fn.to(device)
+    optimizer = build_optimizer(cfg, model)
+    scheduler = build_scheduler(cfg, optimizer)
+    train_loader, val_loader = make_loader(train_ds, cfg, True), make_loader(val_ds, cfg, False)
+
+    history, best, since_best = [], None, 0
+    start = time.time()
+    for epoch in range(1, cfg["train"]["epochs"] + 1):
+        t0 = time.time()
+        lr = optimizer.param_groups[0]["lr"]
+        tr_loss, tr_y, tr_p = run_epoch(model, train_loader, loss_fn, device, optimizer)
+        va_loss, va_y, va_p = run_epoch(model, val_loader, loss_fn, device)
+        if scheduler:
+            scheduler.step()
+        tr, va = summarize(tr_y, tr_p, cfg["num_classes"]), summarize(va_y, va_p, cfg["num_classes"])
+        history.append(dict(epoch=epoch, lr=lr, train_loss=tr_loss, train_accuracy=tr["accuracy"],
+                            train_macro_f1=tr["macro_f1"], val_loss=va_loss, val_accuracy=va["accuracy"],
+                            val_macro_f1=va["macro_f1"], epoch_time_s=round(time.time() - t0, 2)))
+        print(f"epoch {epoch:3d}  train loss {tr_loss:.4f}  val loss {va_loss:.4f}  "
+              f"val acc {va['accuracy']:.4f}  val macro-F1 {va['macro_f1']:.4f}")
+        if best is None or va["macro_f1"] > best["val_macro_f1"]:
+            best = dict(epoch=epoch, val_macro_f1=va["macro_f1"], val_accuracy=va["accuracy"])
+            torch.save(dict(model_state={k: v.cpu() for k, v in model.state_dict().items()},
+                            epoch=epoch, val_macro_f1=va["macro_f1"]), run_dir / "best.pt")
+            since_best = 0
+        else:
+            since_best += 1
+            if since_best >= cfg["train"]["early_stopping_patience"]:
+                break
+    train_time = round(time.time() - start, 1)
+
+    history = pd.DataFrame(history)
+    history.to_csv(run_dir / "history.csv", index=False)
+    plot_curves(history, run_dir / "curves.png")
+    n_params = sum(p.numel() for p in model.parameters())
+    metrics = dict(
+        name=cfg["name"], best_epoch=best["epoch"], best_val_macro_f1=best["val_macro_f1"],
+        best_val_accuracy=best["val_accuracy"], epochs_run=len(history),
+        stopped_early=len(history) < cfg["train"]["epochs"], train_time_s=train_time, device=str(device),
+        n_params=n_params, n_trainable_params=sum(p.numel() for p in model.parameters() if p.requires_grad),
+        n_train=len(train_ds), n_val=len(val_ds),
+        class_weights=class_weights.tolist() if class_weights is not None else None,
+        torch_version=torch.__version__)
+    (run_dir / "metrics.json").write_text(json.dumps(metrics, indent=2))
+
+    data, tr_cfg = cfg["data"], cfg["train"]
+    append_csv(project_path(cfg["paths"]["log_file"]), LOG_FIELDS, dict(
+        finished_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), name=cfg["name"],
+        run_by=cfg.get("run_by", ""), model_builder=spec_name(cfg["model"]["builder"]),
+        pretrained=cfg["model"].get("pretrained"), optimizer=tr_cfg["optimizer"], lr=tr_cfg["lr"],
+        weight_decay=tr_cfg["weight_decay"], batch_size=tr_cfg["batch_size"], max_epochs=tr_cfg["epochs"],
+        epochs_run=metrics["epochs_run"], early_stopping_patience=tr_cfg["early_stopping_patience"],
+        stopped_early=metrics["stopped_early"], scheduler=tr_cfg["scheduler"], loss=tr_cfg["loss"],
+        seed=cfg["seed"], color=data.get("color"), resolution=data.get("resolution"),
+        input_size=data.get("input_size"), normalization=data.get("normalization"), augment=data.get("augment"),
+        color_jitter=data.get("color_jitter"), best_epoch=best["epoch"],
+        best_val_macro_f1=round(best["val_macro_f1"], 4), best_val_accuracy=round(best["val_accuracy"], 4),
+        train_time_s=train_time, device=str(device), n_params=n_params))
+    return run_dir, metrics
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Train a model on the train split, select on val macro-F1.")
+    parser.add_argument("--config", required=True)
+    parser.add_argument("--set", nargs="*", default=[], metavar="section.key=value")
+    args = parser.parse_args(argv)
+    cfg = load_config(args.config, parse_overrides(args.set))
+    run_dir, metrics = train(cfg)
+    print(json.dumps(metrics, indent=2))
+    print(f"Run directory: {run_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

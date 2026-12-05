@@ -70,7 +70,7 @@ Seeds: 3 for scratch models, 1 for pretrained models (more if time allows).
 |---|---|
 | Environment, repo structure ✅ | Validation split, leakage tests, `dataset_decisions.md` (done by A at the team's request ✅) |
 | Download 20 classes ✅, EDA (incl. period/buffer analysis) ✅ | Transforms (normalization, grayscale, low-res, ColorJitter) |
-| `train.py`, `evaluate.py` | Baseline CNN + compact residual CNN, E1 (incl. CE vs weighted CE) |
+| `train.py`, `evaluate.py`, shared interface ✅ | Baseline CNN + compact residual CNN, E1 (incl. CE vs weighted CE) |
 | Pretrained models + transfer learning, E1 | E4 color augmentation |
 | E2 grayscale, E3 resolution | Similar-variety error analysis |
 | Comparison tables and figures | |
@@ -82,7 +82,7 @@ Seeds: 3 for scratch models, 1 for pretrained models (more if time allows).
 2. ✅ EDA (`docs/eda_report.md`, `reports/figures/`), validation recommendation approved
 3. ✅ Validation split + automated leakage tests + `dataset_decisions.md` D7
 4. ⏳ Data pipeline and transforms, visual check of processed samples
-5. ⏳ Training loop smoke test on a tiny subset
+5. 🔄 Shared interface (`docs/interface.md`), `train.py`, `evaluate.py` ✅ (tested on synthetic data); smoke test on real data waits for B1–B2
 6. ⏳ Baseline CNN (CE vs weighted CE), residual CNN
 7. ⏳ Pretrained models (E1)
 8. ⏳ E2, E3, E4
