@@ -1,9 +1,3 @@
-"""Download only the selected 20 class folders of Fruits-360 (100x100) via git sparse checkout.
-
-The original Training/ and Test/ folder layout and file contents are kept unchanged.
-Usage:  python -m fruitcls.download
-"""
-
 import json
 import subprocess
 import sys
@@ -24,7 +18,6 @@ def sparse_paths(cfg: DatasetConfig) -> list[str]:
 
 
 def fetch(cfg: DatasetConfig) -> str:
-    """Clone (or update) the sparse checkout and return the dataset commit SHA."""
     repo = cfg.local_dir
     if not (repo / ".git").exists():
         repo.parent.mkdir(parents=True, exist_ok=True)

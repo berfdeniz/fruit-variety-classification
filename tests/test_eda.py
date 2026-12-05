@@ -1,5 +1,3 @@
-"""Unit tests for the EDA helpers on synthetic data with a known rotation period."""
-
 import numpy as np
 import pytest
 
@@ -7,7 +5,6 @@ from fruitcls.eda import analyse_video, corr_dist, pairwise_rmse, rise_lag
 
 
 def synthetic_video(period, n_frames, dim=3 * 32 * 32, seed=0):
-    """Frames on a smooth closed loop: frame i and frame i + period are identical."""
     rng = np.random.default_rng(seed)
     a, b = rng.normal(size=(2, dim)).astype(np.float32)
     t = 2 * np.pi * np.arange(n_frames) / period

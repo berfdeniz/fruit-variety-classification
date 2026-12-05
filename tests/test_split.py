@@ -1,9 +1,3 @@
-"""Validation-split checks.
-
-Unit tests use synthetic data. Data tests read splits/split.csv and recompute every rule independently of the
-split code (angles, circular distances, near-duplicate distances), then rebuild the split to check determinism.
-"""
-
 import hashlib
 import json
 import subprocess
@@ -19,15 +13,12 @@ from fruitcls.split import MANIFEST, SPLIT_CSV, STATS_DIR, angular_distance, bui
 CFG = load_dataset_config()
 
 
-# ----------------------------------------------------------------------------- unit tests (synthetic)
-
 def test_angular_distance_wraps_only_when_periodic():
     assert angular_distance([2], [98], 100)[0, 0] == 4
     assert angular_distance([2], [98], None)[0, 0] == 96
 
 
 def _neighbours_ok(angles, period, val, unused, buffer):
-    """Every non-val frame within `buffer` of a val frame must be unused; no train frame within buffer."""
     train = ~val & ~unused
     d_train = angular_distance(angles[train], angles[val], period).min(1)
     return d_train.min() > buffer
@@ -52,7 +43,6 @@ def test_circular_seam_is_buffered():
     angles = np.array([a for a in range(100) if not 10 <= a < 50])
     val, unused, _ = choose_sector(angles, 100, n_val=6, buffer=5)
     assert _neighbours_ok(angles, 100, val, unused, 5)
-    # angles 0..9 and 95..99 are circular neighbours across the seam
     assert angular_distance([0], [99], 100)[0, 0] == 1
 
 
@@ -70,8 +60,6 @@ def test_choose_sector_is_deterministic():
     b = choose_sector(angles, 300, 33, 20)
     assert (a[0] == b[0]).all() and (a[1] == b[1]).all() and a[2] == b[2]
 
-
-# ----------------------------------------------------------------------------- data tests
 
 needs_data = pytest.mark.skipif(not (CFG.local_dir.is_dir() and SPLIT_CSV.exists()),
                                 reason="raw data or splits/split.csv missing; run download and split first")
@@ -143,7 +131,6 @@ def test_angular_buffer_per_video_including_circular_seam(split, videos):
 
 @needs_data
 def test_empirical_no_near_duplicates_between_val_and_train(split, videos):
-    """Independent of the period estimate: no train frame is as similar to a val frame as consecutive frames are."""
     tr = split[split.split != "test"]
     for _, v in videos.iterrows():
         g = tr[(tr.cls == v.cls) & (tr.video == v.video)]

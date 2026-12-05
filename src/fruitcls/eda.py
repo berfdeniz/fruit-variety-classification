@@ -1,13 +1,3 @@
-"""Exploratory data analysis for the 20-class Fruits-360 subset.
-
-Read-only: the original Training/ and Test/ folders are never modified.
-Validation-design analyses (period, angular similarity, buffer) use TRAINING images only.
-Test images are used only for counts, integrity checks and documenting train-test near-duplicates.
-
-Usage:  python -m fruitcls.eda
-Outputs: reports/figures/*.png, reports/eda/*.csv, reports/eda/summary.json
-"""
-
 import collections
 import hashlib
 import json
@@ -29,13 +19,13 @@ FIG_DIR = PROJECT_ROOT / "reports" / "figures"
 TAB_DIR = PROJECT_ROOT / "reports" / "eda"
 FILENAME_RE = re.compile(r"((?:r\d?_)?)(\d+)_100\.jpg")
 
-THUMB = 32                      # thumbnail side for pixel-distance analysis
-MIN_PAIRS = 4                   # minimum frame pairs to estimate a median at a given lag
-PERIOD_MIN_LAG = 150            # a full turn cannot be shorter than this many frames
-PERIOD_REF_LAG = 5              # periodic if d(P) <= d(5): frame P apart is as similar as frames 5 apart
-RISE_LEVELS = (0.4, 0.5, 0.6)   # buffer = lag where the distance has risen this fraction from adjacent level to peak
+THUMB = 32
+MIN_PAIRS = 4
+PERIOD_MIN_LAG = 150
+PERIOD_REF_LAG = 5
+RISE_LEVELS = (0.4, 0.5, 0.6)
 PRIMARY_RISE = 0.5
-BG_THRESHOLD = 235              # pixels with all channels >= this are treated as (white) background
+BG_THRESHOLD = 235
 
 SIMILAR_GROUPS = {
     "Apples": ["Apple Golden 1", "Apple Granny Smith 1", "Apple Red Delicious 1"],
@@ -49,10 +39,7 @@ SIMILAR_GROUPS = {
 }
 
 
-# ----------------------------------------------------------------------------- loading
-
 def scan(cfg):
-    """Return a DataFrame with one row per image: split, class, video prefix, frame index, path."""
     rows, unexpected = [], []
     for split, root in (("train", cfg.train_dir), ("test", cfg.test_dir)):
         for c in cfg.class_names:
@@ -83,7 +70,6 @@ def thumb(rgb):
 
 
 def corr_dist(g):
-    """1 - Pearson correlation between rows (grayscale thumbnails); insensitive to brightness/contrast."""
     z = g - g.mean(1, keepdims=True)
     z /= np.linalg.norm(z, axis=1, keepdims=True) + 1e-8
     return 1 - z @ z.T
@@ -98,8 +84,6 @@ def to_gray_thumb(X):
     x = X.reshape(len(X), -1, 3)
     return 0.299 * x[..., 0] + 0.587 * x[..., 1] + 0.114 * x[..., 2]
 
-
-# ----------------------------------------------------------------------------- 1. distribution
 
 def class_distribution(df, cfg):
     counts = (df.groupby(["cls", "split"]).size().unstack(fill_value=0)
@@ -132,10 +116,7 @@ def class_distribution(df, cfg):
     return counts, stats
 
 
-# ----------------------------------------------------------------------------- 2. visual inspection
-
 def representative(df, cls, n_per_video=3):
-    """Evenly spaced training frames from every video of a class."""
     out = []
     sub = df[(df.split == "train") & (df.cls == cls)]
     for _, g in sub.groupby("video"):
@@ -183,7 +164,6 @@ def visual_inspection(df, cfg):
 
 
 def hand_features(rgb):
-    """Colour and grayscale descriptors of the foreground (non-white) pixels."""
     fg = ~(rgb >= BG_THRESHOLD).all(-1)
     if fg.sum() < 50:
         fg = np.ones(fg.shape, bool)
@@ -200,7 +180,6 @@ def hand_features(rgb):
 
 
 def separability(df, cfg):
-    """Pairwise class separability (centroid distance / summed spread) in colour vs grayscale feature space."""
     train = df[df.split == "train"]
     feats = {"color": {}, "gray": {}}
     for c in cfg.class_names:
@@ -239,10 +218,7 @@ def separability(df, cfg):
     return pairs
 
 
-# ----------------------------------------------------------------------------- 3. integrity
-
 def integrity(df, unexpected):
-    """Exact duplicates (MD5), decode/format check; returns 32x32 RGB thumbnails of all images."""
     md5 = df.path.map(lambda p: hashlib.md5(p.read_bytes()).hexdigest())
     exact = df.assign(md5=md5).groupby("md5").filter(lambda g: len(g) > 1)
     exact_groups = [g[["split", "cls", "video", "idx"]].to_dict("records") for _, g in exact.groupby("md5")]
@@ -263,7 +239,6 @@ def integrity(df, unexpected):
 
 
 def perceptual_duplicates(df, thumbs, threshold):
-    """Near-identical images by 32x32 RGB RMSE; threshold = measured adjacent-frame distance."""
     cls = df.cls.to_numpy()
     split = df.split.to_numpy()
     cross_nn = np.empty(len(df), dtype=np.float32)
@@ -306,8 +281,6 @@ def perceptual_duplicates(df, thumbs, threshold):
                 test_nn_median=round(float(tt.nn.median()), 4), test_count=int(len(tt)))
 
 
-# ----------------------------------------------------------------------------- 4/5. videos, period, buffer
-
 def median_by_lag(dist, lag, max_lag):
     out = np.full(max_lag + 1, np.nan)
     for lag_value in range(1, max_lag + 1):
@@ -318,7 +291,6 @@ def median_by_lag(dist, lag, max_lag):
 
 
 def rise_lag(curve, level):
-    """Smallest lag at which the curve has risen `level` of the way from lag-1 value to its peak."""
     base, peak = curve[1], np.nanmax(curve)
     target = base + level * (peak - base)
     hits = np.nonzero(curve >= target)[0]
@@ -375,7 +347,6 @@ def video_analysis(df, thumbs, cfg):
 
 
 def plot_video_sheets(df, cfg, n_frames=8):
-    """Per class: one row per video, frames at evenly spaced angles — for the physical-fruit check."""
     names = cfg.class_names
     for part in range(4):
         chunk = names[part * 5:(part + 1) * 5]
@@ -493,8 +464,6 @@ def buffer_summary(vt):
     plt.close(fig)
     return out
 
-
-# ----------------------------------------------------------------------------- main
 
 def main() -> int:
     cfg = load_dataset_config()
