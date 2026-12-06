@@ -1,0 +1,20 @@
+{
+  "name": "e2_residual_gray_ce_s0",
+  "best_epoch": 16,
+  "best_val_macro_f1": 0.9958543697969034,
+  "best_val_accuracy": 0.9956222639149468,
+  "best_val_balanced_nll": 0.027870847029888495,
+  "selection_rule": "max val macro-F1; |delta| < 0.001 is a tie, broken by lower class-balanced val NLL, then by the earlier epoch",
+  "f1_tie_tolerance": 0.001,
+  "nll_min_delta": 0.001,
+  "epochs_run": 21,
+  "stopped_early": true,
+  "train_time_s": 639.9,
+  "device": "mps",
+  "n_params": 270740,
+  "n_trainable_params": 270740,
+  "n_train": 7609,
+  "n_val": 1599,
+  "class_weights": null,
+  "torch_version": "2.15.0"
+}
