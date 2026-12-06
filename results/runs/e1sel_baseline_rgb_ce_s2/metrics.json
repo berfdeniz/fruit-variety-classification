@@ -1,0 +1,20 @@
+{
+  "name": "e1sel_baseline_rgb_ce_s2",
+  "best_epoch": 12,
+  "best_val_macro_f1": 1.0,
+  "best_val_accuracy": 1.0,
+  "best_val_balanced_nll": 0.004870892361848979,
+  "selection_rule": "max val macro-F1; |delta| < 0.001 is a tie, broken by lower class-balanced val NLL, then by the earlier epoch",
+  "f1_tie_tolerance": 0.001,
+  "nll_min_delta": 0.001,
+  "epochs_run": 14,
+  "stopped_early": true,
+  "train_time_s": 196.7,
+  "device": "mps",
+  "n_params": 243764,
+  "n_trainable_params": 243764,
+  "n_train": 7609,
+  "n_val": 1599,
+  "class_weights": null,
+  "torch_version": "2.15.0"
+}

@@ -27,6 +27,22 @@ The 20 classes and their rationale are in `docs/project_plan.md` §2. The EDA co
   standard CE for the loss decision. The B4 decision above was made under the earlier rule (first epoch reaching the
   highest val macro-F1; tie → CE) and is kept as recorded.
 - B4 baseline comparison (seed 0): standard CE validation macro-F1 1.000000; class-weighted CE validation macro-F1 1.000000. Use `ce` for subsequent experiments. Standard CE is the tie-breaker. [Experiment log](experiment_log.md).
+- **Re-run under the new rule (2026-12-06, supersedes the seed-0 B4 comparison as the basis of the decision).**
+  Baseline CNN, seeds 0/1/2, CE vs weighted CE, all other settings identical
+  (`e1sel_baseline_rgb_{ce,weighted_ce}_s{0,1,2}`). Validation only; the official test was not used.
+  - Mean validation macro-F1: CE 1.000000 ± 0.000000, weighted CE 1.000000 ± 0.000000 → difference 0 < 0.001, tie.
+  - Mean class-balanced validation NLL: CE 0.003896 ± 0.001102, weighted CE 0.004106 ± 0.001465 → CE lower.
+  - Per-seed NLL difference (weighted CE − CE): +0.000168, +0.002775, −0.002310 (mean +0.000211, std 0.002543).
+  - **Decision: `ce`**, by the predefined rule. This confirms the earlier choice; the loss used by E1 and E4 runs is
+    unchanged.
+  - **No statistical or practical superiority of CE over weighted CE is claimed.** The two methods show no
+    distinguishable advantage on the current validation set.
+  - **Limitation:** the evidence does not show that CE is better. The mean NLL gap is about 12× smaller than the
+    seed-to-seed spread of the paired differences, and the sign changes between seeds (CE lower in 2 of 3). The two
+    losses are indistinguishable on this validation set, which is expected with a mild 2.3× imbalance. The decision
+    therefore rests on the rule (and on CE being the simpler default), not on a measured advantage.
+  - A single-seed check on the old-rule checkpoints (epoch 3) had favoured weighted CE (NLL 0.0228 vs 0.0295); with
+    the new checkpoint rule and three seeds that gap disappeared.
 
 ## D4. Test set usage
 - The official test is used only for final evaluation.
