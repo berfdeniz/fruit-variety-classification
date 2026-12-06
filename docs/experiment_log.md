@@ -59,3 +59,24 @@ B4 referans ayarlarıyla aynı seed, mimari, optimizer, learning rate, batch siz
 | Compact Residual CNN | 1.000000 ± 0.000000 | 0.991015 ± 0.015562 | 1.000000 ± 0.000000 | 0.990411 ± 0.016609 |
 
 Tablo üç seed için ortalama ve örnek standart sapmasını gösterir. Bunlar temiz validation sonuçlarıdır. EfficientNetB0 koşuları ve nihai test değerlendirmesi için [E4 protokolü ve durum](e4_color_augmentation.md).
+
+## E1 loss seçimi — yeni checkpoint kuralıyla tekrar
+
+Amaç: CE / class-weighted CE kararını onaylanan seçim kuralıyla, üç seed üzerinden yeniden vermek. Koşuları A yürüttü. Baseline CNN, ağırlıklar sıfırdan, AdamW, learning rate 0,001, weight decay 0,0001, batch size 64, cosine scheduler, en fazla 30 epoch, RGB 100×100, train mean/std, geometrik augmentation açık, ColorJitter kapalı. Aynı seed'deki iki koşu arasında yalnızca `train.loss` değişti. Checkpoint: val macro-F1, 0,001 altı farkta sınıf dengeli val NLL, sonra erken epoch. Durdurma: patience 5, `nll_min_delta` 0,001. Resmî test kullanılmadı. Önceki B4 koşuları korunmuştur.
+
+| Seed | Loss | Seçilen / toplam epoch | Val macro-F1 | Val accuracy | Sınıf dengeli val NLL | Süre (s) | Cihaz | Eğriler |
+|---:|---|---:|---:|---:|---:|---:|---|---|
+| 0 | `ce` | 10 / 15 | 1.000000 | 1.000000 | 0.004115 | 192.5 | mps | [Eğriler](../results/runs/e1sel_baseline_rgb_ce_s0/curves.png) |
+| 0 | `weighted_ce` | 10 / 15 | 1.000000 | 1.000000 | 0.004283 | 188.4 | mps | [Eğriler](../results/runs/e1sel_baseline_rgb_weighted_ce_s0/curves.png) |
+| 1 | `ce` | 17 / 19 | 1.000000 | 1.000000 | 0.002700 | 237.5 | mps | [Eğriler](../results/runs/e1sel_baseline_rgb_ce_s1/curves.png) |
+| 1 | `weighted_ce` | 13 / 13 | 1.000000 | 1.000000 | 0.005475 | 175.1 | mps | [Eğriler](../results/runs/e1sel_baseline_rgb_weighted_ce_s1/curves.png) |
+| 2 | `ce` | 12 / 14 | 1.000000 | 1.000000 | 0.004871 | 196.7 | mps | [Eğriler](../results/runs/e1sel_baseline_rgb_ce_s2/curves.png) |
+| 2 | `weighted_ce` | 19 / 20 | 1.000000 | 1.000000 | 0.002561 | 268.6 | mps | [Eğriler](../results/runs/e1sel_baseline_rgb_weighted_ce_s2/curves.png) |
+
+| Loss | Val macro-F1 ortalama ± örnek std | Sınıf dengeli val NLL ortalama ± örnek std |
+|---|---:|---:|
+| `ce` | 1.000000 ± 0.000000 | 0.003896 ± 0.001102 |
+| `weighted_ce` | 1.000000 ± 0.000000 | 0.004106 ± 0.001465 |
+
+Kural sonucu `ce`. Seed bazında NLL farkı (weighted − CE) +0,000168, +0,002775, −0,002310; fark seed oynamasının içinde kalıyor. İki yöntem mevcut validation setinde ayırt edilebilir bir üstünlük göstermiyor; CE'nin istatistiksel veya pratik olarak üstün olduğu iddia edilmez. CE, önceden belirlenen kural gereği seçildi. Karar ve sınırlılık: `dataset_decisions.md` D3.
+
