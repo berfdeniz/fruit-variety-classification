@@ -1,0 +1,49 @@
+{
+  "run": "e1sel_baseline_rgb_ce_s2",
+  "split": "val",
+  "tag": "gray_graystats",
+  "checkpoint_epoch": 12,
+  "n": 1599,
+  "accuracy": 0.13946216385240776,
+  "macro_f1": 0.05493395392346893,
+  "balanced_nll": 6.544021515271486,
+  "nll_prob_eps": 1e-12,
+  "training_condition": {
+    "color": "rgb",
+    "resolution": 100,
+    "input_size": 100,
+    "color_shift": "none"
+  },
+  "evaluated_condition": {
+    "color": "gray",
+    "resolution": 100,
+    "input_size": 100,
+    "color_shift": "none"
+  },
+  "cross_condition": true,
+  "overrides": {
+    "data": {
+      "color": "gray"
+    }
+  },
+  "normalization": {
+    "kind": "train_stats",
+    "stats_source": "evaluated",
+    "diagnostic": true,
+    "stats_condition": {
+      "color": "gray",
+      "resolution": 100,
+      "input_size": 100
+    },
+    "mean": [
+      0.5680377280258831,
+      0.5680377280258831,
+      0.5680377280258831
+    ],
+    "std": [
+      0.3441032842238965,
+      0.3441032842238965,
+      0.3441032842238965
+    ]
+  }
+}

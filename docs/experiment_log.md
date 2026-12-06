@@ -143,7 +143,34 @@ Altı RGB referans checkpoint'i (`e1sel_<model>_rgb_ce_s<seed>`) yeniden eğitil
 
 RGB modeller gri girdide çöktü: macro-F1 0,17–0,20 (rastgele tahmin 0,05). NLL, eşit olasılıklı tahminin değerinden (ln 20 ≈ 3,0) yüksek; modeller yanlış sınıflara yüksek olasılık veriyor. Hatalar birkaç sınıfta toplanıyor: baseline'da Cherry 1, Peach 1, Nectarine 1 ve Mango 1 val görüntülerinin tamamı her seed'de Grape Blue 1 olarak tahmin edildi; residual'da Pear Red 1 görüntülerinin büyük bölümü (üç seed toplamı 306 görüntüden 238'i) Pear Williams 1 olarak tahmin edildi.
 
-**Yorum sınırı:** E2b'deki düşüş yalnızca renk bağımlılığı olarak yorumlanmamalıdır. Bu koşulda iki şey birlikte değişir: (1) görüntüdeki renk bilgisi kaybolur; (2) üç eşit kanallı gri görüntü, kanal başına farklı RGB train mean/std ile normalize edilir. Örneğin ortalama gri piksel (yaklaşık 0,57) normalizasyondan sonra R kanalında yaklaşık −0,22, B kanalında yaklaşık +0,24 değerine kayar; yani model eğitimde hiç görmediği, kanallar arasında sistematik farkı olan bir girdi alır. Protokol kararı gereği normalizasyon modelin eğitim koşulunda tutuldu; bu iki etki mevcut verilerle birbirinden ayrılamaz. Ayırmak için RGB checkpoint'lerinin gri val üzerinde gri train istatistikleriyle de değerlendirilmesi gerekir (yalnızca değerlendirme, eğitim gerektirmez); bu yapılmadı.
+**Yorum sınırı:** E2b'deki düşüş yalnızca renk bağımlılığı olarak yorumlanmamalıdır. Bu koşulda iki şey birlikte değişir: (1) görüntüdeki renk bilgisi kaybolur; (2) üç eşit kanallı gri görüntü, kanal başına farklı RGB train mean/std ile normalize edilir. Örneğin ortalama gri piksel (yaklaşık 0,57) normalizasyondan sonra R kanalında yaklaşık −0,22, B kanalında yaklaşık +0,24 değerine kayar; yani model eğitimde hiç görmediği, kanallar arasında sistematik farkı olan bir girdi alır. Protokol kararı gereği normalizasyon modelin eğitim koşulunda tutuldu. Normalizasyon seçiminin etkisini görmek için aşağıdaki tanısal değerlendirme yapıldı; bu değerlendirme renk kaybının etkisini tek başına izole etmez.
+
+### E2b tanısal değerlendirme — gri val, gri train istatistikleriyle
+
+Aynı altı RGB checkpoint'i gri val üzerinde bir kez daha, bu sefer gri train istatistikleriyle (mean 0,568041, std 0,344096; üç kanalda eşit) normalize edilerek değerlendirildi. Bu, `evaluate.py --stats-source evaluated` ile açıkça seçilen tanısal moddur; varsayılan değerlendirme eğitim istatistiklerini kullanmaya devam eder. Metadata: `training_condition` RGB, `evaluated_condition` gray, `cross_condition` true, `normalization.stats_source` evaluated, `normalization.diagnostic` true, `normalization.mean/std` gri istatistikler. Çıktılar `results/runs/e1sel_*/eval/val_gray_graystats/` altında. Eğitim, checkpoint değişikliği ve seçim yapılmadı.
+
+| Model | Seed | Macro-F1 RGB ist. → gri ist. | Accuracy RGB ist. → gri ist. | NLL RGB ist. → gri ist. | ΔF1 | ΔAccuracy | ΔNLL |
+|---|---:|---|---|---|---:|---:|---:|
+| Baseline CNN | 0 | 0.199035 → 0.114178 | 0.314572 → 0.205128 | 3.292320 → 5.999673 | −0.084858 | −0.109443 | +2.707352 |
+| Baseline CNN | 1 | 0.178466 → 0.145253 | 0.290807 → 0.254534 | 3.412102 → 5.944194 | −0.033213 | −0.036273 | +2.532092 |
+| Baseline CNN | 2 | 0.221155 → 0.054934 | 0.332083 → 0.139462 | 3.575102 → 6.544022 | −0.166221 | −0.192620 | +2.968919 |
+| Compact Residual CNN | 0 | 0.143967 → 0.060415 | 0.282051 → 0.150719 | 4.378655 → 7.349446 | −0.083552 | −0.131332 | +2.970790 |
+| Compact Residual CNN | 1 | 0.159273 → 0.122506 | 0.273296 → 0.216385 | 4.498414 → 7.008962 | −0.036767 | −0.056911 | +2.510549 |
+| Compact Residual CNN | 2 | 0.194199 → 0.117062 | 0.293308 → 0.220763 | 4.233486 → 7.623601 | −0.077137 | −0.072545 | +3.390115 |
+
+| Model | Gri ist. macro-F1 | Gri ist. accuracy | Gri ist. NLL | ΔF1 | ΔAccuracy | ΔNLL |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline CNN | 0.104788 ± 0.045886 | 0.199708 ± 0.057727 | 6.162629 ± 0.331458 | −0.094764 ± 0.067055 | −0.112779 ± 0.078227 | +2.736121 ± 0.219830 |
+| Compact Residual CNN | 0.099994 ± 0.034385 | 0.195956 ± 0.039237 | 7.327336 ± 0.307915 | −0.065819 ± 0.025363 | −0.086929 ± 0.039240 | +2.957151 ± 0.439942 |
+
+Δ = gri istatistik − RGB istatistik (aynı checkpoint). Değerler üç seed ortalaması ± örnek standart sapmadır.
+
+Yorum (yalnızca normalizasyon seçiminin gri değerlendirmedeki etkisi):
+
+- Normalizasyon seçimi gri değerlendirmenin sonucunu belirgin biçimde değiştiriyor: gri istatistiklerle macro-F1 altı checkpoint'in altısında düştü, NLL altısında yükseldi.
+- Gri girdiyi gri istatistiklerle normalize etmek RGB modellerin performansını düzeltmedi. Yani E2b'deki çöküş, RGB istatistiklerinin gri girdiye uygulanmasıyla açıklanamıyor; iki normalizasyonda da macro-F1 0,22'nin altında kalıyor.
+- Tahminlerin toplandığı sınıflar normalizasyona göre değişiyor: RGB istatistikleriyle çoğunlukla Grape Blue 1, gri istatistiklerle çoğunlukla Cherry 1, Cherry Rainier 1 ve Kiwi 1 (ör. Grape Blue 1 → Cherry 1, üç seed toplamı baseline 296, residual 438 görüntü). EDA çiftlerinde de durum aynı: Golden, Granny Smith, Lemon, Lemon Meyer ve Plum F1 0; Cherry 1 baseline 0,13, residual 0,40.
+- Bu değerlendirme renk kaybının etkisini izole etmez. İki varyantta da RGB modele eğitimde görmediği üç eşit kanallı girdi verilir; hangi normalizasyonun "doğru" olduğu sorusunun tek bir cevabı yoktur. Sonuç yalnızca şunu gösterir: E2b'nin büyüklüğü normalizasyon seçimine duyarlıdır, ancak çöküşün kendisi iki seçimde de vardır.
 
 ### Baseline ve Residual karşılaştırması
 
@@ -174,4 +201,4 @@ Değerler üç seed ortalamasıdır. E2b'de bu sınıflar sıfıra düşüyor an
 - E2a'da seed'ler arası fark belirgin: baseline F1 0,967–0,988, residual 0,973–1,000.
 - Checkpoint seçimi ve durdurma gri val üzerinde yapıldı; E2b sonuçları hiçbir seçimde kullanılmadı.
 - Her sınıf tek fiziksel meyveden oluşuyor ve arka plan kontrollü; sonuçlar gerçek dünyaya genelleme iddiası taşımaz (D5). Resmî test sonuçları son aşamada bir kez üretilecektir.
-- E2b yorumu için yukarıdaki normalizasyon sınırı geçerlidir.
+- E2b yorumu için yukarıdaki normalizasyon sınırı geçerlidir. Tanısal değerlendirme normalizasyon seçiminin etkisini gösterir; renk kaybını izole etmez.
