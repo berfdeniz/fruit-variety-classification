@@ -1,0 +1,53 @@
+seed: 0
+device: auto
+run_by: B
+paths:
+  runs_dir: results/runs
+  log_file: results/experiment_log.csv
+  test_log_file: results/test_evaluations.csv
+data:
+  builder: fruitcls.data:build_dataset
+  color: rgb
+  resolution: 100
+  input_size: 100
+  normalization: train_stats
+  augment: true
+  color_jitter: true
+  color_shift: none
+model:
+  builder: fruitcls.models.scratch:compact_residual_cnn
+  pretrained: false
+  kwargs: {}
+train:
+  epochs: 30
+  batch_size: 64
+  optimizer: adamw
+  lr: 0.001
+  weight_decay: 0.0001
+  scheduler: cosine
+  early_stopping_patience: 5
+  loss: ce
+  num_workers: 0
+name: e4_residual_rgb_jitter_ce_s0
+class_names:
+- Apple Golden 1
+- Apple Granny Smith 1
+- Apple Red Delicious 1
+- Pear Williams 1
+- Pear Red 1
+- Cherry 1
+- Cherry Rainier 1
+- Lemon 1
+- Lemon Meyer 1
+- Grape Blue 1
+- Grape White 1
+- Peach 1
+- Nectarine 1
+- Banana 1
+- Kiwi 1
+- Mango 1
+- Pineapple 1
+- Strawberry 1
+- Plum 1
+- Avocado 1
+num_classes: 20

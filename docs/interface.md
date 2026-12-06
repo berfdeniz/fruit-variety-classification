@@ -36,7 +36,7 @@ def build_dataset(split: str, data_cfg: dict) -> torch.utils.data.Dataset
 | `normalization` | `train_stats`, `imagenet` | `train_stats`: mean/std **yalnızca `split == "train"` görüntülerinden** hesaplanır ve dosyaya kaydedilir; `imagenet`: torchvision ImageNet değerleri | hepsi |
 | `augment` | `true`, `false` | hafif geometrik augmentation (flip/rotate); parametreler `docs/`'ta belgelenir | yalnızca train |
 | `color_jitter` | `true`, `false` | `ColorJitter(brightness=0.3, contrast=0.3, saturation=0.3, hue=0.05)` | yalnızca train |
-| `color_shift` | `none` veya B'nin tanımlayacağı değer | E4 için sabit seed'li, deterministik renk kaydırması | yalnızca val/test değerlendirmesi |
+| `color_shift` | `none`, `e4` | E4 için sabit seed'li, deterministik renk kaydırması | yalnızca val/test değerlendirmesi |
 
 B yeni bir anahtar eklerse, onu `configs/defaults.yaml` dosyasına varsayılan değeriyle ve bu tabloya ekler.
 
@@ -119,7 +119,7 @@ python -m fruitcls.evaluate --run results/runs/<name> --split test --final
 |---|---|
 | E2: RGB ile eğitilmiş model, gri test | `--set data.color=gray --tag gray` |
 | E3: yüksek çözünürlükle eğitilmiş model, düşük çözünürlüklü test | `--set data.resolution=32 --tag res32` |
-| E4: renk kaydırılmış test | `--set data.color_shift=<değer> --tag colorshift` |
+| E4: renk kaydırılmış test | `--set data.color_shift=e4 --tag colorshift` |
 
 ## 6. Kurallar
 - Test verisi eğitimde, normalizasyon istatistiklerinde, hiperparametre ve model seçiminde kullanılmaz.
