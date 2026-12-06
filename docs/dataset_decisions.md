@@ -21,6 +21,7 @@ The 20 classes and their rationale are in `docs/project_plan.md` §2. The EDA co
   - weights computed from the final **training partition** only;
   - selection by validation macro-F1.
 - No weighted sampler, and no combination of balancing methods.
+- B4 baseline comparison (seed 0): standard CE validation macro-F1 1.000000; class-weighted CE validation macro-F1 1.000000. Use `ce` for subsequent experiments. Standard CE is the tie-breaker. [Experiment log](experiment_log.md).
 
 ## D4. Test set usage
 - The official test is used only for final evaluation.
