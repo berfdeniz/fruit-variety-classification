@@ -1,0 +1,8 @@
+run,images,errors
+e1_baseline_rgb_ce_s0,1599,0
+e1_baseline_rgb_ce_s1,1599,0
+e1_baseline_rgb_ce_s2,1599,0
+e1_residual_rgb_ce_s0,1599,0
+e1_residual_rgb_ce_s1,1599,0
+e1_residual_rgb_ce_s2,1599,0
+e4_residual_rgb_jitter_ce_s0,1599,46
