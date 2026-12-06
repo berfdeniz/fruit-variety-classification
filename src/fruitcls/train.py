@@ -31,6 +31,10 @@ LOG_FIELDS = [
     "seed", "color", "resolution", "input_size", "normalization", "augment", "color_jitter",
     "best_epoch", "best_val_macro_f1", "best_val_accuracy", "train_time_s", "device", "n_params",
 ]
+F1_TIE_TOLERANCE = 0.001
+NLL_EQUAL_ATOL = 1e-12
+SELECTION_RULE = (f"max val macro-F1; |delta| < {F1_TIE_TOLERANCE} is a tie, broken by lower class-balanced "
+                  "val NLL, then by the earlier epoch")
 
 
 def deep_merge(base, override):
@@ -182,7 +186,7 @@ def run_epoch(model, loader, loss_fn, device, optimizer=None):
     training = optimizer is not None
     model.train(training)
     total, n = 0.0, 0
-    targets, preds = [], []
+    targets, logits_all = [], []
     with torch.set_grad_enabled(training):
         for x, y in loader:
             x, y = x.to(device), torch.as_tensor(y).to(device)
@@ -195,8 +199,58 @@ def run_epoch(model, loader, loss_fn, device, optimizer=None):
             total += loss.item() * len(y)
             n += len(y)
             targets.append(y.cpu())
-            preds.append(logits.argmax(1).cpu())
-    return total / n, torch.cat(targets).numpy(), torch.cat(preds).numpy()
+            logits_all.append(logits.detach().cpu())
+    logits_all = torch.cat(logits_all)
+    return total / n, torch.cat(targets).numpy(), logits_all.argmax(1).numpy(), logits_all
+
+
+def class_balanced_nll(targets, logits, num_classes):
+    log_probs = torch.log_softmax(torch.as_tensor(logits, dtype=torch.float64), dim=1)
+    targets = torch.as_tensor(targets, dtype=torch.long)
+    nll = -log_probs[torch.arange(len(targets)), targets]
+    per_class = [nll[targets == c].mean().item() for c in range(num_classes) if (targets == c).any()]
+    return float(np.mean(per_class))
+
+
+def f1_tied(a, b, tolerance=F1_TIE_TOLERANCE):
+    return abs(a - b) < tolerance - 1e-12
+
+
+def nll_equal(a, b):
+    return abs(a - b) <= NLL_EQUAL_ATOL
+
+
+def is_better_checkpoint(candidate, best, tolerance=F1_TIE_TOLERANCE):
+    if best is None:
+        return True
+    if not f1_tied(candidate["val_macro_f1"], best["val_macro_f1"], tolerance):
+        return candidate["val_macro_f1"] > best["val_macro_f1"]
+    if not nll_equal(candidate["val_balanced_nll"], best["val_balanced_nll"]):
+        return candidate["val_balanced_nll"] < best["val_balanced_nll"]
+    return candidate["epoch"] < best["epoch"]
+
+
+def is_significant_improvement(candidate, reference, min_delta, tolerance=F1_TIE_TOLERANCE):
+    if reference is None:
+        return True
+    if not f1_tied(candidate["val_macro_f1"], reference["val_macro_f1"], tolerance):
+        return candidate["val_macro_f1"] > reference["val_macro_f1"]
+    return reference["val_balanced_nll"] - candidate["val_balanced_nll"] >= min_delta - 1e-12
+
+
+def update_selection(candidate, best, reference, min_delta, tolerance=F1_TIE_TOLERANCE):
+    new_best = is_better_checkpoint(candidate, best, tolerance)
+    reset = new_best and is_significant_improvement(candidate, reference, min_delta, tolerance)
+    return (candidate if new_best else best), (candidate if reset else reference), new_best, reset
+
+
+def choose_loss(ce_metrics, weighted_metrics, tolerance=F1_TIE_TOLERANCE):
+    a, b = ce_metrics, weighted_metrics
+    if not f1_tied(a["best_val_macro_f1"], b["best_val_macro_f1"], tolerance):
+        return "ce" if a["best_val_macro_f1"] > b["best_val_macro_f1"] else "weighted_ce"
+    if not nll_equal(a["best_val_balanced_nll"], b["best_val_balanced_nll"]):
+        return "ce" if a["best_val_balanced_nll"] < b["best_val_balanced_nll"] else "weighted_ce"
+    return "ce"
 
 
 def predict(model, loader, device):
@@ -254,6 +308,8 @@ def train(cfg):
     set_seed(cfg["seed"])
     device = select_device(cfg["device"])
     run_dir = project_path(cfg["paths"]["runs_dir"]) / cfg["name"]
+    if (run_dir / "metrics.json").exists() or (run_dir / "history.csv").exists():
+        raise FileExistsError(f"Run directory already holds results: {run_dir}. Choose a new name.")
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "config.yaml").write_text(yaml.safe_dump(serializable(cfg), sort_keys=False))
 
@@ -266,25 +322,32 @@ def train(cfg):
     scheduler = build_scheduler(cfg, optimizer)
     train_loader, val_loader = make_loader(train_ds, cfg, True), make_loader(val_ds, cfg, False)
 
-    history, best, since_best = [], None, 0
+    history, best, reference, since_best = [], None, None, 0
+    min_delta = cfg["train"]["nll_min_delta"]
     start = time.time()
     for epoch in range(1, cfg["train"]["epochs"] + 1):
         t0 = time.time()
         lr = optimizer.param_groups[0]["lr"]
-        tr_loss, tr_y, tr_p = run_epoch(model, train_loader, loss_fn, device, optimizer)
-        va_loss, va_y, va_p = run_epoch(model, val_loader, loss_fn, device)
+        tr_loss, tr_y, tr_p, _ = run_epoch(model, train_loader, loss_fn, device, optimizer)
+        va_loss, va_y, va_p, va_logits = run_epoch(model, val_loader, loss_fn, device)
+        va_nll = class_balanced_nll(va_y, va_logits, cfg["num_classes"])
         if scheduler:
             scheduler.step()
         tr, va = summarize(tr_y, tr_p, cfg["num_classes"]), summarize(va_y, va_p, cfg["num_classes"])
         history.append(dict(epoch=epoch, lr=lr, train_loss=tr_loss, train_accuracy=tr["accuracy"],
                             train_macro_f1=tr["macro_f1"], val_loss=va_loss, val_accuracy=va["accuracy"],
-                            val_macro_f1=va["macro_f1"], epoch_time_s=round(time.time() - t0, 2)))
+                            val_macro_f1=va["macro_f1"], val_balanced_nll=va_nll,
+                            epoch_time_s=round(time.time() - t0, 2)))
         print(f"epoch {epoch:3d}  train loss {tr_loss:.4f}  val loss {va_loss:.4f}  "
-              f"val acc {va['accuracy']:.4f}  val macro-F1 {va['macro_f1']:.4f}")
-        if best is None or va["macro_f1"] > best["val_macro_f1"]:
-            best = dict(epoch=epoch, val_macro_f1=va["macro_f1"], val_accuracy=va["accuracy"])
+              f"val acc {va['accuracy']:.4f}  val macro-F1 {va['macro_f1']:.4f}  val bal-NLL {va_nll:.4f}")
+        candidate = dict(epoch=epoch, val_macro_f1=va["macro_f1"], val_accuracy=va["accuracy"],
+                         val_balanced_nll=va_nll)
+        best, reference, new_best, reset = update_selection(candidate, best, reference, min_delta)
+        if new_best:
             torch.save(dict(model_state={k: v.cpu() for k, v in model.state_dict().items()},
-                            epoch=epoch, val_macro_f1=va["macro_f1"]), run_dir / "best.pt")
+                            epoch=epoch, val_macro_f1=va["macro_f1"], val_balanced_nll=va_nll),
+                       run_dir / "best.pt")
+        if reset:
             since_best = 0
         else:
             since_best += 1
@@ -298,7 +361,9 @@ def train(cfg):
     n_params = sum(p.numel() for p in model.parameters())
     metrics = dict(
         name=cfg["name"], best_epoch=best["epoch"], best_val_macro_f1=best["val_macro_f1"],
-        best_val_accuracy=best["val_accuracy"], epochs_run=len(history),
+        best_val_accuracy=best["val_accuracy"], best_val_balanced_nll=best["val_balanced_nll"],
+        selection_rule=SELECTION_RULE, f1_tie_tolerance=F1_TIE_TOLERANCE, nll_min_delta=min_delta,
+        epochs_run=len(history),
         stopped_early=len(history) < cfg["train"]["epochs"], train_time_s=train_time, device=str(device),
         n_params=n_params, n_trainable_params=sum(p.numel() for p in model.parameters() if p.requires_grad),
         n_train=len(train_ds), n_val=len(val_ds),
@@ -323,7 +388,8 @@ def train(cfg):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Train a model on the train split, select on val macro-F1.")
+    parser = argparse.ArgumentParser(description="Train a model on the train split, select the checkpoint on val macro-F1 "
+                                                 "with a class-balanced val NLL tie-break.")
     parser.add_argument("--config", required=True)
     parser.add_argument("--set", nargs="*", default=[], metavar="section.key=value")
     args = parser.parse_args(argv)

@@ -21,6 +21,11 @@ The 20 classes and their rationale are in `docs/project_plan.md` §2. The EDA co
   - weights computed from the final **training partition** only;
   - selection by validation macro-F1.
 - No weighted sampler, and no combination of balancing methods.
+- **Selection rule (approved 2026-12-06, applies to runs trained after this change).** Primary: validation
+  macro-F1. A difference < 0.001 is a tie, broken by the lower class-balanced validation NLL (same formula for both
+  losses; the two losses' own validation loss values are never compared). If still tied: earlier epoch for checkpoints,
+  standard CE for the loss decision. The B4 decision above was made under the earlier rule (first epoch reaching the
+  highest val macro-F1; tie → CE) and is kept as recorded.
 - B4 baseline comparison (seed 0): standard CE validation macro-F1 1.000000; class-weighted CE validation macro-F1 1.000000. Use `ce` for subsequent experiments. Standard CE is the tie-breaker. [Experiment log](experiment_log.md).
 
 ## D4. Test set usage
