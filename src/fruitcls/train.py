@@ -33,6 +33,7 @@ LOG_FIELDS = [
 ]
 F1_TIE_TOLERANCE = 0.001
 NLL_EQUAL_ATOL = 1e-12
+NLL_PROB_EPS = 1e-12
 SELECTION_RULE = (f"max val macro-F1; |delta| < {F1_TIE_TOLERANCE} is a tie, broken by lower class-balanced "
                   "val NLL, then by the earlier epoch")
 
@@ -204,12 +205,21 @@ def run_epoch(model, loader, loss_fn, device, optimizer=None):
     return total / n, torch.cat(targets).numpy(), logits_all.argmax(1).numpy(), logits_all
 
 
-def class_balanced_nll(targets, logits, num_classes):
+def true_class_nll(targets, logits):
     log_probs = torch.log_softmax(torch.as_tensor(logits, dtype=torch.float64), dim=1)
     targets = torch.as_tensor(targets, dtype=torch.long)
-    nll = -log_probs[torch.arange(len(targets)), targets]
-    per_class = [nll[targets == c].mean().item() for c in range(num_classes) if (targets == c).any()]
-    return float(np.mean(per_class))
+    true_log_prob = log_probs[torch.arange(len(targets)), targets]
+    return -true_log_prob.clamp(min=float(np.log(NLL_PROB_EPS)))
+
+
+def per_class_nll(targets, logits, num_classes):
+    nll = true_class_nll(targets, logits)
+    targets = torch.as_tensor(targets, dtype=torch.long)
+    return [nll[targets == c].mean().item() if (targets == c).any() else float("nan") for c in range(num_classes)]
+
+
+def class_balanced_nll(targets, logits, num_classes):
+    return float(np.nanmean(per_class_nll(targets, logits, num_classes)))
 
 
 def f1_tied(a, b, tolerance=F1_TIE_TOLERANCE):
@@ -253,14 +263,19 @@ def choose_loss(ce_metrics, weighted_metrics, tolerance=F1_TIE_TOLERANCE):
     return "ce"
 
 
-def predict(model, loader, device):
+def predict_logits(model, loader, device):
     model.eval()
-    targets, preds = [], []
+    targets, logits = [], []
     with torch.no_grad():
         for x, y in loader:
-            preds.append(model(x.to(device)).argmax(1).cpu())
+            logits.append(model(x.to(device)).float().cpu())
             targets.append(torch.as_tensor(y))
-    return torch.cat(targets).numpy(), torch.cat(preds).numpy()
+    return torch.cat(targets).numpy(), torch.cat(logits)
+
+
+def predict(model, loader, device):
+    targets, logits = predict_logits(model, loader, device)
+    return targets, logits.argmax(1).numpy()
 
 
 def summarize(targets, preds, num_classes):

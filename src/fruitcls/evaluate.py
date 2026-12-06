@@ -14,8 +14,10 @@ import torch
 import yaml
 from sklearn.metrics import accuracy_score, confusion_matrix, precision_recall_fscore_support
 
-from fruitcls.train import (append_csv, build_dataset, build_model, deep_merge, make_loader, parse_overrides,
-                            predict, project_path, select_device, serializable)
+from fruitcls.data import STATS_CONDITION_KEYS
+from fruitcls.train import (NLL_PROB_EPS, append_csv, build_dataset, build_model, class_balanced_nll, deep_merge,
+                            make_loader, parse_overrides, per_class_nll, predict_logits, project_path,
+                            select_device, serializable)
 
 EVAL_SPLITS = ("val", "test")
 TEST_LOG_FIELDS = ["evaluated_at", "run", "tag", "checkpoint_epoch", "macro_f1", "accuracy", "n", "overrides"]
@@ -51,28 +53,53 @@ def plot_confusion(cm, class_names, path, title):
     plt.close(fig)
 
 
+CONDITION_KEYS = ("color", "resolution", "input_size", "color_shift")
+CONDITION_DEFAULTS = ("rgb", 100, 100, "none")
+
+
+def image_condition(data_cfg):
+    return {k: data_cfg.get(k, default) for k, default in zip(CONDITION_KEYS, CONDITION_DEFAULTS)}
+
+
+def training_stats_condition(trained_data):
+    own = trained_data.get("stats_condition") or {}
+    return {k: own.get(k, trained_data.get(k, default))
+            for k, default in zip(STATS_CONDITION_KEYS, ("rgb", 100, 100))}
+
+
 def evaluate(run_dir, split, overrides=None, tag=None, final=False):
     if split not in EVAL_SPLITS:
         raise ValueError(f"split must be one of {EVAL_SPLITS}")
     if split == "test" and not final:
         raise PermissionError("Test evaluation is only for final results; pass final=True (--final)")
     run_dir = Path(run_dir)
-    cfg = deep_merge(yaml.safe_load((run_dir / "config.yaml").read_text()), overrides)
+    trained = yaml.safe_load((run_dir / "config.yaml").read_text())
+    cfg = deep_merge(trained, overrides)
+    cfg["data"]["stats_condition"] = training_stats_condition(trained["data"])
     device = select_device(cfg["device"])
     dataset = build_dataset(cfg, split)
     model = build_model(cfg)
     checkpoint = torch.load(run_dir / "best.pt", map_location="cpu")
     model.load_state_dict(checkpoint["model_state"])
-    targets, preds = predict(model.to(device), make_loader(dataset, cfg, False), device)
+    targets, logits = predict_logits(model.to(device), make_loader(dataset, cfg, False), device)
+    preds = logits.argmax(1).numpy()
 
     result = compute_metrics(targets, preds, cfg["class_names"])
+    result["per_class"]["nll"] = per_class_nll(targets, logits, cfg["num_classes"])
+    balanced_nll = class_balanced_nll(targets, logits, cfg["num_classes"])
+    training_condition, evaluated_condition = image_condition(trained["data"]), image_condition(cfg["data"])
     out_dir = run_dir / "eval" / (f"{split}_{tag}" if tag else split)
     out_dir.mkdir(parents=True, exist_ok=True)
     summary = dict(run=cfg["name"], split=split, tag=tag, checkpoint_epoch=checkpoint["epoch"],
                    n=int(len(targets)), accuracy=result["accuracy"], macro_f1=result["macro_f1"],
-                   overrides=serializable(overrides or {}))
+                   balanced_nll=balanced_nll, nll_prob_eps=NLL_PROB_EPS,
+                   training_condition=training_condition, evaluated_condition=evaluated_condition,
+                   cross_condition=training_condition != evaluated_condition,
+                   overrides=serializable(overrides or {}),
+                   normalization=dict(kind=cfg["data"].get("normalization"),
+                                      stats_condition=cfg["data"]["stats_condition"]))
     (out_dir / "metrics.json").write_text(json.dumps(summary, indent=2))
-    result["per_class"].to_csv(out_dir / "per_class.csv", index=False, float_format="%.4f")
+    result["per_class"].to_csv(out_dir / "per_class.csv", index=False, float_format="%.6f")
     pd.DataFrame(result["confusion"], index=cfg["class_names"], columns=cfg["class_names"]).to_csv(
         out_dir / "confusion_matrix.csv")
     pd.DataFrame(dict(target=targets, pred=preds)).to_csv(out_dir / "predictions.csv", index=False)
