@@ -1,5 +1,6 @@
 import json
 import math
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -99,10 +100,7 @@ def test_evaluate_pins_statistics_to_the_training_condition(tmp_path, override):
     assert saved["normalization"]["stats_condition"] == dict(color="rgb", resolution=100, input_size=100)
 
 
-@needs_raw
-@pytest.mark.parametrize(("color", "resolution", "tag"), [("gray", 100, "gray"), ("rgb", 64, "res64"),
-                                                          ("rgb", 32, "res32")])
-def test_rgb_run_evaluates_degraded_val_with_its_own_rgb_statistics(tmp_path, stats_calls, color, resolution, tag):
+def make_real_rgb_run(tmp_path):
     run_dir = tmp_path / "rgb_run"
     run_dir.mkdir()
     cfg = make_cfg(tmp_path, name="rgb_run")
@@ -114,13 +112,21 @@ def test_rgb_run_evaluates_degraded_val_with_its_own_rgb_statistics(tmp_path, st
     (run_dir / "config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False))
     torch.manual_seed(0)
     torch.save(dict(model_state=baseline_cnn(20).state_dict(), epoch=1), run_dir / "best.pt")
+    return run_dir
 
+
+@needs_raw
+@pytest.mark.parametrize(("color", "resolution", "tag"), [("gray", 100, "gray"), ("rgb", 64, "res64"),
+                                                          ("rgb", 32, "res32")])
+def test_rgb_run_evaluates_degraded_val_with_its_own_rgb_statistics(tmp_path, stats_calls, color, resolution, tag):
+    run_dir = make_real_rgb_run(tmp_path)
     out_dir, summary = evaluate(run_dir, "val", overrides=dict(data=dict(color=color, resolution=resolution)),
                                 tag=tag)
     assert stats_calls == [("rgb", 100, 100)]
     assert summary["n"] == 1599 and out_dir.name == f"val_{tag}"
-    assert summary["normalization"] == dict(kind="train_stats",
-                                            stats_condition=dict(color="rgb", resolution=100, input_size=100))
+    assert summary["normalization"] == dict(kind="train_stats", stats_source="training", diagnostic=False,
+                                            stats_condition=dict(color="rgb", resolution=100, input_size=100),
+                                            mean=RGB_STATS[0], std=RGB_STATS[1])
 
 
 def test_nll_uses_true_class_probability_and_balances_classes():
@@ -181,3 +187,76 @@ def test_cross_condition_eval_records_nll_condition_and_normalization(tmp_path, 
     assert saved["normalization"]["stats_condition"] == dict(color="rgb", resolution=100, input_size=100)
     per_class = pd.read_csv(out_dir / "per_class.csv")
     assert np.nanmean(per_class.nll) == pytest.approx(saved["balanced_nll"], abs=1e-5)
+
+
+GRAY_STATS = ([0.5] * 3, [0.25] * 3)
+
+
+@pytest.mark.parametrize("override", [dict(color="gray"), dict(resolution=64)])
+def test_default_evaluation_keeps_training_statistics_even_if_stats_condition_is_set(tmp_path, override):
+    run_dir, _ = train(make_cfg(tmp_path))
+    CALLS.clear()
+    data = dict(builder=toy_dataset, stats_condition=dict(color="gray", resolution=64), **override)
+    _, summary = evaluate(run_dir, "val", overrides=dict(BUILDERS, data=data), tag="x")
+    assert CALLS[-1][1]["stats_condition"] == dict(color="rgb", resolution=100, input_size=100)
+    assert summary["normalization"]["stats_source"] == "training"
+    assert summary["normalization"]["diagnostic"] is False
+
+
+def test_diagnostic_source_uses_the_evaluated_condition_statistics(tmp_path):
+    run_dir, _ = train(make_cfg(tmp_path))
+    CALLS.clear()
+    data = dict(builder=toy_dataset, color="gray", stats_condition=dict(color="rgb"))
+    out_dir, summary = evaluate(run_dir, "val", overrides=dict(BUILDERS, data=data), tag="gray_graystats",
+                                stats_source="evaluated")
+    assert CALLS[-1][1]["stats_condition"] == dict(color="gray", resolution=100, input_size=100)
+    saved = json.loads((out_dir / "metrics.json").read_text())
+    assert saved["normalization"]["stats_source"] == "evaluated" and saved["normalization"]["diagnostic"] is True
+    assert saved["normalization"]["stats_condition"] == dict(color="gray", resolution=100, input_size=100)
+    assert saved["training_condition"]["color"] == "rgb" and saved["evaluated_condition"]["color"] == "gray"
+    assert saved["cross_condition"] is True and out_dir.name == "val_gray_graystats"
+
+
+def test_diagnostic_source_requires_tag_val_split_and_a_fresh_output(tmp_path):
+    run_dir, _ = train(make_cfg(tmp_path))
+    gray = dict(BUILDERS, data=dict(builder=toy_dataset, color="gray"))
+    with pytest.raises(ValueError):
+        evaluate(run_dir, "val", overrides=gray, stats_source="evaluated")
+    with pytest.raises(PermissionError):
+        evaluate(run_dir, "test", overrides=gray, tag="d", final=True, stats_source="evaluated")
+    with pytest.raises(ValueError):
+        evaluate(run_dir, "val", overrides=gray, tag="d", stats_source="something")
+    evaluate(run_dir, "val", overrides=gray, tag="d", stats_source="evaluated")
+    before = (run_dir / "eval" / "val_d" / "metrics.json").read_bytes()
+    with pytest.raises(FileExistsError):
+        evaluate(run_dir, "val", overrides=gray, tag="d", stats_source="evaluated")
+    assert (run_dir / "eval" / "val_d" / "metrics.json").read_bytes() == before
+
+
+def test_cli_defaults_to_training_statistics(monkeypatch):
+    import fruitcls.evaluate as ev
+    seen = {}
+
+    def fake(run, split, overrides, tag, final, stats_source):
+        seen["source"] = stats_source
+        return Path("x"), {}
+
+    monkeypatch.setattr(ev, "evaluate", fake)
+    ev.main(["--run", "r", "--split", "val"])
+    assert seen["source"] == "training"
+    ev.main(["--run", "r", "--split", "val", "--tag", "t", "--stats-source", "evaluated"])
+    assert seen["source"] == "evaluated"
+
+
+@needs_raw
+def test_rgb_run_on_gray_val_with_diagnostic_gray_statistics(tmp_path, stats_calls):
+    run_dir = make_real_rgb_run(tmp_path)
+    out_dir, summary = evaluate(run_dir, "val", overrides=dict(data=dict(color="gray")), tag="gray_graystats",
+                                stats_source="evaluated")
+    assert stats_calls == [("gray", 100, 100)]
+    assert summary["n"] == 1599
+    assert summary["normalization"] == dict(kind="train_stats", stats_source="evaluated", diagnostic=True,
+                                            stats_condition=dict(color="gray", resolution=100, input_size=100),
+                                            mean=GRAY_STATS[0], std=GRAY_STATS[1])
+    assert summary["training_condition"]["color"] == "rgb" and summary["evaluated_condition"]["color"] == "gray"
+    assert summary["cross_condition"] is True

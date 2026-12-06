@@ -140,6 +140,10 @@ python -m fruitcls.evaluate --run results/runs/<name> --split test --final
   koşuluna (`color`, `resolution`, `input_size`) sabitler; bu değer `--set` ile değiştirilemez. Örneğin RGB 100 px
   eğitilmiş bir model gri ya da 32 px val üzerinde değerlendirilirken RGB 100 px train mean/std kullanılır. Kullanılan
   normalizasyon değerlendirme `metrics.json` dosyasında `normalization` alanına yazılır.
+- **Tanısal istisna:** `--stats-source evaluated` açıkça verilirse istatistikler değerlendirilen görüntü koşulundan
+  (ör. gri) alınır. Bu mod yalnızca val üzerinde çalışır, `--tag` ister ve var olan bir değerlendirme klasörünün
+  üzerine yazmaz. Varsayılan `--stats-source training`'dir; normal değerlendirmede eğitim istatistiklerinin kilidi
+  açılmaz. `normalization` alanı `stats_source`, `diagnostic` ve kullanılan `mean`/`std` değerlerini içerir.
 - Değerlendirme `metrics.json` dosyası ayrıca şunları içerir: `balanced_nll` (sınıf dengeli NLL: her sınıfın
   örneklerinde doğru sınıfın −log olasılığı ortalanır, sonra sınıflar eşit ağırlıkla ortalanır; log-softmax ile
   hesaplanır ve doğru sınıf olasılığı `nll_prob_eps` = 1e-12 altına inmeyecek şekilde sınırlanır),
