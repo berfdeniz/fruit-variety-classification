@@ -13,6 +13,7 @@ import pandas as pd
 import torch
 import yaml
 from sklearn.metrics import accuracy_score, confusion_matrix, precision_recall_fscore_support
+from torchvision import transforms
 
 from fruitcls.data import STATS_CONDITION_KEYS
 from fruitcls.train import (NLL_PROB_EPS, append_csv, build_dataset, build_model, class_balanced_nll, deep_merge,
@@ -20,6 +21,7 @@ from fruitcls.train import (NLL_PROB_EPS, append_csv, build_dataset, build_model
                             select_device, serializable)
 
 EVAL_SPLITS = ("val", "test")
+STATS_SOURCES = ("training", "evaluated")
 TEST_LOG_FIELDS = ["evaluated_at", "run", "tag", "checkpoint_epoch", "macro_f1", "accuracy", "n", "overrides"]
 
 
@@ -67,20 +69,40 @@ def training_stats_condition(trained_data):
             for k, default in zip(STATS_CONDITION_KEYS, ("rgb", 100, 100))}
 
 
-def evaluate(run_dir, split, overrides=None, tag=None, final=False):
+def normalization_values(dataset):
+    pipeline = getattr(getattr(dataset, "transform", None), "pipeline", None)
+    for op in getattr(pipeline, "transforms", []):
+        if isinstance(op, transforms.Normalize):
+            return [float(v) for v in op.mean], [float(v) for v in op.std]
+    return None, None
+
+
+def evaluate(run_dir, split, overrides=None, tag=None, final=False, stats_source="training"):
     if split not in EVAL_SPLITS:
         raise ValueError(f"split must be one of {EVAL_SPLITS}")
     if split == "test" and not final:
         raise PermissionError("Test evaluation is only for final results; pass final=True (--final)")
+    if stats_source not in STATS_SOURCES:
+        raise ValueError(f"stats_source must be one of {STATS_SOURCES}")
+    diagnostic = stats_source == "evaluated"
+    if diagnostic and split != "val":
+        raise PermissionError("Diagnostic normalization (stats_source='evaluated') is allowed on val only")
+    if diagnostic and not tag:
+        raise ValueError("Diagnostic normalization (stats_source='evaluated') requires a tag")
     run_dir = Path(run_dir)
+    if diagnostic and (run_dir / "eval" / f"{split}_{tag}").exists():
+        raise FileExistsError(f"Evaluation output already exists: {run_dir / 'eval' / f'{split}_{tag}'}")
     trained = yaml.safe_load((run_dir / "config.yaml").read_text())
     cfg = deep_merge(trained, overrides)
-    cfg["data"]["stats_condition"] = training_stats_condition(trained["data"])
+    cfg["data"]["stats_condition"] = (training_stats_condition({k: v for k, v in cfg["data"].items()
+                                                                if k != "stats_condition"})
+                                      if diagnostic else training_stats_condition(trained["data"]))
     device = select_device(cfg["device"])
     dataset = build_dataset(cfg, split)
     model = build_model(cfg)
     checkpoint = torch.load(run_dir / "best.pt", map_location="cpu")
     model.load_state_dict(checkpoint["model_state"])
+    mean, std = normalization_values(dataset)
     targets, logits = predict_logits(model.to(device), make_loader(dataset, cfg, False), device)
     preds = logits.argmax(1).numpy()
 
@@ -96,8 +118,9 @@ def evaluate(run_dir, split, overrides=None, tag=None, final=False):
                    training_condition=training_condition, evaluated_condition=evaluated_condition,
                    cross_condition=training_condition != evaluated_condition,
                    overrides=serializable(overrides or {}),
-                   normalization=dict(kind=cfg["data"].get("normalization"),
-                                      stats_condition=cfg["data"]["stats_condition"]))
+                   normalization=dict(kind=cfg["data"].get("normalization"), stats_source=stats_source,
+                                      diagnostic=diagnostic, stats_condition=cfg["data"]["stats_condition"],
+                                      mean=mean, std=std))
     (out_dir / "metrics.json").write_text(json.dumps(summary, indent=2))
     result["per_class"].to_csv(out_dir / "per_class.csv", index=False, float_format="%.6f")
     pd.DataFrame(result["confusion"], index=cfg["class_names"], columns=cfg["class_names"]).to_csv(
@@ -121,8 +144,12 @@ def main(argv=None):
     parser.add_argument("--set", nargs="*", default=[], metavar="section.key=value")
     parser.add_argument("--tag")
     parser.add_argument("--final", action="store_true")
+    parser.add_argument("--stats-source", choices=STATS_SOURCES, default="training",
+                        help="training (default): normalize with the model's training statistics. evaluated: "
+                             "diagnostic only, val only, needs --tag; statistics from the evaluated image condition.")
     args = parser.parse_args(argv)
-    out_dir, summary = evaluate(args.run, args.split, parse_overrides(args.set), args.tag, args.final)
+    out_dir, summary = evaluate(args.run, args.split, parse_overrides(args.set), args.tag, args.final,
+                                args.stats_source)
     print(json.dumps(summary, indent=2))
     print(f"Results: {out_dir}")
     return 0
