@@ -8,6 +8,18 @@ from fruitcls.transforms import FruitTransform, IMAGENET_MEAN, IMAGENET_STD, tra
 
 SPLIT_CSV = PROJECT_ROOT / "splits" / "split.csv"
 DATA_SPLITS = ("train", "val", "test")
+STATS_CONDITION_KEYS = ("color", "resolution", "input_size")
+
+
+def stats_condition(data_cfg, transform):
+    own = dict(color=transform.color, resolution=transform.resolution, input_size=transform.input_size)
+    requested = data_cfg.get("stats_condition") or {}
+    unknown = set(requested) - set(STATS_CONDITION_KEYS)
+    if unknown:
+        raise ValueError(f"Unknown stats_condition keys: {sorted(unknown)}")
+    condition = dict(own, **requested)
+    FruitTransform("val", dict(condition), stats=None)
+    return condition
 
 
 class FruitDataset(Dataset):
@@ -39,7 +51,9 @@ def build_dataset(split: str, data_cfg: dict) -> FruitDataset:
     normalization = data_cfg.get("normalization")
     if normalization == "train_stats":
         training = FruitDataset("train", transform)
-        stats = train_statistics(training, transform.color, transform.resolution, transform.input_size, SPLIT_CSV)
+        condition = stats_condition(data_cfg, transform)
+        stats = train_statistics(training, condition["color"], condition["resolution"], condition["input_size"],
+                                 SPLIT_CSV)
     elif normalization == "imagenet":
         stats = IMAGENET_MEAN, IMAGENET_STD
     elif normalization is None:

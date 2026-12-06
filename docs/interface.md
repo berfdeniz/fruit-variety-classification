@@ -37,6 +37,7 @@ def build_dataset(split: str, data_cfg: dict) -> torch.utils.data.Dataset
 | `augment` | `true`, `false` | hafif geometrik augmentation (flip/rotate); parametreler `docs/`'ta belgelenir | yalnızca train |
 | `color_jitter` | `true`, `false` | `ColorJitter(brightness=0.3, contrast=0.3, saturation=0.3, hue=0.05)` | yalnızca train |
 | `color_shift` | `none`, `e4` | E4 için sabit seed'li, deterministik renk kaydırması | yalnızca val/test değerlendirmesi |
+| `stats_condition` | `null` veya `{color, resolution, input_size}` | `train_stats` istatistiklerinin hangi koşuldaki train görüntülerinden hesaplanacağı; `null` = görüntünün kendi koşulu. Eğitimde `null` kalır; `evaluate.py` bunu her zaman modelin eğitim koşuluna sabitler | hepsi |
 
 B yeni bir anahtar eklerse, onu `configs/defaults.yaml` dosyasına varsayılan değeriyle ve bu tabloya ekler.
 
@@ -133,6 +134,18 @@ python -m fruitcls.evaluate --run results/runs/<name> --split test --final
 | E2: RGB ile eğitilmiş model, gri test | `--set data.color=gray --tag gray` |
 | E3: yüksek çözünürlükle eğitilmiş model, düşük çözünürlüklü test | `--set data.resolution=32 --tag res32` |
 | E4: renk kaydırılmış test | `--set data.color_shift=e4 --tag colorshift` |
+
+- Çapraz koşul değerlendirmesinde yalnızca görüntü koşulu değişir; normalizasyon modelin **kendi eğitim
+  istatistikleriyle** yapılır. `evaluate.py`, `data.stats_condition` değerini kayıtlı `config.yaml` içindeki eğitim
+  koşuluna (`color`, `resolution`, `input_size`) sabitler; bu değer `--set` ile değiştirilemez. Örneğin RGB 100 px
+  eğitilmiş bir model gri ya da 32 px val üzerinde değerlendirilirken RGB 100 px train mean/std kullanılır. Kullanılan
+  normalizasyon değerlendirme `metrics.json` dosyasında `normalization` alanına yazılır.
+- Değerlendirme `metrics.json` dosyası ayrıca şunları içerir: `balanced_nll` (sınıf dengeli NLL: her sınıfın
+  örneklerinde doğru sınıfın −log olasılığı ortalanır, sonra sınıflar eşit ağırlıkla ortalanır; log-softmax ile
+  hesaplanır ve doğru sınıf olasılığı `nll_prob_eps` = 1e-12 altına inmeyecek şekilde sınırlanır),
+  `training_condition` ve `evaluated_condition` (`color`, `resolution`, `input_size`, `color_shift`) ve
+  `cross_condition` (iki koşul farklıysa `true`). `per_class.csv` sınıf başına `nll` sütununu içerir. Aynı NLL
+  fonksiyonu eğitimde checkpoint seçimi için de kullanılır.
 
 ## 6. Kurallar
 - Test verisi eğitimde, normalizasyon istatistiklerinde, hiperparametre ve model seçiminde kullanılmaz.

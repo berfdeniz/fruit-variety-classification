@@ -16,6 +16,7 @@ data:
   augment: true
   color_jitter: false
   color_shift: none
+  stats_condition: null
 
 model:
   builder: null
