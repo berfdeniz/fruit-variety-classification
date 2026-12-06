@@ -1,0 +1,33 @@
+{
+  "run": "e1sel_residual_rgb_ce_s1",
+  "split": "val",
+  "tag": null,
+  "checkpoint_epoch": 17,
+  "n": 1599,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "balanced_nll": 0.0018130604643363242,
+  "nll_prob_eps": 1e-12,
+  "training_condition": {
+    "color": "rgb",
+    "resolution": 100,
+    "input_size": 100,
+    "color_shift": "none"
+  },
+  "evaluated_condition": {
+    "color": "rgb",
+    "resolution": 100,
+    "input_size": 100,
+    "color_shift": "none"
+  },
+  "cross_condition": false,
+  "overrides": {},
+  "normalization": {
+    "kind": "train_stats",
+    "stats_condition": {
+      "color": "rgb",
+      "resolution": 100,
+      "input_size": 100
+    }
+  }
+}
