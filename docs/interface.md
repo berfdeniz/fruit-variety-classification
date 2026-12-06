@@ -82,8 +82,21 @@ python -m fruitcls.train --config configs/experiments/baseline_rgb_ce_s0.yaml
 
 - Yalnızca `train` ve `val` yüklenir; `test` eğitim sırasında hiç yüklenmez.
 - Her epoch'ta train/val loss, accuracy ve macro-F1 hesaplanır.
-- En iyi checkpoint **val macro-F1**'e göre `best.pt` olarak kaydedilir. Val macro-F1, sabır kadar epoch boyunca
-  iyileşmezse eğitim durur.
+- Her epoch'ta ayrıca **sınıf dengeli val NLL** hesaplanır: her val görüntüsü için −log p(doğru sınıf), önce sınıf
+  içinde, sonra sınıflar arasında eşit ağırlıkla ortalanır. Softmax çıktısından, eğitim loss'undan bağımsız aynı
+  formülle hesaplandığı için CE ve weighted CE koşuları arasında karşılaştırılabilir.
+- `best.pt` şu kurala göre seçilir (her epoch o ana kadarki en iyiyle karşılaştırılır):
+  1. val macro-F1 yüksek olan;
+  2. macro-F1 farkı **0.001'den küçükse** eşitlik sayılır ve sınıf dengeli val NLL düşük olan seçilir;
+  3. NLL de eşitse (fark ≤ 1e-12) daha erken epoch korunur.
+- Early stopping için `train.nll_min_delta` (varsayılan 0.001) kullanılır; checkpoint seçimini değiştirmez.
+  Patience sayacı yalnızca yeni bir `best.pt` kaydedildiğinde **ve** bu checkpoint son sıfırlamadaki referansa göre
+  anlamlı iyileşme gösterdiğinde sıfırlanır: macro-F1 en az 0.001 yüksek, ya da F1 eşitken sınıf dengeli NLL en az
+  `nll_min_delta` düşük. Daha küçük NLL iyileşmeleri `best.pt`'yi günceller ama sayacı sıfırlamaz; birikerek eşiği
+  aşınca sıfırlar. Sabır kadar epoch boyunca sıfırlama olmazsa eğitim durur.
+- CE / weighted CE seçimi aynı kuralı `metrics.json` değerleri üzerinden uygular (`fruitcls.train.choose_loss`);
+  tam eşitlikte standart CE seçilir.
+- Aynı `name` ile daha önce sonuç yazılmış bir klasöre eğitim başlatılamaz (`FileExistsError`); eski sonuçlar korunur.
 - `train.loss: weighted_ce` seçilirse ağırlıklar `n / (C · n_c)` formülüyle, yalnızca train veri setinden hesaplanır.
 - Cihaz `device: auto` ise MPS kullanılır, MPS yoksa CPU.
 
@@ -92,10 +105,10 @@ python -m fruitcls.train --config configs/experiments/baseline_rgb_ce_s0.yaml
 | Dosya | İçerik |
 |---|---|
 | `config.yaml` | birleştirilmiş, eksiksiz config |
-| `history.csv` | epoch başına lr, loss, accuracy, macro-F1, süre |
+| `history.csv` | epoch başına lr, loss, accuracy, macro-F1, sınıf dengeli val NLL (`val_balanced_nll`), süre |
 | `curves.png` | loss ve macro-F1 eğrileri |
 | `best.pt` | en iyi checkpoint (git'e girmez) |
-| `metrics.json` | en iyi epoch, val macro-F1/accuracy, koşulan epoch sayısı, süre, cihaz, parametre sayısı, class weights |
+| `metrics.json` | en iyi epoch, val macro-F1/accuracy, `best_val_balanced_nll`, `selection_rule`, `f1_tie_tolerance`, `nll_min_delta`, koşulan epoch sayısı, süre, cihaz, parametre sayısı, class weights |
 
 Her koşu `results/experiment_log.csv` dosyasına otomatik olarak bir satır ekler. Satırda CLAUDE.md'nin istediği
 bütün alanlar bulunur: mimari, optimizer, lr, batch, epoch, loss, seed, durdurma kuralı, en iyi val metriği, süre,

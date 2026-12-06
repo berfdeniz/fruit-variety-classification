@@ -8,7 +8,8 @@ from torch import nn
 from torch.utils.data import Dataset
 
 from fruitcls.evaluate import compute_metrics, evaluate
-from fruitcls.train import compute_class_weights, load_config, parse_overrides, predict, make_loader, train
+from fruitcls.train import (compute_class_weights, is_better_checkpoint, load_config, make_loader,
+                             parse_overrides, predict, train)
 
 CLASSES = ["a", "b", "c"]
 COUNTS = {"train": [30, 20, 10], "val": [10, 10, 10], "test": [8, 8, 8]}
@@ -84,8 +85,14 @@ def test_training_end_to_end_writes_outputs_and_selects_best_val_macro_f1(tmp_pa
     for f in ("config.yaml", "history.csv", "curves.png", "best.pt", "metrics.json"):
         assert (run_dir / f).exists(), f
     history = pd.read_csv(run_dir / "history.csv")
-    assert metrics["best_val_macro_f1"] == pytest.approx(history.val_macro_f1.max())
-    assert metrics["best_epoch"] == int(history.loc[history.val_macro_f1.idxmax(), "epoch"])
+    best = None
+    for row in history.to_dict("records"):
+        if is_better_checkpoint(row, best):
+            best = row
+    assert metrics["best_epoch"] == int(best["epoch"])
+    assert metrics["best_val_macro_f1"] == pytest.approx(best["val_macro_f1"])
+    assert metrics["best_val_balanced_nll"] == pytest.approx(best["val_balanced_nll"])
+    assert metrics["f1_tie_tolerance"] == 0.001 and "selection_rule" in metrics
     assert metrics["best_val_macro_f1"] > 0.9
     assert [s for s, _ in CALLS] == ["train", "val"]
     log = pd.read_csv(tmp_path / "experiment_log.csv")
