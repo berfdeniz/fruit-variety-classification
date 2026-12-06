@@ -80,3 +80,19 @@ Amaç: CE / class-weighted CE kararını onaylanan seçim kuralıyla, üç seed 
 
 Kural sonucu `ce`. Seed bazında NLL farkı (weighted − CE) +0,000168, +0,002775, −0,002310; fark seed oynamasının içinde kalıyor. İki yöntem mevcut validation setinde ayırt edilebilir bir üstünlük göstermiyor; CE'nin istatistiksel veya pratik olarak üstün olduğu iddia edilmez. CE, önceden belirlenen kural gereği seçildi. Karar ve sınırlılık: `dataset_decisions.md` D3.
 
+
+## E2/E3 RGB referansı — Compact Residual CNN, yeni checkpoint kuralı
+
+Plan: `docs/e2_e3_plan.md` §2. Koşuları A yürüttü. Compact Residual CNN, ağırlıklar sıfırdan, AdamW, learning rate 0,001, weight decay 0,0001, batch size 64, cosine scheduler, en fazla 30 epoch, standart CE, RGB 100×100, train mean/std, geometrik augmentation açık, ColorJitter kapalı. Checkpoint: val macro-F1, 0,001 altı farkta sınıf dengeli val NLL, sonra erken epoch. Durdurma: patience 5, `nll_min_delta` 0,001. Üç koşunun config'leri yalnızca ad ve seed bakımından farklı. Resmî test kullanılmadı.
+
+| Seed | Seçilen / toplam epoch | Val macro-F1 | Val accuracy | Sınıf dengeli val NLL | Belirleyici ölçüt | Süre (s) | Cihaz | Eğriler |
+|---:|---:|---:|---:|---:|---|---:|---|---|
+| 0 | 13 / 13 | 1.000000 | 1.000000 | 0.009846 | NLL (F1 eşit) | 346.9 | mps | [Eğriler](../results/runs/e1sel_residual_rgb_ce_s0/curves.png) |
+| 1 | 17 / 19 | 1.000000 | 1.000000 | 0.001813 | NLL (F1 eşit) | 583.0 | mps | [Eğriler](../results/runs/e1sel_residual_rgb_ce_s1/curves.png) |
+| 2 | 15 / 20 | 1.000000 | 1.000000 | 0.001991 | NLL (F1 eşit) | 614.4 | mps | [Eğriler](../results/runs/e1sel_residual_rgb_ce_s2/curves.png) |
+
+| Model | Val macro-F1 ortalama ± örnek std | Val accuracy ortalama ± örnek std | Sınıf dengeli val NLL ortalama ± örnek std |
+|---|---:|---:|---:|
+| Compact Residual CNN | 1.000000 ± 0.000000 | 1.000000 ± 0.000000 | 0.004550 ± 0.004587 |
+
+Seed 0'da epoch 13 yeni en iyi checkpoint oldu ancak son anlamlı iyileşmeye (epoch 8) göre NLL kazancı 0,000614 ile `nll_min_delta` altında kaldı; patience 5'e ulaştığı için eğitim bu epoch'ta durdu. Bu, onaylanan durdurma kuralının beklenen davranışıdır. Seed 0'ın val eğrisinde epoch 4–5 ve 12'de geçici düşüşler var; bu koşunun NLL'i diğer iki seed'in yaklaşık beş katıdır.
