@@ -42,3 +42,7 @@ Temiz ve kaydırılmış test sonuçlarında macro-F1 ve accuracy ayrı raporlan
 ## Durum
 
 A’nın EfficientNetB0 oluşturucusu ve referans eğitim planı henüz repoda bulunmadığından bu modelin iki koşusu bekliyor. Temiz ve renk kaydırılmış resmî test, tüm modeller ve checkpoint’ler sabitlendikten sonra çalıştırılacak. Validation sonuçları [deney günlüğüne](experiment_log.md) kaydedilir.
+
+## Sınırlılık: checkpoint seçim kuralı
+
+Bu bölümdeki açık ve kapalı koşular eski checkpoint kuralıyla seçildi (val macro-F1'in en yüksek olduğu ilk epoch). Karşılaştırma kendi içinde tutarlıdır. Sonraki deneyler (E2, E3) yeni kuralla seçildiği için E4 sonuçları onlarla aynı tabloda doğrudan karşılaştırılmamalıdır. Ayrıntı: [E2/E3 planı §7](e2_e3_plan.md), [D3](dataset_decisions.md).
