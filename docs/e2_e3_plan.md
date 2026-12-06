@@ -1,6 +1,8 @@
 # E2 / E3 deney planı — grayscale ve düşük çözünürlük
 
-Durum: plan onaylandı, koşular başlamadı. Genel tasarım: `docs/project_plan.md` §4. Koşuları A yürütür.
+Durum (2026-12-07): residual RGB referansları (§2) ve E2 sıfırdan modeller (E2a, E2b, E2b tanısal) tamamlandı;
+sonuçlar `docs/experiment_log.md` dosyasında (PR #15–#17). E3 başlamadı. Pretrained kısımlar EfficientNetB0
+fabrikasını bekliyor. Genel tasarım: `docs/project_plan.md` §4. Koşuları A yürütür.
 
 ## 1. Ortak ilkeler
 
@@ -13,6 +15,10 @@ Durum: plan onaylandı, koşular başlamadı. Genel tasarım: `docs/project_plan
   koşulu değişir (`docs/interface.md` §5, `data.stats_condition`).
 - Seed: sıfırdan modeller 0, 1, 2; pretrained modeller 1 seed (0).
 - Mevcut koşular silinmez ve üzerine yazılmaz; aynı isimle eğitim kod tarafından engellenir.
+- Her değerlendirme `eval/<split>[_<tag>]/` altına yazılır ve her koşul kendine özgü bir tag kullanır.
+  Varsayılan modda `evaluate.py` var olan klasörün üzerine yazar; yalnızca tanısal mod (`--stats-source evaluated`)
+  bunu reddeder. Bu yüzden değerlendirme komutları hedef klasör varsa koşuyu atlar ve hiçbir değerlendirme
+  ikinci kez çalıştırılmaz.
 
 ### Sabit parametreler
 
@@ -37,7 +43,9 @@ Referans koşul: RGB, 100 px. Bütün koşular `configs/experiments/e1_baseline.
 | Koşu | Model | Seed | Durum |
 |---|---|---|---|
 | `e1sel_baseline_rgb_ce_s{0,1,2}` | Baseline CNN | 0–2 | mevcut (D3) |
-| `e1sel_residual_rgb_ce_s{0,1,2}` | Compact Residual CNN | 0–2 | koşulacak |
+| `e1sel_residual_rgb_ce_s{0,1,2}` | Compact Residual CNN | 0–2 | mevcut (PR #15) |
+
+Kullanılan komut (kayıt için; yeniden çalıştırılmaz):
 
 ```bash
 for seed in 0 1 2; do
@@ -50,6 +58,9 @@ Eski `e1_*` koşuları eski seçim kuralıyla eğitildiği için E2/E3 karşıla
 
 ## 3. E2 — Grayscale
 
+Durum: sıfırdan kısım tamamlandı (PR #16, #17). Sonuçlar: `docs/experiment_log.md` § E2. Aşağıdaki komutlar
+kayıt içindir ve yeniden çalıştırılmaz.
+
 Soru: renk bilgisi kaldırıldığında sınıflandırma, özellikle renge dayanan çiftler, nasıl etkilenir?
 
 Değişken: `data.color = gray`. Görüntü tek kanala çevrilip üç kanala kopyalanır; mimari değişmez. Gri eğitimde
@@ -59,6 +70,10 @@ normalizasyon gri train görüntülerinden hesaplanır.
 |---|---|---|---|
 | E2a | gray | gray val | renk olmadan öğrenilebilen ayrım |
 | E2b | rgb (referans) | gray val, RGB train istatistikleri | RGB modelin renge bağımlılığı |
+| E2b tanısal | rgb (referans) | gray val, gri train istatistikleri (`--stats-source evaluated`) | E2b'nin normalizasyon seçimine duyarlılığı |
+
+Değerlendirme klasörleri: E2a `e2_*/eval/val/`, E2b `e1sel_*/eval/val_gray/`, E2b tanısal
+`e1sel_*/eval/val_gray_graystats/`.
 
 | Koşu | Model | Seed |
 |---|---|---|
@@ -83,6 +98,8 @@ for seed in 0 1 2; do
     python -m fruitcls.evaluate --run "results/runs/e1sel_${model}_rgb_ce_s${seed}" --split val
     python -m fruitcls.evaluate --run "results/runs/e1sel_${model}_rgb_ce_s${seed}" --split val \
       --set data.color=gray --tag gray
+    python -m fruitcls.evaluate --run "results/runs/e1sel_${model}_rgb_ce_s${seed}" --split val \
+      --set data.color=gray --tag gray_graystats --stats-source evaluated
   done
 done
 ```
@@ -92,23 +109,40 @@ seed 0, `normalization: imagenet`, `input_size: 224`. İsimler `e2_<model>_{rgb,
 
 ## 4. E3 — Düşük çözünürlük
 
+Durum: başlamadı.
+
 Soru: görüntüdeki detay azaldığında performans nasıl düşer?
 
 Değişken: `data.resolution ∈ {64, 32}`. Görüntü PIL `BOX` (area) ile küçültülür, bilinear ile model giriş boyutuna
-(100) büyütülür. Mimari ve giriş boyutu sabittir; yalnızca bilgi içeriği azalır. Normalizasyon düşük çözünürlüklü
-train görüntülerinden hesaplanır.
+(100) büyütülür. Mimari ve giriş boyutu sabittir; yalnızca bilgi içeriği azalır. Diğer bütün ayarlar §1'deki sabit
+parametrelerdir; RGB referanslarından tek fark `data.resolution`'dır.
 
-| Karşılaştırma | Eğitim | Değerlendirme | Ölçtüğü |
+Normalizasyon: E3a koşuları kendi çözünürlüklerindeki train görüntülerinden hesaplanan mean/std ile eğitilir.
+İstatistikler `transforms.train_statistics` tarafından ham train görüntülerine yalnızca deterministik uzamsal dönüşüm
+(`spatial_transform`: BOX küçültme → bilinear büyütme) uygulanarak, augmentation ve ColorJitter'dan önce hesaplanır ve
+`data/normalization/<manifest-sha256>-<color>-<resolution>-<input_size>.json` olarak önbelleğe alınır. Val ve test
+dönüşümleri deterministiktir; geometrik augmentation (flip, ±10° rotation) yalnızca train'de, büyütülmüş 100 px
+görüntüye uygulanır.
+
+| Karşılaştırma | Eğitim | Değerlendirme | Normalizasyon | Ölçtüğü |
+|---|---|---|---|---|
+| E3a | 64 / 32 | aynı çözünürlükte val | kendi çözünürlüğünün train istatistikleri | düşük çözünürlükte öğrenilebilen ayrım |
+| E3b (ana) | 100 (referans) | 64 ve 32 val | 100 px RGB train istatistikleri (eğitim koşulu) | yüksek çözünürlükte eğitilen modelin dayanıklılığı |
+| E3b tanısal | 100 (referans) | 64 ve 32 val | 64 / 32 px train istatistikleri (`--stats-source evaluated`) | E3b'nin normalizasyon seçimine duyarlılığı |
+
+E3b'nin ana sonucu 100 px eğitim istatistikleriyle üretilir (protokol, `docs/interface.md` §5). Tanısal değerlendirme
+ayrı raporlanır, E3b'nin yerine geçmez ve hiçbir seçimde kullanılmaz. Düşük çözünürlükte kanal ortalamaları neredeyse
+değişmez, std biraz düşer; bu yüzden tanısal farkın E2b'dekinden küçük olması beklenir, ancak bu ölçülmeden
+varsayılmaz.
+
+| Koşu | Model | Seed | Eşleştiği RGB 100 px referansı |
 |---|---|---|---|
-| E3a | 64 / 32 | aynı çözünürlükte val | düşük çözünürlükte öğrenilebilen ayrım |
-| E3b | 100 (referans) | 64 ve 32 val, 100 px train istatistikleri | yüksek çözünürlükte eğitilen modelin dayanıklılığı |
+| `e3_baseline_res64_ce_s{0,1,2}` | Baseline CNN | 0–2 | `e1sel_baseline_rgb_ce_s{0,1,2}` |
+| `e3_baseline_res32_ce_s{0,1,2}` | Baseline CNN | 0–2 | `e1sel_baseline_rgb_ce_s{0,1,2}` |
+| `e3_residual_res64_ce_s{0,1,2}` | Compact Residual CNN | 0–2 | `e1sel_residual_rgb_ce_s{0,1,2}` |
+| `e3_residual_res32_ce_s{0,1,2}` | Compact Residual CNN | 0–2 | `e1sel_residual_rgb_ce_s{0,1,2}` |
 
-| Koşu | Model | Seed |
-|---|---|---|
-| `e3_baseline_res64_ce_s{0,1,2}` | Baseline CNN | 0–2 |
-| `e3_baseline_res32_ce_s{0,1,2}` | Baseline CNN | 0–2 |
-| `e3_residual_res64_ce_s{0,1,2}` | Compact Residual CNN | 0–2 |
-| `e3_residual_res32_ce_s{0,1,2}` | Compact Residual CNN | 0–2 |
+Eşleştirme aynı model ve aynı seed ile yapılır (ör. `e3_residual_res32_ce_s1` ↔ `e1sel_residual_rgb_ce_s1`).
 
 ```bash
 for seed in 0 1 2; do
@@ -121,22 +155,49 @@ for seed in 0 1 2; do
 done
 ```
 
-Değerlendirme (eğitim yok):
+Değerlendirme klasörleri (hepsi val; mevcut `e1sel_*` klasörleri `val`, `val_gray`, `val_gray_graystats` ile çakışmaz):
+
+| Değerlendirme | Koşu | Tag | Klasör | Adet |
+|---|---|---|---|---:|
+| E3a | `e3_*` | — | `e3_*/eval/val/` | 12 |
+| RGB 100 px referansı | `e1sel_*` | — | `e1sel_*/eval/val/` (mevcut, yeniden çalıştırılmaz) | 0 |
+| E3b (ana) | `e1sel_*` | `res64`, `res32` | `e1sel_*/eval/val_res64/`, `val_res32/` | 12 |
+| E3b tanısal | `e1sel_*` | `res64_resstats`, `res32_resstats` | `e1sel_*/eval/val_res64_resstats/`, `val_res32_resstats/` | 12 |
+
+Değerlendirme (eğitim yok; E3a eğitimleri bittikten sonra). Hedef klasör varsa komut atlanır:
 
 ```bash
+run_eval() {  # run_eval <run> <out> [evaluate argümanları...]
+  local run="results/runs/$1" out="results/runs/$1/eval/$2"; shift 2
+  if [ -e "$out" ]; then echo "atlandı (mevcut): $out"; return; fi
+  python -m fruitcls.evaluate --run "$run" --split val "$@"
+}
 for seed in 0 1 2; do
   for model in baseline residual; do
     for res in 64 32; do
-      python -m fruitcls.evaluate --run "results/runs/e3_${model}_res${res}_ce_s${seed}" --split val
-      python -m fruitcls.evaluate --run "results/runs/e1sel_${model}_rgb_ce_s${seed}" --split val \
+      run_eval "e3_${model}_res${res}_ce_s${seed}" val
+      run_eval "e1sel_${model}_rgb_ce_s${seed}" "val_res${res}" \
         --set "data.resolution=${res}" --tag "res${res}"
     done
   done
 done
 ```
 
+Tanısal değerlendirme (ayrı adım, E3b'den sonra):
+
+```bash
+for seed in 0 1 2; do
+  for model in baseline residual; do
+    for res in 64 32; do
+      run_eval "e1sel_${model}_rgb_ce_s${seed}" "val_res${res}_resstats" \
+        --set "data.resolution=${res}" --tag "res${res}_resstats" --stats-source evaluated
+    done
+  done
+done
+```
+
 Pretrained kısım (fabrikadan sonra): EfficientNetB0, `res64` ve `res32`, seed 0, `input_size: 224`. Referans E2'deki
-`e2_efficientnet_b0_rgb_ce_s0` koşusudur.
+`e2_efficientnet_b0_rgb_ce_s0` koşusudur; bu koşu henüz yoktur.
 
 ## 5. Metrikler ve raporlama
 
@@ -147,22 +208,39 @@ Pretrained kısım (fabrikadan sonra): EfficientNetB0, `res64` ve `res32`, seed 
 - Seed bazında eşleştirilmiş fark: koşul − RGB 100 px referans (aynı model, aynı seed).
 - Sınıf bazında F1 (`per_class.csv`) ve confusion matrix. E2 için özellikle Golden–Granny Smith, Lemon–Lemon Meyer ve
   Cherry 1–Plum; E3 için ilk bozulan sınıflar.
-- E3: her model için 100 / 64 / 32 px performans eğrisi; E3a ve E3b ayrı çizgiler.
+- E3: her model için 100 / 64 / 32 px performans eğrisi; E3a ve E3b ayrı çizgiler. 100 px noktası iki çizgide de
+  `e1sel_*/eval/val/` sonucudur.
+- E3 eşleştirilmiş farklar (seed başına, sonra ortalama ± örnek std): E3a − referans, E3b − referans ve aynı
+  çözünürlükte E3a − E3b. E3b tanısal sonuçlar ayrı tabloda, E3b ana sonucuna göre fark olarak verilir.
+- **Yorum sınırı (E3a − E3b):** karşılaştırma aynı çözünürlükte yapılsa da normalizasyon koşulları farklıdır: E3a
+  kendi çözünürlüğünün train istatistiklerini, E3b ana değerlendirmesi 100 px train istatistiklerini kullanır. Bu
+  nedenle fark yalnızca eğitim çözünürlüğüne bağlanamaz. Normalizasyon etkisini değerlendirmek için E3b tanısal
+  sonuçları ayrıca raporlanır; E3b tanısal ile E3a aynı çözünürlüğün train istatistiklerini kullandığından
+  E3a − E3b tanısal farkı da yanında verilir. Bu fark normalizasyonu eşitler, ancak modeller farklı koşullarda
+  eğitildiği için yine yalnızca betimsel olarak yorumlanır.
+- E3 normalizasyon değerleri: 64 ve 32 px train mean/std, `metrics.json` içindeki `normalization.mean/std` ile birlikte
+  raporlanır.
 - B6 için gri modellerin örnek bazlı tahminleri (`eval/val/predictions.csv`).
-- Sonuçlar `docs/experiment_log.md` dosyasına, figürler `reports/figures/` altına yazılır.
+- Sonuçlar `docs/experiment_log.md` dosyasına, figürler `reports/figures/` altına yazılır. Çapraz koşul ve tanısal
+  değerlendirmeler eğitim koşusu olmadığı için `results/experiment_log.csv` dosyasına yazılmaz.
 
 Beklenen sınırlılık: aynı koşulda eğitilip değerlendirilen modellerde val macro-F1 yine 1,0'a doyabilir. Bu durumda
-farklar NLL'de ve çapraz koşul değerlendirmelerinde aranır; doygunluk raporda olduğu gibi belirtilir. Her sınıf tek
-fiziksel meyveden oluştuğu için sonuçlar gerçek dünyaya genelleme iddiası taşımaz (D5).
+farklar NLL'de ve çapraz koşul değerlendirmelerinde aranır; doygunluk raporda olduğu gibi belirtilir. Üç seed ile
+anlamlılık iddiası yapılmaz; MPS'te aynı seed bit düzeyinde aynı sonucu garanti etmez. Her sınıf tek fiziksel meyveden
+oluştuğu için sonuçlar gerçek dünyaya genelleme iddiası taşımaz (D5).
 
 ## 6. Sıra ve tahmini maliyet
 
-| Adım | Koşu | Tahmini süre (MPS) |
+Süreler E1sel/E2 koşularının ölçülen eğitim sürelerine dayanır (`results/experiment_log.csv`, MPS): Baseline CNN
+178–353 s (ortalama ~240 s), Compact Residual CNN 347–702 s (ortalama ~600 s).
+
+| Adım | Koşu | Süre (MPS) |
 |---|---:|---|
-| Residual RGB referansları | 3 | ~25–30 dk |
-| E2 sıfırdan | 6 | ~35–40 dk |
-| E3 sıfırdan | 12 | ~70–80 dk |
-| Çapraz koşul değerlendirmeleri | 18 değerlendirme | birkaç dakika |
+| Residual RGB referansları | 3 | tamamlandı (~26 dk) |
+| E2 sıfırdan | 6 | tamamlandı (~47 dk) |
+| E3a sıfırdan | 12 | ~85 dk tahmini (aralık ~55–105 dk); ilk 64/32 koşusunda istatistik hesabı ve örnek başına ek resize maliyeti ölçülmedi |
+| E3b + E3a değerlendirmeleri | 24 değerlendirme | birkaç dakika |
+| E3b tanısal | 12 değerlendirme | birkaç dakika |
 | Pretrained kısımlar | 8 | EfficientNetB0 fabrikasından sonra |
 
 ## 7. E4 ile ilgili sınırlılık
