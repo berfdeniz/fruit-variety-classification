@@ -1,0 +1,37 @@
+family,model,model_label,condition,condition_label,n_seeds,macro_f1_mean,macro_f1_std,accuracy_mean,accuracy_std,balanced_nll_mean,balanced_nll_std
+scratch,baseline,Baseline CNN,rgb,RGB → RGB,3,1.000000,0.000000,1.000000,0.000000,0.003060,0.001037
+scratch,baseline,Baseline CNN,e2a_gray,E2a: gray → gray,3,0.980822,0.008439,0.980950,0.006881,0.060171,0.020920
+scratch,baseline,Baseline CNN,e2b_gray,E2b: RGB → gray,3,0.211225,0.035008,0.320852,0.033269,3.472997,0.222001
+scratch,baseline,Baseline CNN,e3a_64,E3a: 64 px → 64 px,3,1.000000,0.000000,1.000000,0.000000,0.001039,0.000351
+scratch,baseline,Baseline CNN,e3a_32,E3a: 32 px → 32 px,3,1.000000,0.000000,1.000000,0.000000,0.001959,0.000775
+scratch,baseline,Baseline CNN,e3b_64,E3b: 100 px → 64 px,3,1.000000,0.000000,1.000000,0.000000,0.004094,0.000925
+scratch,baseline,Baseline CNN,e3b_32,E3b: 100 px → 32 px,3,0.936518,0.016344,0.950920,0.013707,0.164788,0.024323
+scratch,baseline,Baseline CNN,e4_off_shift,"E4: jitter off, colour-shifted",3,0.277781,0.029153,0.351258,0.022350,5.090027,0.621970
+scratch,baseline,Baseline CNN,e4_on_clean,"E4: jitter on, clean",3,0.999085,0.000807,0.999155,0.000745,0.007204,0.002856
+scratch,baseline,Baseline CNN,e4_on_shift,"E4: jitter on, colour-shifted",3,0.537191,0.051754,0.584835,0.049888,1.135732,0.195302
+scratch,residual,Compact Residual CNN,rgb,RGB → RGB,3,1.000000,0.000000,1.000000,0.000000,0.003081,0.002333
+scratch,residual,Compact Residual CNN,e2a_gray,E2a: gray → gray,3,0.987499,0.004655,0.986299,0.005117,0.031144,0.004849
+scratch,residual,Compact Residual CNN,e2b_gray,E2b: RGB → gray,3,0.171236,0.037039,0.298893,0.010876,4.410471,0.116589
+scratch,residual,Compact Residual CNN,e3a_64,E3a: 64 px → 64 px,3,0.999736,0.000458,0.999718,0.000488,0.010838,0.014295
+scratch,residual,Compact Residual CNN,e3a_32,E3a: 32 px → 32 px,3,1.000000,0.000000,1.000000,0.000000,0.000990,0.000270
+scratch,residual,Compact Residual CNN,e3b_64,E3b: 100 px → 64 px,3,1.000000,0.000000,1.000000,0.000000,0.004051,0.004267
+scratch,residual,Compact Residual CNN,e3b_32,E3b: 100 px → 32 px,3,0.990718,0.016077,0.990616,0.016254,0.024857,0.033021
+scratch,residual,Compact Residual CNN,e4_off_shift,"E4: jitter off, colour-shifted",3,0.117443,0.025991,0.222222,0.022249,8.201714,1.018609
+scratch,residual,Compact Residual CNN,e4_on_clean,"E4: jitter on, clean",3,0.995037,0.008597,0.995495,0.007802,0.035229,0.054747
+scratch,residual,Compact Residual CNN,e4_on_shift,"E4: jitter on, colour-shifted",3,0.348375,0.094458,0.405781,0.073238,2.367066,0.820470
+pretrained,mobilenet_v2,MobileNetV2,rgb,RGB → RGB,1,1.000000,,1.000000,,0.000021,
+pretrained,mobilenet_v2,MobileNetV2,e2a_gray,E2a: gray → gray,1,0.992479,,0.991836,,0.020769,
+pretrained,mobilenet_v2,MobileNetV2,e2b_gray,E2b: RGB → gray,1,0.418357,,0.494651,,3.240982,
+pretrained,efficientnet_b0,EfficientNetB0,rgb,RGB → RGB,1,1.000000,,1.000000,,0.000200,
+pretrained,efficientnet_b0,EfficientNetB0,e2a_gray,E2a: gray → gray,1,0.999390,,0.999437,,0.002638,
+pretrained,efficientnet_b0,EfficientNetB0,e2b_gray,E2b: RGB → gray,1,0.528915,,0.573480,,1.715082,
+pretrained,efficientnet_b0,EfficientNetB0,e3a_64,E3a: 64 px → 64 px,1,1.000000,,1.000000,,0.000228,
+pretrained,efficientnet_b0,EfficientNetB0,e3a_32,E3a: 32 px → 32 px,1,1.000000,,1.000000,,0.001134,
+pretrained,efficientnet_b0,EfficientNetB0,e3b_64,E3b: 100 px → 64 px,1,1.000000,,1.000000,,0.000935,
+pretrained,efficientnet_b0,EfficientNetB0,e3b_32,E3b: 100 px → 32 px,1,0.824153,,0.830800,,0.467648,
+pretrained,efficientnet_b0,EfficientNetB0,e4_off_shift,"E4: jitter off, colour-shifted",1,0.598927,,0.651182,,1.329440,
+pretrained,efficientnet_b0,EfficientNetB0,e4_on_clean,"E4: jitter on, clean",1,1.000000,,1.000000,,0.000793,
+pretrained,efficientnet_b0,EfficientNetB0,e4_on_shift,"E4: jitter on, colour-shifted",1,0.930252,,0.928773,,0.156784,
+pretrained,resnet50,ResNet50,rgb,RGB → RGB,1,1.000000,,1.000000,,0.000461,
+pretrained,resnet50,ResNet50,e2a_gray,E2a: gray → gray,1,0.999695,,0.999718,,0.000852,
+pretrained,resnet50,ResNet50,e2b_gray,E2b: RGB → gray,1,0.498350,,0.549268,,2.249118,

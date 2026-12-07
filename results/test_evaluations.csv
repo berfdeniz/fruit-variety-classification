@@ -1,0 +1,77 @@
+evaluated_at,run,tag,checkpoint_epoch,macro_f1,accuracy,n,overrides
+2026-12-07T18:33:49+00:00,e1sel_baseline_rgb_ce_s0,,10,1.0,1.0,3552,{}
+2026-12-07T18:33:53+00:00,e1sel_baseline_rgb_ce_s0,colorshift,10,0.2946,0.3643,3552,"{""data"": {""color_shift"": ""e4""}}"
+2026-12-07T18:33:55+00:00,e1sel_baseline_rgb_ce_s0,gray,10,0.2463,0.353,3552,"{""data"": {""color"": ""gray""}}"
+2026-12-07T18:33:58+00:00,e1sel_baseline_rgb_ce_s0,res32,10,0.9523,0.9626,3552,"{""data"": {""resolution"": 32}}"
+2026-12-07T18:34:01+00:00,e1sel_baseline_rgb_ce_s0,res64,10,1.0,1.0,3552,"{""data"": {""resolution"": 64}}"
+2026-12-07T18:34:03+00:00,e1sel_baseline_rgb_ce_s1,,17,1.0,1.0,3552,{}
+2026-12-07T18:34:06+00:00,e1sel_baseline_rgb_ce_s1,colorshift,17,0.2441,0.3255,3552,"{""data"": {""color_shift"": ""e4""}}"
+2026-12-07T18:34:09+00:00,e1sel_baseline_rgb_ce_s1,gray,17,0.1763,0.2866,3552,"{""data"": {""color"": ""gray""}}"
+2026-12-07T18:34:12+00:00,e1sel_baseline_rgb_ce_s1,res32,17,0.9376,0.9544,3552,"{""data"": {""resolution"": 32}}"
+2026-12-07T18:34:14+00:00,e1sel_baseline_rgb_ce_s1,res64,17,1.0,1.0,3552,"{""data"": {""resolution"": 64}}"
+2026-12-07T18:34:17+00:00,e1sel_baseline_rgb_ce_s2,,12,1.0,1.0,3552,{}
+2026-12-07T18:34:20+00:00,e1sel_baseline_rgb_ce_s2,colorshift,12,0.2946,0.364,3552,"{""data"": {""color_shift"": ""e4""}}"
+2026-12-07T18:34:22+00:00,e1sel_baseline_rgb_ce_s2,gray,12,0.2111,0.3229,3552,"{""data"": {""color"": ""gray""}}"
+2026-12-07T18:34:25+00:00,e1sel_baseline_rgb_ce_s2,res32,12,0.9197,0.9358,3552,"{""data"": {""resolution"": 32}}"
+2026-12-07T18:34:28+00:00,e1sel_baseline_rgb_ce_s2,res64,12,1.0,1.0,3552,"{""data"": {""resolution"": 64}}"
+2026-12-07T18:34:31+00:00,e1sel_residual_rgb_ce_s0,,13,1.0,1.0,3552,{}
+2026-12-07T18:34:35+00:00,e1sel_residual_rgb_ce_s0,colorshift,13,0.1415,0.2421,3552,"{""data"": {""color_shift"": ""e4""}}"
+2026-12-07T18:34:39+00:00,e1sel_residual_rgb_ce_s0,gray,13,0.1521,0.2979,3552,"{""data"": {""color"": ""gray""}}"
+2026-12-07T18:34:43+00:00,e1sel_residual_rgb_ce_s0,res32,13,0.9722,0.9718,3552,"{""data"": {""resolution"": 32}}"
+2026-12-07T18:34:46+00:00,e1sel_residual_rgb_ce_s0,res64,13,1.0,1.0,3552,"{""data"": {""resolution"": 64}}"
+2026-12-07T18:34:50+00:00,e1sel_residual_rgb_ce_s1,,17,1.0,1.0,3552,{}
+2026-12-07T18:34:54+00:00,e1sel_residual_rgb_ce_s1,colorshift,17,0.0899,0.1982,3552,"{""data"": {""color_shift"": ""e4""}}"
+2026-12-07T18:34:57+00:00,e1sel_residual_rgb_ce_s1,gray,17,0.1477,0.2886,3552,"{""data"": {""color"": ""gray""}}"
+2026-12-07T18:35:01+00:00,e1sel_residual_rgb_ce_s1,res32,17,1.0,1.0,3552,"{""data"": {""resolution"": 32}}"
+2026-12-07T18:35:05+00:00,e1sel_residual_rgb_ce_s1,res64,17,1.0,1.0,3552,"{""data"": {""resolution"": 64}}"
+2026-12-07T18:35:08+00:00,e1sel_residual_rgb_ce_s2,,15,1.0,1.0,3552,{}
+2026-12-07T18:35:12+00:00,e1sel_residual_rgb_ce_s2,colorshift,15,0.1209,0.2264,3552,"{""data"": {""color_shift"": ""e4""}}"
+2026-12-07T18:35:16+00:00,e1sel_residual_rgb_ce_s2,gray,15,0.2139,0.3102,3552,"{""data"": {""color"": ""gray""}}"
+2026-12-07T18:35:20+00:00,e1sel_residual_rgb_ce_s2,res32,15,1.0,1.0,3552,"{""data"": {""resolution"": 32}}"
+2026-12-07T18:35:23+00:00,e1sel_residual_rgb_ce_s2,res64,15,1.0,1.0,3552,"{""data"": {""resolution"": 64}}"
+2026-12-07T18:35:26+00:00,e2_baseline_gray_ce_s0,,9,0.9728,0.9749,3552,{}
+2026-12-07T18:35:28+00:00,e2_baseline_gray_ce_s1,,11,0.98,0.9794,3552,{}
+2026-12-07T18:35:31+00:00,e2_baseline_gray_ce_s2,,16,0.9896,0.9885,3552,{}
+2026-12-07T18:35:46+00:00,e2_efficientnet_b0_gray_ce_s0,,12,0.9994,0.9994,3552,{}
+2026-12-07T18:36:00+00:00,e2_efficientnet_b0_rgb_ce_s0,,12,1.0,1.0,3552,{}
+2026-12-07T18:36:17+00:00,e2_efficientnet_b0_rgb_ce_s0,colorshift,12,0.5989,0.6512,3552,"{""data"": {""color_shift"": ""e4""}}"
+2026-12-07T18:36:31+00:00,e2_efficientnet_b0_rgb_ce_s0,gray,12,0.5289,0.5735,3552,"{""data"": {""color"": ""gray""}}"
+2026-12-07T18:36:46+00:00,e2_efficientnet_b0_rgb_ce_s0,res32,12,0.8242,0.8308,3552,"{""data"": {""resolution"": 32}}"
+2026-12-07T18:37:00+00:00,e2_efficientnet_b0_rgb_ce_s0,res64,12,1.0,1.0,3552,"{""data"": {""resolution"": 64}}"
+2026-12-07T18:37:11+00:00,e2_mobilenet_v2_gray_ce_s0,,5,0.9925,0.9918,3552,{}
+2026-12-07T18:37:22+00:00,e2_mobilenet_v2_rgb_ce_s0,,12,1.0,1.0,3552,{}
+2026-12-07T18:37:32+00:00,e2_mobilenet_v2_rgb_ce_s0,gray,12,0.4184,0.4947,3552,"{""data"": {""color"": ""gray""}}"
+2026-12-07T18:37:36+00:00,e2_residual_gray_ce_s0,,16,0.9823,0.9806,3552,{}
+2026-12-07T18:37:40+00:00,e2_residual_gray_ce_s1,,12,0.9912,0.9904,3552,{}
+2026-12-07T18:37:43+00:00,e2_residual_gray_ce_s2,,15,0.989,0.9879,3552,{}
+2026-12-07T18:38:14+00:00,e2_resnet50_gray_ce_s0,,14,0.9997,0.9997,3552,{}
+2026-12-07T18:38:45+00:00,e2_resnet50_rgb_ce_s0,,5,1.0,1.0,3552,{}
+2026-12-07T18:39:15+00:00,e2_resnet50_rgb_ce_s0,gray,5,0.4983,0.5493,3552,"{""data"": {""color"": ""gray""}}"
+2026-12-07T18:39:18+00:00,e3_baseline_res32_ce_s0,,10,1.0,1.0,3552,{}
+2026-12-07T18:39:20+00:00,e3_baseline_res32_ce_s1,,17,1.0,1.0,3552,{}
+2026-12-07T18:39:23+00:00,e3_baseline_res32_ce_s2,,17,1.0,1.0,3552,{}
+2026-12-07T18:39:26+00:00,e3_baseline_res64_ce_s0,,17,1.0,1.0,3552,{}
+2026-12-07T18:39:29+00:00,e3_baseline_res64_ce_s1,,24,1.0,1.0,3552,{}
+2026-12-07T18:39:31+00:00,e3_baseline_res64_ce_s2,,17,1.0,1.0,3552,{}
+2026-12-07T18:39:46+00:00,e3_efficientnet_b0_res32_ce_s0,,10,1.0,1.0,3552,{}
+2026-12-07T18:40:01+00:00,e3_efficientnet_b0_res64_ce_s0,,12,1.0,1.0,3552,{}
+2026-12-07T18:40:04+00:00,e3_residual_res32_ce_s0,,26,1.0,1.0,3552,{}
+2026-12-07T18:40:08+00:00,e3_residual_res32_ce_s1,,17,1.0,1.0,3552,{}
+2026-12-07T18:40:12+00:00,e3_residual_res32_ce_s2,,15,1.0,1.0,3552,{}
+2026-12-07T18:40:16+00:00,e3_residual_res64_ce_s0,,10,1.0,1.0,3552,{}
+2026-12-07T18:40:19+00:00,e3_residual_res64_ce_s1,,17,1.0,1.0,3552,{}
+2026-12-07T18:40:23+00:00,e3_residual_res64_ce_s2,,3,0.9992,0.9992,3552,{}
+2026-12-07T18:40:26+00:00,e4sel_baseline_rgb_jitter_ce_s0,,14,0.9985,0.9986,3552,{}
+2026-12-07T18:40:29+00:00,e4sel_baseline_rgb_jitter_ce_s0,colorshift,14,0.5761,0.6242,3552,"{""data"": {""color_shift"": ""e4""}}"
+2026-12-07T18:40:31+00:00,e4sel_baseline_rgb_jitter_ce_s1,,18,0.9988,0.9989,3552,{}
+2026-12-07T18:40:34+00:00,e4sel_baseline_rgb_jitter_ce_s1,colorshift,18,0.557,0.6016,3552,"{""data"": {""color_shift"": ""e4""}}"
+2026-12-07T18:40:37+00:00,e4sel_baseline_rgb_jitter_ce_s2,,21,1.0,1.0,3552,{}
+2026-12-07T18:40:40+00:00,e4sel_baseline_rgb_jitter_ce_s2,colorshift,21,0.4785,0.5287,3552,"{""data"": {""color_shift"": ""e4""}}"
+2026-12-07T18:40:54+00:00,e4sel_efficientnet_b0_rgb_jitter_ce_s0,,13,1.0,1.0,3552,{}
+2026-12-07T18:41:10+00:00,e4sel_efficientnet_b0_rgb_jitter_ce_s0,colorshift,13,0.9303,0.9288,3552,"{""data"": {""color_shift"": ""e4""}}"
+2026-12-07T18:41:14+00:00,e4sel_residual_rgb_jitter_ce_s0,,4,0.9851,0.9865,3552,{}
+2026-12-07T18:41:18+00:00,e4sel_residual_rgb_jitter_ce_s0,colorshift,4,0.2398,0.3221,3552,"{""data"": {""color_shift"": ""e4""}}"
+2026-12-07T18:41:21+00:00,e4sel_residual_rgb_jitter_ce_s1,,25,1.0,1.0,3552,{}
+2026-12-07T18:41:25+00:00,e4sel_residual_rgb_jitter_ce_s1,colorshift,25,0.4116,0.4372,3552,"{""data"": {""color_shift"": ""e4""}}"
+2026-12-07T18:41:29+00:00,e4sel_residual_rgb_jitter_ce_s2,,25,1.0,1.0,3552,{}
+2026-12-07T18:41:33+00:00,e4sel_residual_rgb_jitter_ce_s2,colorshift,25,0.3938,0.4581,3552,"{""data"": {""color_shift"": ""e4""}}"

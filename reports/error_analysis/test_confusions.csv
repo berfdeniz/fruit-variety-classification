@@ -1,0 +1,698 @@
+family,model,model_label,seed,condition,run,eval_folder,true,pred,count
+scratch,baseline,Baseline CNN,0,e2a_gray,e2_baseline_gray_ce_s0,test,Peach 1,Nectarine 1,62
+scratch,baseline,Baseline CNN,0,e2a_gray,e2_baseline_gray_ce_s0,test,Avocado 1,Nectarine 1,20
+scratch,baseline,Baseline CNN,0,e2a_gray,e2_baseline_gray_ce_s0,test,Cherry Rainier 1,Grape White 1,7
+scratch,baseline,Baseline CNN,1,e2a_gray,e2_baseline_gray_ce_s1,test,Cherry Rainier 1,Grape White 1,37
+scratch,baseline,Baseline CNN,1,e2a_gray,e2_baseline_gray_ce_s1,test,Peach 1,Nectarine 1,32
+scratch,baseline,Baseline CNN,1,e2a_gray,e2_baseline_gray_ce_s1,test,Cherry Rainier 1,Pear Williams 1,3
+scratch,baseline,Baseline CNN,1,e2a_gray,e2_baseline_gray_ce_s1,test,Apple Granny Smith 1,Nectarine 1,1
+scratch,baseline,Baseline CNN,2,e2a_gray,e2_baseline_gray_ce_s2,test,Cherry Rainier 1,Grape White 1,29
+scratch,baseline,Baseline CNN,2,e2a_gray,e2_baseline_gray_ce_s2,test,Cherry Rainier 1,Pear Williams 1,11
+scratch,baseline,Baseline CNN,2,e2a_gray,e2_baseline_gray_ce_s2,test,Pear Williams 1,Apple Golden 1,1
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Mango 1,Grape Blue 1,166
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Cherry 1,Grape Blue 1,164
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Nectarine 1,Grape Blue 1,164
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Lemon Meyer 1,Grape White 1,161
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Plum 1,Grape Blue 1,151
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Peach 1,Grape Blue 1,149
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Avocado 1,Grape Blue 1,137
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Kiwi 1,Grape Blue 1,136
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Lemon 1,Grape White 1,122
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Pear Williams 1,Banana 1,109
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Apple Golden 1,Grape White 1,92
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Apple Granny Smith 1,Grape White 1,84
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Pear Red 1,Cherry Rainier 1,77
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Grape White 1,Cherry Rainier 1,77
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Pear Red 1,Grape Blue 1,74
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Apple Granny Smith 1,Cherry Rainier 1,71
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Apple Golden 1,Cherry Rainier 1,68
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Pear Red 1,Grape White 1,64
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Cherry Rainier 1,Grape White 1,48
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Lemon 1,Cherry Rainier 1,42
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Apple Red Delicious 1,Grape Blue 1,27
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Kiwi 1,Cherry Rainier 1,20
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Strawberry 1,Grape Blue 1,18
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Peach 1,Cherry Rainier 1,15
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Cherry Rainier 1,Grape Blue 1,14
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Pear Williams 1,Grape White 1,13
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Pear Williams 1,Cherry Rainier 1,8
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Pear Red 1,Strawberry 1,7
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Apple Granny Smith 1,Strawberry 1,6
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Avocado 1,Strawberry 1,6
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Lemon Meyer 1,Cherry Rainier 1,5
+scratch,baseline,Baseline CNN,0,e2b_gray,e1sel_baseline_rgb_ce_s0,test_gray,Apple Granny Smith 1,Grape Blue 1,3
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Apple Red Delicious 1,Grape Blue 1,166
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Pear Williams 1,Banana 1,166
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Lemon Meyer 1,Grape White 1,166
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Apple Granny Smith 1,Grape Blue 1,164
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Cherry 1,Grape Blue 1,164
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Peach 1,Grape Blue 1,164
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Nectarine 1,Grape Blue 1,164
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Mango 1,Grape Blue 1,164
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Plum 1,Grape Blue 1,151
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Pear Red 1,Grape Blue 1,146
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Kiwi 1,Apple Red Delicious 1,122
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Apple Golden 1,Apple Red Delicious 1,106
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Cherry Rainier 1,Grape White 1,106
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Avocado 1,Grape Blue 1,82
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Pear Red 1,Apple Red Delicious 1,76
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Lemon 1,Grape White 1,68
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Grape White 1,Cherry Rainier 1,61
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Avocado 1,Strawberry 1,61
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Lemon 1,Banana 1,53
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Lemon 1,Apple Red Delicious 1,43
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Cherry Rainier 1,Grape Blue 1,40
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Apple Golden 1,Grape White 1,36
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Kiwi 1,Grape Blue 1,34
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Apple Golden 1,Banana 1,13
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Strawberry 1,Grape Blue 1,11
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Apple Golden 1,Pear Williams 1,5
+scratch,baseline,Baseline CNN,1,e2b_gray,e1sel_baseline_rgb_ce_s1,test_gray,Mango 1,Apple Red Delicious 1,2
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Pear Red 1,Grape Blue 1,185
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Mango 1,Grape Blue 1,166
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Cherry 1,Grape Blue 1,164
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Peach 1,Grape Blue 1,164
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Nectarine 1,Grape Blue 1,164
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Apple Granny Smith 1,Grape Blue 1,158
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Kiwi 1,Grape Blue 1,156
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Pear Williams 1,Banana 1,153
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Plum 1,Grape Blue 1,149
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Lemon 1,Grape White 1,129
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Lemon Meyer 1,Grape White 1,98
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Cherry Rainier 1,Grape White 1,89
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Apple Golden 1,Grape White 1,82
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Avocado 1,Grape Blue 1,80
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Apple Golden 1,Pineapple 1,76
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Grape White 1,Cherry Rainier 1,70
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Lemon Meyer 1,Cherry Rainier 1,68
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Avocado 1,Strawberry 1,61
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Pear Red 1,Pear Williams 1,37
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Cherry Rainier 1,Grape Blue 1,37
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Apple Red Delicious 1,Grape Blue 1,35
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Lemon 1,Cherry Rainier 1,35
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Cherry Rainier 1,Apple Red Delicious 1,13
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Strawberry 1,Grape Blue 1,12
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Strawberry 1,Pineapple 1,10
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Apple Granny Smith 1,Grape White 1,6
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Apple Golden 1,Grape Blue 1,2
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Pear Williams 1,Grape White 1,2
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Strawberry 1,Plum 1,2
+scratch,baseline,Baseline CNN,2,e2b_gray,e1sel_baseline_rgb_ce_s2,test_gray,Avocado 1,Plum 1,2
+scratch,baseline,Baseline CNN,0,e3b_32,e1sel_baseline_rgb_ce_s0,test_res32,Strawberry 1,Pear Red 1,68
+scratch,baseline,Baseline CNN,0,e3b_32,e1sel_baseline_rgb_ce_s0,test_res32,Strawberry 1,Banana 1,42
+scratch,baseline,Baseline CNN,0,e3b_32,e1sel_baseline_rgb_ce_s0,test_res32,Strawberry 1,Pear Williams 1,15
+scratch,baseline,Baseline CNN,0,e3b_32,e1sel_baseline_rgb_ce_s0,test_res32,Pineapple 1,Kiwi 1,8
+scratch,baseline,Baseline CNN,1,e3b_32,e1sel_baseline_rgb_ce_s1,test_res32,Strawberry 1,Pear Red 1,65
+scratch,baseline,Baseline CNN,1,e3b_32,e1sel_baseline_rgb_ce_s1,test_res32,Strawberry 1,Banana 1,42
+scratch,baseline,Baseline CNN,1,e3b_32,e1sel_baseline_rgb_ce_s1,test_res32,Strawberry 1,Pear Williams 1,38
+scratch,baseline,Baseline CNN,1,e3b_32,e1sel_baseline_rgb_ce_s1,test_res32,Pineapple 1,Banana 1,8
+scratch,baseline,Baseline CNN,1,e3b_32,e1sel_baseline_rgb_ce_s1,test_res32,Plum 1,Apple Red Delicious 1,7
+scratch,baseline,Baseline CNN,1,e3b_32,e1sel_baseline_rgb_ce_s1,test_res32,Strawberry 1,Cherry 1,2
+scratch,baseline,Baseline CNN,2,e3b_32,e1sel_baseline_rgb_ce_s2,test_res32,Strawberry 1,Pear Red 1,75
+scratch,baseline,Baseline CNN,2,e3b_32,e1sel_baseline_rgb_ce_s2,test_res32,Strawberry 1,Banana 1,44
+scratch,baseline,Baseline CNN,2,e3b_32,e1sel_baseline_rgb_ce_s2,test_res32,Pineapple 1,Pear Williams 1,39
+scratch,baseline,Baseline CNN,2,e3b_32,e1sel_baseline_rgb_ce_s2,test_res32,Pineapple 1,Banana 1,30
+scratch,baseline,Baseline CNN,2,e3b_32,e1sel_baseline_rgb_ce_s2,test_res32,Pineapple 1,Lemon 1,25
+scratch,baseline,Baseline CNN,2,e3b_32,e1sel_baseline_rgb_ce_s2,test_res32,Pineapple 1,Kiwi 1,8
+scratch,baseline,Baseline CNN,2,e3b_32,e1sel_baseline_rgb_ce_s2,test_res32,Pineapple 1,Apple Red Delicious 1,7
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Cherry Rainier 1,Grape White 1,202
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Lemon Meyer 1,Apple Granny Smith 1,166
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Grape White 1,Mango 1,166
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Apple Granny Smith 1,Mango 1,164
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Peach 1,Apple Granny Smith 1,164
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Apple Golden 1,Mango 1,160
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Kiwi 1,Mango 1,156
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Pear Red 1,Apple Granny Smith 1,146
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Banana 1,Grape White 1,131
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Pear Williams 1,Mango 1,99
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Nectarine 1,Apple Granny Smith 1,99
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Lemon 1,Apple Granny Smith 1,82
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Lemon 1,Mango 1,82
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Pear Williams 1,Grape White 1,67
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Plum 1,Grape Blue 1,66
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Pear Red 1,Apple Golden 1,63
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Plum 1,Avocado 1,56
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Nectarine 1,Kiwi 1,51
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Cherry Rainier 1,Kiwi 1,44
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Banana 1,Mango 1,35
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Plum 1,Cherry 1,29
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Nectarine 1,Avocado 1,14
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Pear Red 1,Banana 1,13
+scratch,baseline,Baseline CNN,0,e4_off_shift,e1sel_baseline_rgb_ce_s0,test_colorshift,Cherry 1,Avocado 1,3
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Cherry Rainier 1,Grape White 1,206
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Lemon Meyer 1,Apple Granny Smith 1,166
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Grape White 1,Mango 1,166
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Apple Granny Smith 1,Mango 1,164
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Apple Golden 1,Mango 1,160
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Kiwi 1,Mango 1,156
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Apple Red Delicious 1,Grape Blue 1,154
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Peach 1,Apple Granny Smith 1,150
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Pear Williams 1,Mango 1,138
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Lemon 1,Mango 1,123
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Pear Red 1,Apple Granny Smith 1,94
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Nectarine 1,Apple Granny Smith 1,83
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Nectarine 1,Avocado 1,81
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Plum 1,Grape Blue 1,69
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Strawberry 1,Avocado 1,66
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Pear Red 1,Apple Golden 1,64
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Plum 1,Cherry 1,55
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Lemon 1,Apple Granny Smith 1,41
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Banana 1,Mango 1,39
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Pear Red 1,Pear Williams 1,38
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Pear Williams 1,Grape White 1,28
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Plum 1,Avocado 1,27
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Pear Red 1,Banana 1,26
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Cherry Rainier 1,Banana 1,25
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Pineapple 1,Pear Williams 1,20
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Pineapple 1,Avocado 1,16
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Peach 1,Banana 1,14
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Cherry 1,Avocado 1,12
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Cherry Rainier 1,Kiwi 1,12
+scratch,baseline,Baseline CNN,1,e4_off_shift,e1sel_baseline_rgb_ce_s1,test_colorshift,Cherry Rainier 1,Pear Williams 1,3
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Cherry Rainier 1,Grape White 1,198
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Lemon Meyer 1,Apple Granny Smith 1,166
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Grape White 1,Mango 1,166
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Apple Granny Smith 1,Mango 1,164
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Apple Golden 1,Mango 1,160
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Kiwi 1,Mango 1,156
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Peach 1,Apple Granny Smith 1,146
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Pear Red 1,Apple Granny Smith 1,143
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Pear Williams 1,Mango 1,102
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Nectarine 1,Apple Granny Smith 1,89
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Banana 1,Grape White 1,83
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Banana 1,Mango 1,83
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Lemon 1,Apple Granny Smith 1,82
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Lemon 1,Mango 1,82
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Pear Red 1,Apple Golden 1,73
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Pear Williams 1,Grape White 1,64
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Plum 1,Avocado 1,55
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Nectarine 1,Kiwi 1,53
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Cherry Rainier 1,Kiwi 1,48
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Plum 1,Pineapple 1,44
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Plum 1,Cherry 1,27
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Nectarine 1,Cherry 1,22
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Peach 1,Kiwi 1,18
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Plum 1,Grape Blue 1,14
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Strawberry 1,Avocado 1,8
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Cherry 1,Avocado 1,7
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Pear Red 1,Banana 1,5
+scratch,baseline,Baseline CNN,2,e4_off_shift,e1sel_baseline_rgb_ce_s2,test_colorshift,Pear Red 1,Pear Williams 1,1
+scratch,baseline,Baseline CNN,0,e4_on_clean,e4sel_baseline_rgb_jitter_ce_s0,test,Nectarine 1,Peach 1,5
+scratch,baseline,Baseline CNN,1,e4_on_clean,e4sel_baseline_rgb_jitter_ce_s1,test,Nectarine 1,Peach 1,4
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Pear Red 1,Apple Golden 1,178
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Apple Granny Smith 1,Mango 1,164
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Kiwi 1,Avocado 1,131
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Cherry Rainier 1,Pear Williams 1,118
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Cherry Rainier 1,Grape White 1,83
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Lemon 1,Apple Granny Smith 1,83
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Grape White 1,Mango 1,73
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Lemon Meyer 1,Grape White 1,64
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Nectarine 1,Kiwi 1,64
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Peach 1,Kiwi 1,62
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Lemon 1,Mango 1,60
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Lemon Meyer 1,Lemon 1,54
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Lemon Meyer 1,Apple Golden 1,48
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Pear Red 1,Kiwi 1,41
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Pear Williams 1,Mango 1,32
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Nectarine 1,Apple Granny Smith 1,28
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Nectarine 1,Apple Golden 1,26
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Cherry Rainier 1,Kiwi 1,23
+scratch,baseline,Baseline CNN,0,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s0,test_colorshift,Pear Red 1,Pear Williams 1,3
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Pear Red 1,Apple Golden 1,190
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Grape White 1,Mango 1,165
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Apple Granny Smith 1,Mango 1,164
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Kiwi 1,Avocado 1,152
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Cherry Rainier 1,Grape White 1,116
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Lemon 1,Mango 1,82
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Lemon 1,Apple Granny Smith 1,77
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Apple Golden 1,Nectarine 1,73
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Pear Williams 1,Mango 1,73
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Lemon Meyer 1,Apple Golden 1,70
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Lemon Meyer 1,Grape White 1,53
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Nectarine 1,Apple Golden 1,52
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Cherry Rainier 1,Pear Williams 1,50
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Lemon Meyer 1,Lemon 1,43
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Pear Red 1,Kiwi 1,16
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Nectarine 1,Apple Granny Smith 1,14
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Nectarine 1,Kiwi 1,14
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Apple Red Delicious 1,Plum 1,10
+scratch,baseline,Baseline CNN,1,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s1,test_colorshift,Kiwi 1,Pineapple 1,1
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Pear Red 1,Apple Golden 1,192
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Apple Granny Smith 1,Mango 1,164
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Kiwi 1,Avocado 1,156
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Pear Williams 1,Mango 1,130
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Lemon Meyer 1,Grape White 1,127
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Grape White 1,Mango 1,122
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Cherry Rainier 1,Pear Williams 1,115
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Nectarine 1,Kiwi 1,90
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Cherry Rainier 1,Grape White 1,82
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Lemon 1,Apple Granny Smith 1,82
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Lemon 1,Mango 1,82
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Cherry 1,Avocado 1,57
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Peach 1,Kiwi 1,55
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Nectarine 1,Apple Golden 1,49
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Plum 1,Avocado 1,43
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Lemon Meyer 1,Apple Golden 1,39
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Peach 1,Apple Granny Smith 1,23
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Pear Red 1,Kiwi 1,22
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Apple Red Delicious 1,Avocado 1,17
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Nectarine 1,Apple Granny Smith 1,14
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Apple Red Delicious 1,Peach 1,6
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Pear Red 1,Pear Williams 1,6
+scratch,baseline,Baseline CNN,2,e4_on_shift,e4sel_baseline_rgb_jitter_ce_s2,test_colorshift,Cherry Rainier 1,Kiwi 1,1
+pretrained,efficientnet_b0,EfficientNetB0,0,e2a_gray,e2_efficientnet_b0_gray_ce_s0,test,Nectarine 1,Peach 1,2
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Grape White 1,Grape Blue 1,166
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Apple Red Delicious 1,Grape Blue 1,126
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Mango 1,Grape Blue 1,112
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Lemon Meyer 1,Grape Blue 1,102
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Lemon 1,Grape Blue 1,101
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Nectarine 1,Avocado 1,99
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Pear Red 1,Kiwi 1,95
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Cherry Rainier 1,Grape White 1,67
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Pear Williams 1,Pear Red 1,59
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Lemon 1,Kiwi 1,59
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Lemon Meyer 1,Kiwi 1,53
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Kiwi 1,Avocado 1,52
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Pear Williams 1,Plum 1,46
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Peach 1,Avocado 1,39
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Pear Williams 1,Grape Blue 1,35
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Strawberry 1,Avocado 1,34
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Mango 1,Kiwi 1,33
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Pear Red 1,Avocado 1,32
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Nectarine 1,Grape Blue 1,30
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Apple Golden 1,Kiwi 1,27
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Peach 1,Kiwi 1,27
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Nectarine 1,Kiwi 1,25
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Cherry Rainier 1,Grape Blue 1,22
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Apple Golden 1,Avocado 1,17
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Lemon Meyer 1,Avocado 1,11
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Nectarine 1,Peach 1,8
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Cherry 1,Grape Blue 1,6
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Apple Golden 1,Plum 1,5
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Pear Williams 1,Kiwi 1,4
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Mango 1,Peach 1,4
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Apple Golden 1,Peach 1,3
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Mango 1,Plum 1,3
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Pear Red 1,Nectarine 1,2
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Lemon 1,Peach 1,2
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Lemon 1,Plum 1,2
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Peach 1,Grape Blue 1,2
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Nectarine 1,Plum 1,2
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Pear Red 1,Plum 1,1
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Cherry Rainier 1,Avocado 1,1
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,test_gray,Mango 1,Avocado 1,1
+pretrained,efficientnet_b0,EfficientNetB0,0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,test_res32,Pear Red 1,Strawberry 1,133
+pretrained,efficientnet_b0,EfficientNetB0,0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,test_res32,Pear Williams 1,Banana 1,123
+pretrained,efficientnet_b0,EfficientNetB0,0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,test_res32,Lemon 1,Banana 1,109
+pretrained,efficientnet_b0,EfficientNetB0,0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,test_res32,Mango 1,Apple Granny Smith 1,62
+pretrained,efficientnet_b0,EfficientNetB0,0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,test_res32,Peach 1,Strawberry 1,51
+pretrained,efficientnet_b0,EfficientNetB0,0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,test_res32,Apple Golden 1,Pear Williams 1,45
+pretrained,efficientnet_b0,EfficientNetB0,0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,test_res32,Nectarine 1,Strawberry 1,21
+pretrained,efficientnet_b0,EfficientNetB0,0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,test_res32,Avocado 1,Apple Granny Smith 1,14
+pretrained,efficientnet_b0,EfficientNetB0,0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,test_res32,Nectarine 1,Cherry Rainier 1,12
+pretrained,efficientnet_b0,EfficientNetB0,0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,test_res32,Plum 1,Cherry 1,8
+pretrained,efficientnet_b0,EfficientNetB0,0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,test_res32,Plum 1,Strawberry 1,8
+pretrained,efficientnet_b0,EfficientNetB0,0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,test_res32,Pear Red 1,Banana 1,7
+pretrained,efficientnet_b0,EfficientNetB0,0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,test_res32,Avocado 1,Cherry 1,3
+pretrained,efficientnet_b0,EfficientNetB0,0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,test_res32,Apple Red Delicious 1,Cherry 1,2
+pretrained,efficientnet_b0,EfficientNetB0,0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,test_res32,Pear Red 1,Peach 1,2
+pretrained,efficientnet_b0,EfficientNetB0,0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,test_res32,Avocado 1,Banana 1,1
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Cherry Rainier 1,Grape White 1,214
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Kiwi 1,Avocado 1,156
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Peach 1,Mango 1,111
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Lemon 1,Mango 1,100
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Pear Williams 1,Mango 1,91
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Nectarine 1,Kiwi 1,88
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Lemon Meyer 1,Avocado 1,87
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Lemon Meyer 1,Mango 1,73
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Peach 1,Kiwi 1,49
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Lemon 1,Avocado 1,35
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Apple Granny Smith 1,Mango 1,32
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Nectarine 1,Mango 1,30
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Strawberry 1,Avocado 1,28
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Nectarine 1,Grape White 1,27
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Pear Red 1,Pear Williams 1,25
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Pineapple 1,Avocado 1,15
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Strawberry 1,Kiwi 1,13
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Pear Red 1,Apple Golden 1,10
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Nectarine 1,Pear Williams 1,10
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Pear Red 1,Lemon 1,9
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Pear Williams 1,Avocado 1,7
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Lemon Meyer 1,Lemon 1,5
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Nectarine 1,Avocado 1,5
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Lemon 1,Apple Granny Smith 1,4
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Peach 1,Avocado 1,3
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Nectarine 1,Lemon 1,3
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Apple Golden 1,Avocado 1,2
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Pear Red 1,Mango 1,2
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Lemon 1,Peach 1,2
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Pear Red 1,Avocado 1,1
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Cherry Rainier 1,Kiwi 1,1
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,test_colorshift,Lemon Meyer 1,Apple Granny Smith 1,1
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_on_shift,e4sel_efficientnet_b0_rgb_jitter_ce_s0,test_colorshift,Cherry Rainier 1,Grape White 1,162
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_on_shift,e4sel_efficientnet_b0_rgb_jitter_ce_s0,test_colorshift,Nectarine 1,Peach 1,27
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_on_shift,e4sel_efficientnet_b0_rgb_jitter_ce_s0,test_colorshift,Peach 1,Kiwi 1,24
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_on_shift,e4sel_efficientnet_b0_rgb_jitter_ce_s0,test_colorshift,Kiwi 1,Avocado 1,20
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_on_shift,e4sel_efficientnet_b0_rgb_jitter_ce_s0,test_colorshift,Nectarine 1,Kiwi 1,19
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_on_shift,e4sel_efficientnet_b0_rgb_jitter_ce_s0,test_colorshift,Nectarine 1,Grape White 1,1
+pretrained,mobilenet_v2,MobileNetV2,0,e2a_gray,e2_mobilenet_v2_gray_ce_s0,test,Cherry Rainier 1,Grape White 1,16
+pretrained,mobilenet_v2,MobileNetV2,0,e2a_gray,e2_mobilenet_v2_gray_ce_s0,test,Nectarine 1,Pear Red 1,12
+pretrained,mobilenet_v2,MobileNetV2,0,e2a_gray,e2_mobilenet_v2_gray_ce_s0,test,Peach 1,Avocado 1,1
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Lemon Meyer 1,Grape Blue 1,166
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Grape White 1,Grape Blue 1,166
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Strawberry 1,Avocado 1,158
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Apple Red Delicious 1,Grape Blue 1,141
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Lemon 1,Grape Blue 1,140
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Peach 1,Grape Blue 1,135
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Mango 1,Grape Blue 1,133
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Kiwi 1,Avocado 1,115
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Cherry Rainier 1,Grape Blue 1,105
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Pear Williams 1,Pear Red 1,84
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Nectarine 1,Plum 1,83
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Pear Williams 1,Grape Blue 1,76
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Apple Granny Smith 1,Grape Blue 1,70
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Nectarine 1,Grape Blue 1,45
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Apple Golden 1,Grape Blue 1,29
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Nectarine 1,Avocado 1,27
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Lemon 1,Apple Granny Smith 1,23
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Apple Red Delicious 1,Cherry 1,21
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Peach 1,Kiwi 1,21
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Pear Red 1,Grape Blue 1,16
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Nectarine 1,Kiwi 1,9
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Apple Golden 1,Plum 1,8
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Pear Red 1,Avocado 1,8
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Pear Williams 1,Apple Golden 1,6
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Peach 1,Plum 1,4
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Peach 1,Avocado 1,4
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Lemon 1,Apple Golden 1,1
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,test_gray,Banana 1,Grape Blue 1,1
+scratch,residual,Compact Residual CNN,0,e2a_gray,e2_residual_gray_ce_s0,test,Cherry Rainier 1,Lemon 1,34
+scratch,residual,Compact Residual CNN,0,e2a_gray,e2_residual_gray_ce_s0,test,Cherry Rainier 1,Pear Williams 1,24
+scratch,residual,Compact Residual CNN,0,e2a_gray,e2_residual_gray_ce_s0,test,Pear Red 1,Kiwi 1,11
+scratch,residual,Compact Residual CNN,1,e2a_gray,e2_residual_gray_ce_s1,test,Cherry Rainier 1,Pear Williams 1,12
+scratch,residual,Compact Residual CNN,1,e2a_gray,e2_residual_gray_ce_s1,test,Cherry Rainier 1,Lemon Meyer 1,11
+scratch,residual,Compact Residual CNN,1,e2a_gray,e2_residual_gray_ce_s1,test,Cherry Rainier 1,Grape White 1,5
+scratch,residual,Compact Residual CNN,1,e2a_gray,e2_residual_gray_ce_s1,test,Cherry Rainier 1,Lemon 1,4
+scratch,residual,Compact Residual CNN,1,e2a_gray,e2_residual_gray_ce_s1,test,Pear Williams 1,Apple Golden 1,2
+scratch,residual,Compact Residual CNN,2,e2a_gray,e2_residual_gray_ce_s2,test,Cherry Rainier 1,Lemon 1,21
+scratch,residual,Compact Residual CNN,2,e2a_gray,e2_residual_gray_ce_s2,test,Cherry Rainier 1,Grape White 1,14
+scratch,residual,Compact Residual CNN,2,e2a_gray,e2_residual_gray_ce_s2,test,Cherry Rainier 1,Lemon Meyer 1,8
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Lemon Meyer 1,Grape White 1,166
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Cherry 1,Grape Blue 1,164
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Mango 1,Apple Red Delicious 1,161
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Apple Golden 1,Pear Williams 1,160
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Cherry Rainier 1,Grape White 1,158
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Pear Red 1,Pear Williams 1,155
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Plum 1,Grape Blue 1,151
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Avocado 1,Grape Blue 1,137
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Nectarine 1,Grape Blue 1,127
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Pineapple 1,Mango 1,116
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Peach 1,Apple Red Delicious 1,115
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Apple Granny Smith 1,Grape White 1,108
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Kiwi 1,Pear Williams 1,103
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Lemon 1,Pear Williams 1,82
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Lemon 1,Grape White 1,82
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Cherry Rainier 1,Pear Williams 1,68
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Pear Red 1,Apple Red Delicious 1,67
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Strawberry 1,Banana 1,62
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Apple Granny Smith 1,Pear Williams 1,56
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Kiwi 1,Apple Red Delicious 1,53
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Pineapple 1,Apple Red Delicious 1,50
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Peach 1,Grape Blue 1,49
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Strawberry 1,Grape Blue 1,34
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Nectarine 1,Apple Red Delicious 1,24
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Cherry Rainier 1,Apple Red Delicious 1,20
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Nectarine 1,Pear Williams 1,13
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Avocado 1,Strawberry 1,6
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Mango 1,Pear Williams 1,5
+scratch,residual,Compact Residual CNN,0,e2b_gray,e1sel_residual_rgb_ce_s0,test_gray,Banana 1,Pear Williams 1,2
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Pear Red 1,Apple Red Delicious 1,197
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Lemon Meyer 1,Grape White 1,166
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Mango 1,Apple Red Delicious 1,166
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Pineapple 1,Apple Red Delicious 1,166
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Cherry 1,Grape Blue 1,158
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Kiwi 1,Apple Red Delicious 1,156
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Plum 1,Grape Blue 1,151
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Avocado 1,Grape Blue 1,143
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Nectarine 1,Grape Blue 1,141
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Peach 1,Apple Red Delicious 1,120
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Cherry Rainier 1,Apple Red Delicious 1,96
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Apple Golden 1,Pear Williams 1,94
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Apple Granny Smith 1,Apple Red Delicious 1,90
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Strawberry 1,Banana 1,90
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Cherry Rainier 1,Grape White 1,86
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Lemon 1,Pear Williams 1,82
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Strawberry 1,Grape Blue 1,71
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Apple Granny Smith 1,Cherry Rainier 1,53
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Peach 1,Grape Blue 1,44
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Lemon 1,Apple Red Delicious 1,42
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Lemon 1,Grape White 1,40
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Grape White 1,Cherry Rainier 1,38
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Apple Golden 1,Cherry Rainier 1,37
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Apple Golden 1,Apple Red Delicious 1,29
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Nectarine 1,Apple Red Delicious 1,23
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Apple Granny Smith 1,Grape Blue 1,21
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Pear Red 1,Pear Williams 1,17
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Pear Red 1,Grape Blue 1,8
+scratch,residual,Compact Residual CNN,1,e2b_gray,e1sel_residual_rgb_ce_s1,test_gray,Pear Williams 1,Grape White 1,2
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Lemon Meyer 1,Pear Williams 1,166
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Lemon 1,Pear Williams 1,164
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Pineapple 1,Apple Red Delicious 1,162
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Kiwi 1,Pineapple 1,156
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Plum 1,Grape Blue 1,151
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Nectarine 1,Grape Blue 1,144
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Avocado 1,Grape Blue 1,143
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Cherry Rainier 1,Pear Williams 1,141
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Apple Golden 1,Pear Williams 1,121
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Mango 1,Apple Red Delicious 1,119
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Strawberry 1,Grape Blue 1,113
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Pear Red 1,Pineapple 1,99
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Apple Granny Smith 1,Pear Williams 1,96
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Cherry Rainier 1,Pineapple 1,76
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Pear Red 1,Pear Williams 1,73
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Apple Granny Smith 1,Pineapple 1,68
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Peach 1,Grape Blue 1,55
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Peach 1,Pineapple 1,55
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Pear Williams 1,Banana 1,54
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Peach 1,Apple Red Delicious 1,54
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Pear Red 1,Apple Red Delicious 1,50
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Mango 1,Pineapple 1,47
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Apple Golden 1,Pineapple 1,39
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Grape White 1,Pear Williams 1,33
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Nectarine 1,Apple Red Delicious 1,20
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Grape White 1,Cherry Rainier 1,17
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Cherry Rainier 1,Apple Red Delicious 1,16
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Cherry Rainier 1,Grape White 1,13
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Cherry 1,Grape Blue 1,4
+scratch,residual,Compact Residual CNN,2,e2b_gray,e1sel_residual_rgb_ce_s2,test_gray,Strawberry 1,Banana 1,1
+scratch,residual,Compact Residual CNN,2,e3a_64,e3_residual_res64_ce_s2,test,Pear Red 1,Nectarine 1,3
+scratch,residual,Compact Residual CNN,0,e3b_32,e1sel_residual_rgb_ce_s0,test_res32,Strawberry 1,Pear Red 1,64
+scratch,residual,Compact Residual CNN,0,e3b_32,e1sel_residual_rgb_ce_s0,test_res32,Nectarine 1,Pear Red 1,33
+scratch,residual,Compact Residual CNN,0,e3b_32,e1sel_residual_rgb_ce_s0,test_res32,Strawberry 1,Peach 1,3
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Pear Red 1,Apple Granny Smith 1,222
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Lemon Meyer 1,Apple Granny Smith 1,166
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Grape White 1,Mango 1,166
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Banana 1,Pear Williams 1,166
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Apple Granny Smith 1,Mango 1,164
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Peach 1,Apple Granny Smith 1,164
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Nectarine 1,Apple Granny Smith 1,164
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Strawberry 1,Apple Granny Smith 1,164
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Apple Golden 1,Mango 1,160
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Kiwi 1,Mango 1,156
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Cherry Rainier 1,Grape White 1,139
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Apple Red Delicious 1,Pear Williams 1,99
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Cherry Rainier 1,Pear Williams 1,93
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Pineapple 1,Mango 1,87
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Lemon 1,Apple Granny Smith 1,82
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Lemon 1,Mango 1,82
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Plum 1,Cherry 1,82
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Pineapple 1,Pear Williams 1,79
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Plum 1,Grape Blue 1,69
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Apple Red Delicious 1,Pineapple 1,67
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Avocado 1,Apple Granny Smith 1,61
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Avocado 1,Mango 1,44
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Cherry Rainier 1,Kiwi 1,14
+scratch,residual,Compact Residual CNN,0,e4_off_shift,e1sel_residual_rgb_ce_s0,test_colorshift,Pear Williams 1,Mango 1,2
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Cherry Rainier 1,Pear Williams 1,206
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Lemon Meyer 1,Apple Granny Smith 1,166
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Grape White 1,Mango 1,166
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Banana 1,Pear Williams 1,166
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Pineapple 1,Pear Williams 1,165
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Apple Granny Smith 1,Mango 1,164
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Cherry 1,Avocado 1,164
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Nectarine 1,Apple Granny Smith 1,164
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Apple Golden 1,Mango 1,160
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Strawberry 1,Pear Williams 1,150
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Peach 1,Apple Granny Smith 1,146
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Kiwi 1,Mango 1,142
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Pear Red 1,Apple Granny Smith 1,114
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Apple Red Delicious 1,Pineapple 1,105
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Lemon 1,Apple Granny Smith 1,82
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Lemon 1,Mango 1,82
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Plum 1,Cherry 1,76
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Pear Red 1,Pear Williams 1,75
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Apple Red Delicious 1,Pear Williams 1,61
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Avocado 1,Pear Williams 1,60
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Plum 1,Pear Williams 1,53
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Cherry Rainier 1,Grape White 1,36
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Pear Red 1,Apple Golden 1,33
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Avocado 1,Cherry Rainier 1,20
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Avocado 1,Mango 1,20
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Peach 1,Apple Golden 1,18
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Kiwi 1,Pear Williams 1,14
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Plum 1,Avocado 1,13
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Strawberry 1,Apple Granny Smith 1,9
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Plum 1,Grape Blue 1,9
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Strawberry 1,Avocado 1,5
+scratch,residual,Compact Residual CNN,1,e4_off_shift,e1sel_residual_rgb_ce_s1,test_colorshift,Cherry Rainier 1,Kiwi 1,4
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Cherry Rainier 1,Grape White 1,169
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Apple Red Delicious 1,Pineapple 1,166
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Lemon Meyer 1,Apple Granny Smith 1,166
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Grape White 1,Mango 1,166
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Apple Granny Smith 1,Mango 1,164
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Peach 1,Apple Granny Smith 1,164
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Strawberry 1,Avocado 1,164
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Apple Golden 1,Mango 1,160
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Kiwi 1,Mango 1,156
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Cherry 1,Avocado 1,135
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Plum 1,Cherry 1,130
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Pear Red 1,Apple Golden 1,115
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Banana 1,Grape White 1,101
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Pear Williams 1,Mango 1,92
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Lemon 1,Mango 1,87
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Nectarine 1,Avocado 1,84
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Nectarine 1,Apple Granny Smith 1,80
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Pear Red 1,Apple Granny Smith 1,79
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Lemon 1,Apple Granny Smith 1,77
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Pear Williams 1,Grape White 1,74
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Banana 1,Mango 1,65
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Pear Red 1,Grape White 1,28
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Cherry Rainier 1,Mango 1,27
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Cherry Rainier 1,Kiwi 1,20
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Avocado 1,Mango 1,18
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Cherry Rainier 1,Pear Williams 1,15
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Cherry Rainier 1,Pineapple 1,15
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Plum 1,Grape Blue 1,15
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Pineapple 1,Mango 1,10
+scratch,residual,Compact Residual CNN,2,e4_off_shift,e1sel_residual_rgb_ce_s2,test_colorshift,Plum 1,Avocado 1,6
+scratch,residual,Compact Residual CNN,0,e4_on_clean,e4sel_residual_rgb_jitter_ce_s0,test,Peach 1,Nectarine 1,47
+scratch,residual,Compact Residual CNN,0,e4_on_clean,e4sel_residual_rgb_jitter_ce_s0,test,Pear Red 1,Peach 1,1
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Pear Red 1,Apple Golden 1,175
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Cherry Rainier 1,Pear Williams 1,171
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Grape White 1,Mango 1,166
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Apple Granny Smith 1,Mango 1,164
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Lemon Meyer 1,Grape White 1,159
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Kiwi 1,Avocado 1,156
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Strawberry 1,Avocado 1,147
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Nectarine 1,Kiwi 1,129
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Lemon 1,Apple Granny Smith 1,126
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Pear Williams 1,Mango 1,119
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Apple Red Delicious 1,Grape Blue 1,117
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Plum 1,Cherry 1,99
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Peach 1,Apple Granny Smith 1,96
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Apple Golden 1,Mango 1,83
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Pineapple 1,Avocado 1,69
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Peach 1,Kiwi 1,68
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Apple Golden 1,Avocado 1,67
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Cherry Rainier 1,Kiwi 1,47
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Pear Williams 1,Banana 1,46
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Lemon 1,Mango 1,38
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Pear Red 1,Kiwi 1,35
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Nectarine 1,Apple Granny Smith 1,35
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Apple Red Delicious 1,Avocado 1,33
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Cherry Rainier 1,Grape White 1,28
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Pear Red 1,Pear Williams 1,12
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Apple Golden 1,Apple Granny Smith 1,9
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Lemon Meyer 1,Apple Granny Smith 1,7
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Strawberry 1,Kiwi 1,4
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Apple Red Delicious 1,Kiwi 1,2
+scratch,residual,Compact Residual CNN,0,e4_on_shift,e4sel_residual_rgb_jitter_ce_s0,test_colorshift,Apple Golden 1,Pineapple 1,1
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Cherry Rainier 1,Grape White 1,191
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Grape White 1,Mango 1,166
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Apple Granny Smith 1,Mango 1,164
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Kiwi 1,Avocado 1,155
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Cherry 1,Avocado 1,152
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Pear Williams 1,Mango 1,139
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Lemon 1,Apple Granny Smith 1,130
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Nectarine 1,Apple Granny Smith 1,106
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Apple Golden 1,Mango 1,99
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Pear Red 1,Kiwi 1,87
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Lemon Meyer 1,Grape White 1,83
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Pear Red 1,Apple Golden 1,81
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Lemon Meyer 1,Apple Golden 1,68
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Peach 1,Apple Granny Smith 1,50
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Apple Red Delicious 1,Avocado 1,46
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Plum 1,Avocado 1,37
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Peach 1,Kiwi 1,35
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Cherry Rainier 1,Pear Williams 1,26
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Nectarine 1,Kiwi 1,26
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Pear Red 1,Pear Williams 1,24
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Apple Red Delicious 1,Grape Blue 1,23
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Apple Golden 1,Avocado 1,21
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Peach 1,Apple Golden 1,18
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Strawberry 1,Avocado 1,17
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Apple Golden 1,Apple Granny Smith 1,16
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Lemon Meyer 1,Pear Williams 1,15
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Nectarine 1,Apple Golden 1,15
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Apple Red Delicious 1,Cherry 1,7
+scratch,residual,Compact Residual CNN,1,e4_on_shift,e4sel_residual_rgb_jitter_ce_s1,test_colorshift,Apple Red Delicious 1,Lemon 1,2
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Lemon Meyer 1,Grape White 1,166
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Apple Granny Smith 1,Mango 1,164
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Cherry 1,Avocado 1,164
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Lemon 1,Apple Granny Smith 1,161
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Pear Red 1,Apple Golden 1,129
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Peach 1,Apple Granny Smith 1,112
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Pear Williams 1,Mango 1,104
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Cherry Rainier 1,Pear Williams 1,93
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Apple Golden 1,Apple Granny Smith 1,90
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Plum 1,Avocado 1,82
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Kiwi 1,Avocado 1,79
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Kiwi 1,Apple Granny Smith 1,77
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Nectarine 1,Kiwi 1,63
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Apple Golden 1,Pineapple 1,58
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Nectarine 1,Apple Granny Smith 1,58
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Pear Red 1,Kiwi 1,52
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Peach 1,Kiwi 1,52
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Grape White 1,Mango 1,47
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Pear Red 1,Pear Williams 1,37
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Strawberry 1,Avocado 1,37
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Nectarine 1,Apple Golden 1,32
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Apple Red Delicious 1,Avocado 1,31
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Cherry Rainier 1,Grape White 1,21
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Apple Golden 1,Pear Williams 1,5
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Apple Golden 1,Avocado 1,4
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Apple Golden 1,Mango 1,3
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Lemon 1,Pear Williams 1,3
+scratch,residual,Compact Residual CNN,2,e4_on_shift,e4sel_residual_rgb_jitter_ce_s2,test_colorshift,Apple Red Delicious 1,Grape Blue 1,1
+pretrained,resnet50,ResNet50,0,e2a_gray,e2_resnet50_gray_ce_s0,test,Nectarine 1,Peach 1,1
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Apple Red Delicious 1,Grape Blue 1,163
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Mango 1,Grape Blue 1,158
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Lemon Meyer 1,Grape Blue 1,155
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Kiwi 1,Avocado 1,95
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Peach 1,Grape Blue 1,91
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Grape White 1,Grape Blue 1,90
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Pear Williams 1,Pear Red 1,84
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Lemon 1,Grape Blue 1,83
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Lemon 1,Kiwi 1,79
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Nectarine 1,Grape Blue 1,71
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Pear Red 1,Avocado 1,65
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Pear Williams 1,Grape Blue 1,64
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Nectarine 1,Avocado 1,64
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Strawberry 1,Avocado 1,63
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Cherry Rainier 1,Grape White 1,59
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Pear Red 1,Grape Blue 1,51
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Peach 1,Avocado 1,41
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Cherry Rainier 1,Grape Blue 1,38
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Nectarine 1,Plum 1,29
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Pear Williams 1,Apple Golden 1,14
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Lemon Meyer 1,Kiwi 1,11
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Apple Golden 1,Grape Blue 1,9
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Pear Red 1,Mango 1,6
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Peach 1,Plum 1,5
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Apple Granny Smith 1,Grape Blue 1,4
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Pear Williams 1,Banana 1,2
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Lemon 1,Apple Granny Smith 1,2
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Kiwi 1,Grape Blue 1,2
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Pear Williams 1,Apple Granny Smith 1,1
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Pear Williams 1,Kiwi 1,1
+pretrained,resnet50,ResNet50,0,e2b_gray,e2_resnet50_rgb_ce_s0,test_gray,Strawberry 1,Pineapple 1,1

@@ -1,0 +1,41 @@
+family,model,model_label,comparison,n_seeds,macro_f1_mean,macro_f1_std,accuracy_mean,accuracy_std,balanced_nll_mean,balanced_nll_std
+scratch,baseline,Baseline CNN,e2a_gray,3,-0.019178,0.008439,-0.019050,0.006881,0.057111,0.021587
+scratch,baseline,Baseline CNN,e2b_gray,3,-0.788775,0.035008,-0.679148,0.033269,3.469936,0.221290
+scratch,baseline,Baseline CNN,e3a_64,3,0.000000,0.000000,0.000000,0.000000,-0.002021,0.000915
+scratch,baseline,Baseline CNN,e3a_32,3,0.000000,0.000000,0.000000,0.000000,-0.001101,0.001519
+scratch,baseline,Baseline CNN,e3b_64,3,0.000000,0.000000,0.000000,0.000000,0.001033,0.000361
+scratch,baseline,Baseline CNN,e3b_32,3,-0.063482,0.016344,-0.049080,0.013707,0.161728,0.023512
+scratch,baseline,Baseline CNN,e3a_minus_e3b_64,3,0.000000,0.000000,0.000000,0.000000,-0.003054,0.000934
+scratch,baseline,Baseline CNN,e3a_minus_e3b_32,3,0.063482,0.016344,0.049080,0.013707,-0.162829,0.025003
+scratch,baseline,Baseline CNN,e4_shift_minus_clean_off,3,-0.722219,0.029153,-0.648742,0.022350,5.086967,0.622742
+scratch,baseline,Baseline CNN,e4_shift_minus_clean_on,3,-0.461894,0.052561,-0.414321,0.050632,1.128528,0.198133
+scratch,baseline,Baseline CNN,e4_on_minus_off_clean,3,-0.000915,0.000807,-0.000845,0.000745,0.004143,0.003859
+scratch,baseline,Baseline CNN,e4_on_minus_off_shift,3,0.259411,0.067279,0.233577,0.060209,-3.954295,0.759179
+scratch,residual,Compact Residual CNN,e2a_gray,3,-0.012501,0.004655,-0.013701,0.005117,0.028063,0.005575
+scratch,residual,Compact Residual CNN,e2b_gray,3,-0.828764,0.037039,-0.701107,0.010876,4.407390,0.117749
+scratch,residual,Compact Residual CNN,e3a_64,3,-0.000264,0.000458,-0.000282,0.000488,0.007757,0.014500
+scratch,residual,Compact Residual CNN,e3a_32,3,0.000000,0.000000,0.000000,0.000000,-0.002091,0.002503
+scratch,residual,Compact Residual CNN,e3b_64,3,0.000000,0.000000,0.000000,0.000000,0.000970,0.002139
+scratch,residual,Compact Residual CNN,e3b_32,3,-0.009282,0.016077,-0.009384,0.016254,0.021776,0.030975
+scratch,residual,Compact Residual CNN,e3a_minus_e3b_64,3,-0.000264,0.000458,-0.000282,0.000488,0.006787,0.016073
+scratch,residual,Compact Residual CNN,e3a_minus_e3b_32,3,0.009282,0.016077,0.009384,0.016254,-0.023867,0.033265
+scratch,residual,Compact Residual CNN,e4_shift_minus_clean_off,3,-0.882557,0.025991,-0.777778,0.022249,8.198633,1.020168
+scratch,residual,Compact Residual CNN,e4_shift_minus_clean_on,3,-0.646661,0.085903,-0.589715,0.065525,2.331837,0.766544
+scratch,residual,Compact Residual CNN,e4_on_minus_off_clean,3,-0.004963,0.008597,-0.004505,0.007802,0.032148,0.052646
+scratch,residual,Compact Residual CNN,e4_on_minus_off_shift,3,0.230933,0.117463,0.183559,0.089798,-5.834648,1.565217
+pretrained,mobilenet_v2,MobileNetV2,e2a_gray,1,-0.007521,,-0.008164,,0.020748,
+pretrained,mobilenet_v2,MobileNetV2,e2b_gray,1,-0.581643,,-0.505349,,3.240961,
+pretrained,efficientnet_b0,EfficientNetB0,e2a_gray,1,-0.000610,,-0.000563,,0.002438,
+pretrained,efficientnet_b0,EfficientNetB0,e2b_gray,1,-0.471085,,-0.426520,,1.714881,
+pretrained,efficientnet_b0,EfficientNetB0,e3a_64,1,0.000000,,0.000000,,0.000027,
+pretrained,efficientnet_b0,EfficientNetB0,e3a_32,1,0.000000,,0.000000,,0.000933,
+pretrained,efficientnet_b0,EfficientNetB0,e3b_64,1,0.000000,,0.000000,,0.000734,
+pretrained,efficientnet_b0,EfficientNetB0,e3b_32,1,-0.175847,,-0.169200,,0.467448,
+pretrained,efficientnet_b0,EfficientNetB0,e3a_minus_e3b_64,1,0.000000,,0.000000,,-0.000707,
+pretrained,efficientnet_b0,EfficientNetB0,e3a_minus_e3b_32,1,0.175847,,0.169200,,-0.466514,
+pretrained,efficientnet_b0,EfficientNetB0,e4_shift_minus_clean_off,1,-0.401073,,-0.348818,,1.329239,
+pretrained,efficientnet_b0,EfficientNetB0,e4_shift_minus_clean_on,1,-0.069748,,-0.071227,,0.155990,
+pretrained,efficientnet_b0,EfficientNetB0,e4_on_minus_off_clean,1,0.000000,,0.000000,,0.000593,
+pretrained,efficientnet_b0,EfficientNetB0,e4_on_minus_off_shift,1,0.331325,,0.277590,,-1.172656,
+pretrained,resnet50,ResNet50,e2a_gray,1,-0.000305,,-0.000282,,0.000390,
+pretrained,resnet50,ResNet50,e2b_gray,1,-0.501650,,-0.450732,,2.248657,

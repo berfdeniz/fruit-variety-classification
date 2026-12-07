@@ -1,8 +1,8 @@
 # Pretrained modeller ve iki fazlı transfer öğrenme
 
 Durum (2026-12-07): altyapı ve testler PR B (#21) ile birleştirildi. PR C'de §6'daki 9 eğitim koşusu ve 10 validation
-değerlendirmesi tamamlandı; sonuçlar `docs/experiment_log.md` "Pretrained modeller" bölümünde. Resmî test henüz
-çalıştırılmadı.
+değerlendirmesi tamamlandı; sonuçlar `docs/experiment_log.md` "Pretrained modeller" bölümünde. Resmî test
+değerlendirmesi tamamlandı; sonuçlar `docs/test_results.md` dosyasında.
 Genel tasarım: `docs/project_plan.md` §4. Koşuları A yürütür.
 
 ## 1. Modeller
