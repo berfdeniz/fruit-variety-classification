@@ -1,8 +1,8 @@
 # E2 / E3 deney planı — grayscale ve düşük çözünürlük
 
-Durum (2026-12-07): residual RGB referansları (§2) ve E2 sıfırdan modeller (E2a, E2b, E2b tanısal) tamamlandı;
-sonuçlar `docs/experiment_log.md` dosyasında (PR #15–#17). E3 başlamadı. Pretrained kısımlar EfficientNetB0
-fabrikasını bekliyor. Genel tasarım: `docs/project_plan.md` §4. Koşuları A yürütür.
+Durum (2026-12-07): residual RGB referansları (§2), E2 sıfırdan modeller (E2a, E2b, E2b tanısal; PR #15–#17) ve
+E3 sıfırdan modeller (E3a, E3b, E3b tanısal; PR #19) tamamlandı; sonuçlar `docs/experiment_log.md` dosyasında.
+Pretrained kısımlar EfficientNetB0 fabrikasını bekliyor. Genel tasarım: `docs/project_plan.md` §4. Koşuları A yürütür.
 
 ## 1. Ortak ilkeler
 
@@ -109,7 +109,8 @@ seed 0, `normalization: imagenet`, `input_size: 224`. İsimler `e2_<model>_{rgb,
 
 ## 4. E3 — Düşük çözünürlük
 
-Durum: başlamadı.
+Durum: sıfırdan kısım tamamlandı (PR #19). Sonuçlar: `docs/experiment_log.md` § E3. Aşağıdaki komutlar
+kayıt içindir ve yeniden çalıştırılmaz.
 
 Soru: görüntüdeki detay azaldığında performans nasıl düşer?
 
@@ -243,10 +244,11 @@ Süreler E1sel/E2 koşularının ölçülen eğitim sürelerine dayanır (`resul
 | E3b tanısal | 12 değerlendirme | birkaç dakika |
 | Pretrained kısımlar | 8 | EfficientNetB0 fabrikasından sonra |
 
-## 7. E4 ile ilgili sınırlılık
+## 7. E4 ve eski checkpoint kuralı
 
 E4 koşuları (`e4_*_rgb_jitter_ce_s*`) ve onların ColorJitter kapalı karşılıkları (`e1_*_rgb_ce_s*`) eski checkpoint
-kuralıyla seçildi: val macro-F1'in en yüksek olduğu ilk epoch, NLL kullanılmadan. E4 kendi içinde tutarlıdır, çünkü
-açık ve kapalı koşulların ikisi de aynı kuralla seçildi. Ancak E2/E3 koşuları yeni kuralla seçildiği için E4 sonuçları
-E2/E3 ile aynı tabloda doğrudan karşılaştırılmamalı; bir arada sunulduklarında bu fark belirtilmelidir. E4'ün yeni
-kuralla yeniden koşulup koşulmayacağı ayrıca kararlaştırılacaktır.
+kuralıyla seçilmişti: val macro-F1'in en yüksek olduğu ilk epoch, NLL kullanılmadan. Bu koşular yeni kurala göre yeniden
+seçilemediği için (NLL kaydı ve epoch checkpoint'leri yok) E4 yeni kuralla yeniden koşuldu (2026-12-07): açık koşullar
+`e4sel_*_rgb_jitter_ce_s*`, kapalı koşul `e1sel_*_rgb_ce_s*` referansları. Böylece E2, E3 ve E4 aynı seçim kuralını
+kullanır ve aynı tabloda karşılaştırılabilir. Eski `e1_*` ve `e4_*` koşuları silinmedi, nihai karşılaştırmalarda
+kullanılmaz. Ayrıntı: `docs/e4_color_augmentation.md`.
