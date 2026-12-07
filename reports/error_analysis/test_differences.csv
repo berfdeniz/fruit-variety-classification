@@ -1,0 +1,89 @@
+family,model,model_label,seed,comparison,left,right,macro_f1,accuracy,balanced_nll
+scratch,baseline,Baseline CNN,0,e2a_gray,e2a_gray,rgb,-0.027168,-0.025056,0.079162
+scratch,baseline,Baseline CNN,0,e2b_gray,e2b_gray,rgb,-0.753702,-0.646959,3.248605
+scratch,baseline,Baseline CNN,0,e3a_64,e3a_64,rgb,0.000000,0.000000,-0.001450
+scratch,baseline,Baseline CNN,0,e3a_32,e3a_32,rgb,0.000000,0.000000,0.000056
+scratch,baseline,Baseline CNN,0,e3b_64,e3b_64,rgb,0.000000,0.000000,0.000719
+scratch,baseline,Baseline CNN,0,e3b_32,e3b_32,rgb,-0.047690,-0.037444,0.140157
+scratch,baseline,Baseline CNN,0,e3a_minus_e3b_64,e3a_64,e3b_64,0.000000,0.000000,-0.002168
+scratch,baseline,Baseline CNN,0,e3a_minus_e3b_32,e3a_32,e3b_32,0.047690,0.037444,-0.140101
+scratch,baseline,Baseline CNN,0,e4_shift_minus_clean_off,e4_off_shift,rgb,-0.705355,-0.635698,4.742693
+scratch,baseline,Baseline CNN,0,e4_shift_minus_clean_on,e4_on_shift,e4_on_clean,-0.422377,-0.374437,1.039493
+scratch,baseline,Baseline CNN,0,e4_on_minus_off_clean,e4_on_clean,rgb,-0.001525,-0.001408,0.006088
+scratch,baseline,Baseline CNN,0,e4_on_minus_off_shift,e4_on_shift,e4_off_shift,0.281453,0.259854,-3.697112
+scratch,baseline,Baseline CNN,1,e2a_gray,e2a_gray,rgb,-0.020015,-0.020552,0.056150
+scratch,baseline,Baseline CNN,1,e2b_gray,e2b_gray,rgb,-0.823718,-0.713401,3.470019
+scratch,baseline,Baseline CNN,1,e3a_64,e3a_64,rgb,0.000000,0.000000,-0.001537
+scratch,baseline,Baseline CNN,1,e3a_32,e3a_32,rgb,0.000000,0.000000,-0.000538
+scratch,baseline,Baseline CNN,1,e3b_64,e3b_64,rgb,0.000000,0.000000,0.001428
+scratch,baseline,Baseline CNN,1,e3b_32,e3b_32,rgb,-0.062429,-0.045608,0.158236
+scratch,baseline,Baseline CNN,1,e3a_minus_e3b_64,e3a_64,e3b_64,0.000000,0.000000,-0.002965
+scratch,baseline,Baseline CNN,1,e3a_minus_e3b_32,e3a_32,e3b_32,0.062429,0.045608,-0.158774
+scratch,baseline,Baseline CNN,1,e4_shift_minus_clean_off,e4_off_shift,rgb,-0.755882,-0.674550,5.805834
+scratch,baseline,Baseline CNN,1,e4_shift_minus_clean_on,e4_on_shift,e4_on_clean,-0.441759,-0.397241,0.990532
+scratch,baseline,Baseline CNN,1,e4_on_minus_off_clean,e4_on_clean,rgb,-0.001220,-0.001126,0.006643
+scratch,baseline,Baseline CNN,1,e4_on_minus_off_shift,e4_on_shift,e4_off_shift,0.312903,0.276182,-4.808659
+scratch,baseline,Baseline CNN,2,e2a_gray,e2a_gray,rgb,-0.010352,-0.011543,0.036021
+scratch,baseline,Baseline CNN,2,e2b_gray,e2b_gray,rgb,-0.788905,-0.677083,3.691185
+scratch,baseline,Baseline CNN,2,e3a_64,e3a_64,rgb,0.000000,0.000000,-0.003077
+scratch,baseline,Baseline CNN,2,e3a_32,e3a_32,rgb,0.000000,0.000000,-0.002821
+scratch,baseline,Baseline CNN,2,e3b_64,e3b_64,rgb,0.000000,0.000000,0.000953
+scratch,baseline,Baseline CNN,2,e3b_32,e3b_32,rgb,-0.080327,-0.064189,0.186791
+scratch,baseline,Baseline CNN,2,e3a_minus_e3b_64,e3a_64,e3b_64,0.000000,0.000000,-0.004030
+scratch,baseline,Baseline CNN,2,e3a_minus_e3b_32,e3a_32,e3b_32,0.080327,0.064189,-0.189611
+scratch,baseline,Baseline CNN,2,e4_shift_minus_clean_off,e4_off_shift,rgb,-0.705421,-0.635980,4.712373
+scratch,baseline,Baseline CNN,2,e4_shift_minus_clean_on,e4_on_shift,e4_on_clean,-0.521546,-0.471284,1.355560
+scratch,baseline,Baseline CNN,2,e4_on_minus_off_clean,e4_on_clean,rgb,0.000000,0.000000,-0.000301
+scratch,baseline,Baseline CNN,2,e4_on_minus_off_shift,e4_on_shift,e4_off_shift,0.183876,0.164696,-3.357114
+scratch,residual,Compact Residual CNN,0,e2a_gray,e2a_gray,rgb,-0.017722,-0.019426,0.027463
+scratch,residual,Compact Residual CNN,0,e2b_gray,e2b_gray,rgb,-0.847881,-0.702140,4.394016
+scratch,residual,Compact Residual CNN,0,e3a_64,e3a_64,rgb,0.000000,0.000000,-0.001686
+scratch,residual,Compact Residual CNN,0,e3a_32,e3a_32,rgb,0.000000,0.000000,-0.004812
+scratch,residual,Compact Residual CNN,0,e3b_64,e3b_64,rgb,0.000000,0.000000,0.003401
+scratch,residual,Compact Residual CNN,0,e3b_32,e3b_32,rgb,-0.027847,-0.028153,0.057402
+scratch,residual,Compact Residual CNN,0,e3a_minus_e3b_64,e3a_64,e3b_64,0.000000,0.000000,-0.005086
+scratch,residual,Compact Residual CNN,0,e3a_minus_e3b_32,e3a_32,e3b_32,0.027847,0.028153,-0.062214
+scratch,residual,Compact Residual CNN,0,e4_shift_minus_clean_off,e4_off_shift,rgb,-0.858468,-0.757883,7.847967
+scratch,residual,Compact Residual CNN,0,e4_shift_minus_clean_on,e4_on_shift,e4_on_clean,-0.745320,-0.664414,3.204292
+scratch,residual,Compact Residual CNN,0,e4_on_minus_off_clean,e4_on_clean,rgb,-0.014890,-0.013514,0.092913
+scratch,residual,Compact Residual CNN,0,e4_on_minus_off_shift,e4_on_shift,e4_off_shift,0.098258,0.079955,-4.550762
+scratch,residual,Compact Residual CNN,1,e2a_gray,e2a_gray,rgb,-0.008783,-0.009572,0.033913
+scratch,residual,Compact Residual CNN,1,e2b_gray,e2b_gray,rgb,-0.852338,-0.711430,4.531255
+scratch,residual,Compact Residual CNN,1,e3a_64,e3a_64,rgb,0.000000,0.000000,0.000503
+scratch,residual,Compact Residual CNN,1,e3a_32,e3a_32,rgb,0.000000,0.000000,0.000113
+scratch,residual,Compact Residual CNN,1,e3b_64,e3b_64,rgb,0.000000,0.000000,0.000133
+scratch,residual,Compact Residual CNN,1,e3b_32,e3b_32,rgb,0.000000,0.000000,0.006716
+scratch,residual,Compact Residual CNN,1,e3a_minus_e3b_64,e3a_64,e3b_64,0.000000,0.000000,0.000370
+scratch,residual,Compact Residual CNN,1,e3a_minus_e3b_32,e3a_32,e3b_32,0.000000,0.000000,-0.006603
+scratch,residual,Compact Residual CNN,1,e4_shift_minus_clean_off,e4_off_shift,rgb,-0.910104,-0.801802,9.347885
+scratch,residual,Compact Residual CNN,1,e4_shift_minus_clean_on,e4_on_shift,e4_on_clean,-0.588428,-0.562782,1.766358
+scratch,residual,Compact Residual CNN,1,e4_on_minus_off_clean,e4_on_clean,rgb,0.000000,0.000000,0.003286
+scratch,residual,Compact Residual CNN,1,e4_on_minus_off_shift,e4_on_shift,e4_off_shift,0.321675,0.239020,-7.578241
+scratch,residual,Compact Residual CNN,2,e2a_gray,e2a_gray,rgb,-0.010997,-0.012106,0.022812
+scratch,residual,Compact Residual CNN,2,e2b_gray,e2b_gray,rgb,-0.786072,-0.689752,4.296899
+scratch,residual,Compact Residual CNN,2,e3a_64,e3a_64,rgb,-0.000793,-0.000845,0.024453
+scratch,residual,Compact Residual CNN,2,e3a_32,e3a_32,rgb,0.000000,0.000000,-0.001573
+scratch,residual,Compact Residual CNN,2,e3b_64,e3b_64,rgb,0.000000,0.000000,-0.000624
+scratch,residual,Compact Residual CNN,2,e3b_32,e3b_32,rgb,0.000000,0.000000,0.001212
+scratch,residual,Compact Residual CNN,2,e3a_minus_e3b_64,e3a_64,e3b_64,-0.000793,-0.000845,0.025076
+scratch,residual,Compact Residual CNN,2,e3a_minus_e3b_32,e3a_32,e3b_32,0.000000,0.000000,-0.002784
+scratch,residual,Compact Residual CNN,2,e4_shift_minus_clean_off,e4_off_shift,rgb,-0.879100,-0.773649,7.400048
+scratch,residual,Compact Residual CNN,2,e4_shift_minus_clean_on,e4_on_shift,e4_on_clean,-0.606236,-0.541948,2.024860
+scratch,residual,Compact Residual CNN,2,e4_on_minus_off_clean,e4_on_clean,rgb,0.000000,0.000000,0.000245
+scratch,residual,Compact Residual CNN,2,e4_on_minus_off_shift,e4_on_shift,e4_off_shift,0.272865,0.231700,-5.374942
+pretrained,mobilenet_v2,MobileNetV2,0,e2a_gray,e2a_gray,rgb,-0.007521,-0.008164,0.020748
+pretrained,mobilenet_v2,MobileNetV2,0,e2b_gray,e2b_gray,rgb,-0.581643,-0.505349,3.240961
+pretrained,efficientnet_b0,EfficientNetB0,0,e2a_gray,e2a_gray,rgb,-0.000610,-0.000563,0.002438
+pretrained,efficientnet_b0,EfficientNetB0,0,e2b_gray,e2b_gray,rgb,-0.471085,-0.426520,1.714881
+pretrained,efficientnet_b0,EfficientNetB0,0,e3a_64,e3a_64,rgb,0.000000,0.000000,0.000027
+pretrained,efficientnet_b0,EfficientNetB0,0,e3a_32,e3a_32,rgb,0.000000,0.000000,0.000933
+pretrained,efficientnet_b0,EfficientNetB0,0,e3b_64,e3b_64,rgb,0.000000,0.000000,0.000734
+pretrained,efficientnet_b0,EfficientNetB0,0,e3b_32,e3b_32,rgb,-0.175847,-0.169200,0.467448
+pretrained,efficientnet_b0,EfficientNetB0,0,e3a_minus_e3b_64,e3a_64,e3b_64,0.000000,0.000000,-0.000707
+pretrained,efficientnet_b0,EfficientNetB0,0,e3a_minus_e3b_32,e3a_32,e3b_32,0.175847,0.169200,-0.466514
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_shift_minus_clean_off,e4_off_shift,rgb,-0.401073,-0.348818,1.329239
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_shift_minus_clean_on,e4_on_shift,e4_on_clean,-0.069748,-0.071227,0.155990
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_on_minus_off_clean,e4_on_clean,rgb,0.000000,0.000000,0.000593
+pretrained,efficientnet_b0,EfficientNetB0,0,e4_on_minus_off_shift,e4_on_shift,e4_off_shift,0.331325,0.277590,-1.172656
+pretrained,resnet50,ResNet50,0,e2a_gray,e2a_gray,rgb,-0.000305,-0.000282,0.000390
+pretrained,resnet50,ResNet50,0,e2b_gray,e2b_gray,rgb,-0.501650,-0.450732,2.248657

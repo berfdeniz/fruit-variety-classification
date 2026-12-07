@@ -62,9 +62,9 @@ FIGURE_ROWS = [("scratch", "baseline"), ("scratch", "residual"), ("pretrained", 
 FIGURE_COLUMNS = [("scratch", "baseline"), ("scratch", "residual"), ("pretrained", "efficientnet_b0")]
 PANEL_METRICS = {"macro_f1": "Macro-F1", "balanced_nll": "Class-balanced NLL (log scale, lower is better)"}
 E2_STYLE = {
-    "rgb": dict(label="RGB model, RGB val (reference)", color=BLUE, marker="o"),
-    "e2a_gray": dict(label="E2a: gray model, gray val", color=AQUA, marker="^"),
-    "e2b_gray": dict(label="E2b: RGB model, gray val", color=ORANGE, marker="s"),
+    "rgb": dict(label="RGB model, RGB {short} (reference)", color=BLUE, marker="o"),
+    "e2a_gray": dict(label="E2a: gray model, gray {short}", color=AQUA, marker="^"),
+    "e2b_gray": dict(label="E2b: RGB model, gray {short}", color=ORANGE, marker="s"),
 }
 E3_STYLE = {
     "E3a": dict(label="E3a: trained and evaluated at r px", color=BLUE, marker="o",
@@ -84,6 +84,8 @@ HEATMAP_COLUMNS = [("mobilenet_v2", "e2a_gray"), ("efficientnet_b0", "e2a_gray")
 HEATMAP_GROUPS = {"e2a_gray": "E2a gray → gray", "e2b_gray": "E2b RGB → gray", "e3b_64": "E3b 100 → 64 px",
                   "e3b_32": "E3b 100 → 32 px", "e4_off_shift": "E4 shifted, jitter off",
                   "e4_on_shift": "E4 shifted, jitter on"}
+SPLIT_WORDS = {"val": dict(short="val", long="validation", title="Validation"),
+               "test": dict(short="test", long="test", title="Test")}
 
 
 def pretrained_sources(model):
@@ -235,7 +237,8 @@ def select(values, family, model, condition):
     return values[(values.family == family) & (values.model == model) & (values.condition == condition)]
 
 
-def plot_e2(values, path):
+def plot_e2(values, path, split="val"):
+    words = SPLIT_WORDS[split]
     offsets = {"rgb": -0.25, "e2a_gray": 0.0, "e2b_gray": 0.25}
     figure, axes = plt.subplots(1, 2, figsize=(12.5, 6.4), sharey=True, layout="constrained")
     for axis, (metric, metric_label) in zip(axes, PANEL_METRICS.items()):
@@ -258,16 +261,17 @@ def plot_e2(values, path):
     axes[0].set_yticks(range(len(FIGURE_ROWS)),
                        [f"{model_label(f, m)}\n({family_note(f)})" for f, m in FIGURE_ROWS])
     axes[0].invert_yaxis()
-    handles = [plt.Line2D([], [], linestyle="", marker=s["marker"], markersize=8, color=s["color"], label=s["label"])
-               for s in E2_STYLE.values()]
+    handles = [plt.Line2D([], [], linestyle="", marker=s["marker"], markersize=8, color=s["color"],
+                          label=s["label"].format(**words)) for s in E2_STYLE.values()]
     figure.legend(handles=handles, loc="outside lower center", ncol=3, frameon=False)
-    figure.suptitle("E2 — colour vs grayscale on validation (filled = mean of 3 seeds or the single pretrained run; "
-                    "hollow = individual seeds)", fontsize=11.5)
+    figure.suptitle(f"E2 — colour vs grayscale on {words['long']} (filled = mean of 3 seeds or the single "
+                    "pretrained run; hollow = individual seeds)", fontsize=11.5)
     figure.savefig(path, dpi=130)
     plt.close(figure)
 
 
-def plot_e3(values, path):
+def plot_e3(values, path, split="val"):
+    words = SPLIT_WORDS[split]
     offsets = {"E3a": -0.05, "E3b": 0.05}
     resolutions = (100, 64, 32)
     figure, axes = plt.subplots(len(PANEL_METRICS), len(FIGURE_COLUMNS), figsize=(12, 8.2), sharex=True,
@@ -301,22 +305,23 @@ def plot_e3(values, path):
                 axis.set_title(f"{model_label(family, model)} ({family_note(family)})", fontsize=11)
             if row == len(PANEL_METRICS) - 1:
                 axis.set_xticks(range(len(resolutions)), [f"{r} px" for r in resolutions])
-                axis.set_xlabel("Validation resolution r")
+                axis.set_xlabel(f"{words['title']} resolution r")
             axis.set_xlim(-0.35, len(resolutions) - 0.45)
     handles = [plt.Line2D([], [], linestyle="", marker=E3_REFERENCE["marker"], markersize=8,
                           color=E3_REFERENCE["color"], label=E3_REFERENCE["label"])]
     handles += [plt.Line2D([], [], marker=s["marker"], markersize=8, color=s["color"], linewidth=2, label=s["label"])
                 for s in E3_STYLE.values()]
     figure.legend(handles=handles, loc="outside lower center", ncol=3, frameon=False)
-    figure.suptitle("E3 — resolution on validation (filled = mean of 3 seeds or the single pretrained run; "
+    figure.suptitle(f"E3 — resolution on {words['long']} (filled = mean of 3 seeds or the single pretrained run; "
                     "hollow = seeds)", fontsize=11.5)
     figure.savefig(path, dpi=130)
     plt.close(figure)
 
 
-def plot_e4(values, path):
+def plot_e4(values, path, split="val"):
+    words = SPLIT_WORDS[split]
     offsets = {"off": -0.06, "on": 0.06}
-    splits = {"clean": "Clean val", "shift": "Colour-shifted val (e4)"}
+    splits = {"clean": f"Clean {words['short']}", "shift": f"Colour-shifted {words['short']} (e4)"}
     figure, axes = plt.subplots(len(PANEL_METRICS), len(FIGURE_COLUMNS), figsize=(12, 8.2), sharex=True,
                                 sharey="row", layout="constrained")
     for col, (family, model) in enumerate(FIGURE_COLUMNS):
@@ -345,7 +350,7 @@ def plot_e4(values, path):
     handles = [plt.Line2D([], [], marker=s["marker"], markersize=8, color=s["color"], linewidth=2, label=s["label"])
                for s in E4_STYLE.values()]
     figure.legend(handles=handles, loc="outside lower center", ncol=2, frameon=False)
-    figure.suptitle("E4 — ColorJitter on clean and colour-shifted validation "
+    figure.suptitle(f"E4 — ColorJitter on clean and colour-shifted {words['long']} "
                     "(filled = mean of 3 seeds or the single pretrained run; hollow = seeds)", fontsize=11.5)
     figure.savefig(path, dpi=130)
     plt.close(figure)

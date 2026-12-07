@@ -1,0 +1,49 @@
+{
+  "run": "e1sel_residual_rgb_ce_s0",
+  "split": "test",
+  "tag": "colorshift",
+  "checkpoint_epoch": 13,
+  "n": 3552,
+  "accuracy": 0.24211711711711711,
+  "macro_f1": 0.1415323635284866,
+  "balanced_nll": 7.853495843172846,
+  "nll_prob_eps": 1e-12,
+  "training_condition": {
+    "color": "rgb",
+    "resolution": 100,
+    "input_size": 100,
+    "color_shift": "none"
+  },
+  "evaluated_condition": {
+    "color": "rgb",
+    "resolution": 100,
+    "input_size": 100,
+    "color_shift": "e4"
+  },
+  "cross_condition": true,
+  "overrides": {
+    "data": {
+      "color_shift": "e4"
+    }
+  },
+  "normalization": {
+    "kind": "train_stats",
+    "stats_source": "training",
+    "diagnostic": false,
+    "stats_condition": {
+      "color": "rgb",
+      "resolution": 100,
+      "input_size": 100
+    },
+    "mean": [
+      0.6395802324904307,
+      0.5496523480707718,
+      0.4749891904065934
+    ],
+    "std": [
+      0.3249463549461799,
+      0.3607468561274201,
+      0.3856051413489682
+    ]
+  }
+}

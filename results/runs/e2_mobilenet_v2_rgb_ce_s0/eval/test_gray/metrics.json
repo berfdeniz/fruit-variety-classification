@@ -1,0 +1,49 @@
+{
+  "run": "e2_mobilenet_v2_rgb_ce_s0",
+  "split": "test",
+  "tag": "gray",
+  "checkpoint_epoch": 12,
+  "n": 3552,
+  "accuracy": 0.4946509009009009,
+  "macro_f1": 0.4183572629729001,
+  "balanced_nll": 3.240982121862987,
+  "nll_prob_eps": 1e-12,
+  "training_condition": {
+    "color": "rgb",
+    "resolution": 100,
+    "input_size": 224,
+    "color_shift": "none"
+  },
+  "evaluated_condition": {
+    "color": "gray",
+    "resolution": 100,
+    "input_size": 224,
+    "color_shift": "none"
+  },
+  "cross_condition": true,
+  "overrides": {
+    "data": {
+      "color": "gray"
+    }
+  },
+  "normalization": {
+    "kind": "imagenet",
+    "stats_source": "training",
+    "diagnostic": false,
+    "stats_condition": {
+      "color": "rgb",
+      "resolution": 100,
+      "input_size": 224
+    },
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  }
+}

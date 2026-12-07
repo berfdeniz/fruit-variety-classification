@@ -3,7 +3,8 @@
 Durum (2026-12-07): residual RGB referansları (§2), E2 sıfırdan modeller (E2a, E2b, E2b tanısal; PR #15–#17) ve
 E3 sıfırdan modeller (E3a, E3b, E3b tanısal; PR #19) tamamlandı; sonuçlar `docs/experiment_log.md` dosyasında.
 Pretrained kısımların altyapısı ve protokolü `docs/pretrained_models.md` dosyasında; koşular ve değerlendirmeler PR C'de
-tamamlandı (sonuçlar `docs/experiment_log.md` "Pretrained modeller" bölümünde). Genel tasarım: `docs/project_plan.md` §4. Koşuları A yürütür.
+tamamlandı (sonuçlar `docs/experiment_log.md` "Pretrained modeller" bölümünde). Resmî test değerlendirmesi tamamlandı;
+sonuçlar `docs/test_results.md` dosyasında. Genel tasarım: `docs/project_plan.md` §4. Koşuları A yürütür.
 
 ## 1. Ortak ilkeler
 
