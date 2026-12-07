@@ -455,3 +455,169 @@ Sayılar `reports/error_analysis/e4_confusions.csv` ve `e4_per_class.csv` dosyal
 - Validation seti, her sınıf için train'deki aynı fiziksel meyvenin (Lemon 1'de iki limon) başka açılardan çekilmiş görüntülerinden oluşur (D5, D6); arka plan ve ışık kontrollüdür. Sonuçlar gerçek dünya görüntülerine genelleme iddiası taşımaz.
 - Eski kuralla seçilen `e1_*` ve `e4_*` koşuları bu karşılaştırmaya girmez; dosyaları kayıt için korunur.
 - Resmî test setinde değerlendirme yapılmadı. Temiz ve renk kaydırılmış test sonuçları bütün modeller sabitlendikten sonra her checkpoint için bir kez üretilecektir.
+
+## Pretrained modeller — ImageNet transfer öğrenme (E1–E4, seed 0)
+
+Protokol: `docs/pretrained_models.md`. Koşuları ve değerlendirmeleri A yürüttü (`run_by: A`). Üç mimari: MobileNetV2, EfficientNetB0 ve ResNet50, torchvision `IMAGENET1K_V1` ağırlıklarıyla; yalnızca son `Linear` katman 20 sınıflı yeni bir katmanla değiştirildi. İki fazlı eğitim: faz 1 (`frozen`) 3 epoch, yalnızca baş eğitilir, omurga `eval` modunda, AdamW, learning rate 0,001 sabit; faz 2 (`full`) en fazla 15 epoch, bütün model, yeni AdamW, learning rate 0,0001, cosine (`T_max` 15). Ortak ayarlar: weight decay 0,0001, batch size 32, standart CE, seed 0, 224 px giriş (100 px görüntü bilinear ile büyütülür, merkez kırpma yok), ImageNet mean/std, geometrik augmentation açık. Checkpoint: val macro-F1, 0,001 altı farkta sınıf dengeli val NLL, sonra erken epoch; kural iki fazın bütün epoch'larına uygulanır. Durdurma yalnızca faz 2'de: patience 5, `nll_min_delta` 0,001; bir koşu en fazla 18 epoch sürer. Her koşunun config'i aynı mimarinin RGB referansından (`e2_<model>_rgb_ce_s0`) yalnızca ad ve tek bir ayarla ayrılır (`data.color`, `data.resolution` veya `data.color_jitter`); üç RGB referansı yalnızca ad ve `model.builder` bakımından farklıdır. Resmî test kullanılmadı; bütün sonuçlar validation sonuçlarıdır (1.599 görüntü).
+
+Validation değerlendirmeleri (10): E2b için üç RGB referansı gri val üzerinde (`eval/val_gray/`); E3b için `e2_efficientnet_b0_rgb_ce_s0` 64 ve 32 px val üzerinde (`eval/val_res64/`, `eval/val_res32/`); E4 için `e2_efficientnet_b0_rgb_ce_s0` ve `e4sel_efficientnet_b0_rgb_jitter_ce_s0` renk kaydırılmış val üzerinde (`eval/val_colorshift/`, kaydırma E4 bölümündekiyle aynı); üç gri koşunun kendi gri val değerlendirmesi (`eval/val/`; eğitimdeki F1 ve NLL değerlerini üretti). Bütün değerlendirmeler eğitimde seçilen `best.pt` ile ve ImageNet normalizasyonuyla yapıldı. ImageNet normalizasyonu görüntü koşuluna bağlı olmadığı için sıfırdan modellerin E2b/E3b'sindeki normalizasyon karışıklığı burada yoktur ve tanısal değerlendirme yapılmadı. Çapraz koşul değerlendirmeleri seçimde kullanılmadı ve eğitim koşusu olmadıkları için `results/experiment_log.csv` dosyasına yazılmadı. RGB referanslarının, E3a koşularının ve ColorJitter açık koşunun temiz val değerleri eğitimdeki validation sonucudur; bu altı koşuda val macro-F1 ve accuracy tam 1,0 olduğu için sınıf bazlı F1 her sınıfta 1,0'dır ve ayrı bir `eval/val/` değerlendirmesi yapılmadı.
+
+Sıfırdan modellerin değerleri bu günlüğün önceki bölümlerindeki üç seed sonuçlarıdır; aynı kaynak dosyalarından yeniden hesaplandı ve değerler aynı çıktı. Tablolar ve figürler `python -m fruitcls.pretrained_report` ile mevcut çıktılardan üretildi: `reports/error_analysis/pretrained_*.csv`, [Şekil 19](../reports/figures/19_pretrained_e2_grayscale.png), [Şekil 20](../reports/figures/20_pretrained_e3_resolution.png), [Şekil 21](../reports/figures/21_pretrained_e4_colorshift.png), [Şekil 22](../reports/figures/22_pretrained_per_class_f1.png). Script her değerin kaynağını kontrol eder: koşunun eğitim koşulu, değerlendirmenin checkpoint epoch'unun seçilen epoch'a eşitliği, n = 1.599 ve split, değerlendirilen koşul, ImageNet normalizasyonu ve `cross_condition` bayrağı; gri koşuların `eval/val/` sonucu eğitimdeki F1 ve NLL'i üretmeli, `confusion_matrix.csv` de `predictions.csv` ile aynı olmalıdır.
+
+### Eğitim koşuları
+
+| Model | Koşul | Seçilen / toplam epoch | Faz 1 sonu val macro-F1 | Val macro-F1 | Val accuracy | Sınıf dengeli val NLL | Belirleyici ölçüt | Süre (s) | Medyan epoch süresi, faz 1 / faz 2 (s) | Cihaz | Eğriler |
+|---|---|---:|---:|---:|---:|---:|---|---:|---:|---|---|
+| MobileNetV2 | RGB | 12 / 14 | 0.971302 | 1.000000 | 1.000000 | 0.000189 | NLL (F1 eşit) | 1381.2 | 36.5 / 114.2 | mps | [Eğriler](../results/runs/e2_mobilenet_v2_rgb_ce_s0/curves.png) |
+| EfficientNetB0 | RGB | 12 / 15 | 0.991317 | 1.000000 | 1.000000 | 0.000341 | NLL (F1 eşit) | 2037.6 | 41.2 / 157.6 | mps | [Eğriler](../results/runs/e2_efficientnet_b0_rgb_ce_s0/curves.png) |
+| ResNet50 | RGB | 5 / 9 | 0.983395 | 1.000000 | 1.000000 | 0.000167 | NLL (F1 eşit) | 2220.4 | 110.2 / 313.0 | mps | [Eğriler](../results/runs/e2_resnet50_rgb_ce_s0/curves.png) |
+| MobileNetV2 | gri (E2a) | 5 / 10 | 0.980349 | 0.983293 | 0.984365 | 0.052119 | NLL (F1 eşit) | 917.0 | 36.3 / 113.7 | mps | [Eğriler](../results/runs/e2_mobilenet_v2_gray_ce_s0/curves.png) |
+| EfficientNetB0 | gri (E2a) | 12 / 17 | 0.947741 | 0.991158 | 0.991870 | 0.017883 | F1 | 2428.6 | 43.8 / 165.2 | mps | [Eğriler](../results/runs/e2_efficientnet_b0_gray_ce_s0/curves.png) |
+| ResNet50 | gri (E2a) | 14 / 15 | 0.955159 | 1.000000 | 1.000000 | 0.000237 | NLL (F1 eşit) | 4075.1 | 110.2 / 311.0 | mps | [Eğriler](../results/runs/e2_resnet50_gray_ce_s0/curves.png) |
+| EfficientNetB0 | 64 px (E3a) | 12 / 13 | 0.986887 | 1.000000 | 1.000000 | 0.000410 | NLL (F1 eşit) | 1750.1 | 43.4 / 161.5 | mps | [Eğriler](../results/runs/e3_efficientnet_b0_res64_ce_s0/curves.png) |
+| EfficientNetB0 | 32 px (E3a) | 10 / 15 | 0.969657 | 1.000000 | 1.000000 | 0.003613 | NLL (F1 eşit) | 3280.9 | 57.0 / 189.7 | mps | [Eğriler](../results/runs/e3_efficientnet_b0_res32_ce_s0/curves.png) |
+| EfficientNetB0 | RGB + ColorJitter (E4) | 13 / 13 | 0.989137 | 1.000000 | 1.000000 | 0.000306 | NLL (F1 eşit) | 2138.2 | 56.9 / 195.9 | mps | [Eğriler](../results/runs/e4sel_efficientnet_b0_rgb_jitter_ce_s0/curves.png) |
+
+"Belirleyici ölçüt": seçilen epoch'un F1'i ile 0,001'den az farklı başka epoch varsa seçimi NLL belirledi. Süre koşunun toplam eğitim süresidir (`metrics.json`, `train_time_s`).
+
+- Bütün checkpoint'ler faz 2'den geldi. Yalnızca başın eğitildiği faz 1'in sonunda val macro-F1 0,947741–0,991317 aralığındaydı; hiçbir koşu faz 1'de 1,0'a ulaşmadı.
+- Dokuz koşunun hepsi 18 epoch sınırından önce durdu. `e4sel_efficientnet_b0_rgb_jitter_ce_s0` son epoch'u (13 / 13), `e3_efficientnet_b0_res64_ce_s0` (12 / 13) ve `e2_resnet50_gray_ce_s0` (14 / 15) sondan bir önceki epoch'u seçti. Bu epoch'lar NLL'yi biraz düşürdü (yeni en iyi checkpoint), fakat iyileşme `nll_min_delta` altında kaldığı için patience sayacı sıfırlanmadı. Sıfırdan koşulardaki aynı durma davranışıdır.
+- `e2_mobilenet_v2_gray_ce_s0` epoch 5'i seçti: epoch 10'un F1'i 0,000061 daha yüksek (0,983354) ancak eşitlik toleransı içinde ve NLL'i daha yüksek (0,057560 ve 0,052119). EfficientNetB0 gri koşusunda seçimi F1 tek başına belirledi.
+- Maliyet: sıfırdan RGB referanslarının eğitimi 192,5–614,4 s sürdü; pretrained RGB referansları 1.381,2–2.220,4 s. Faz 2 epoch'unun medyan süresi MobileNetV2'de 114 s, EfficientNetB0'da 158–196 s, ResNet50'de 311–313 s.
+- **`e3_efficientnet_b0_res32_ce_s0` süre kaydı:** sistem güç günlüğüne (`pmset -g log`) göre bilgisayar bu koşunun faz 1'inde üç kez uyudu: 3 s (`Idle Sleep`), 15 s ve 902 s (`Maintenance Sleep`); toplam yaklaşık 920 s. Koşunun `caffeinate -i` süreci bu sırada çalışıyordu; uyku önleme kaydı koşunun başından sonuna kadar açıktı. Başlangıç (`config.yaml`), bitiş (`metrics.json`) ve epoch sürelerinden kurulan zaman çizelgesine göre uykular sırasıyla epoch 1, 2 ve 3'e düşer; bu epoch'lar 53,77, 57,03 ve 940,68 s sürdü. İşlem askıya alındı ve kaldığı yerden devam etti. Hesaplama etkilenmedi: seçim ve durdurma kuralı `history.csv` üzerinden yeniden oynatıldı ve `best.pt` val değerlerini yeniden üretti. Etkilenen yalnızca süre kayıtlarıdır: koşunun toplam süresi (3.280,9 s) ve faz 1 medyanı (57,03 s, epoch 2) uykuyu içerir ve diğer sürelerle karşılaştırılmamalıdır; faz 2 epoch süreleri etkilenmez. Koşu yeniden yapılmadı. Diğer sekiz koşunun eğitimi boyunca güç günlüğünde uyku kaydı yok ve hiçbir epoch süresi kendi fazının medyanının 1,5 katını aşmadı.
+
+### E1 — Mimari karşılaştırması (RGB referansı)
+
+| Model | Seed sayısı | Val macro-F1 | Val accuracy | Sınıf dengeli val NLL | Parametre |
+|---|---:|---:|---:|---:|---:|
+| Baseline CNN | 3 | 1.000000 ± 0.000000 | 1.000000 ± 0.000000 | 0.003896 ± 0.001102 | 243.764 |
+| Compact Residual CNN | 3 | 1.000000 ± 0.000000 | 1.000000 ± 0.000000 | 0.004550 ± 0.004587 | 270.740 |
+| MobileNetV2 | 1 | 1.000000 | 1.000000 | 0.000189 | 2.249.492 |
+| EfficientNetB0 | 1 | 1.000000 | 1.000000 | 0.000341 | 4.033.168 |
+| ResNet50 | 1 | 1.000000 | 1.000000 | 0.000167 | 23.549.012 |
+
+Sıfırdan modellerde üç seed ortalaması ± örnek standart sapma, pretrained modellerde tek koşu (seed 0).
+
+- Beş mimarinin hepsi RGB validation'da doygun (F1 ve accuracy 1,0); mimariler arasındaki fark yalnızca NLL'de görülebiliyor.
+- Pretrained modellerin NLL'i (0,000167–0,000341) sıfırdan modellerin altı seed'inin hepsinden (0,001813–0,009846) düşük. Bu fark yalnızca ön eğitime veya mimariye bağlanamaz: pretrained koşular 224 px giriş, ImageNet normalizasyonu, iki fazlı eğitim, batch 32 ve en fazla 18 epoch kullandı; sıfırdan koşular 100 px, train istatistikleri, tek faz, batch 64 ve en fazla 30 epoch. Pretrained modellerde tek seed vardır.
+- Üç pretrained model arasındaki NLL farkları tek seed'de ve binde birin altında; aralarında sıralama yapılmaz.
+
+### E2a — Gri eğitim, gri validation
+
+| Model | Seed sayısı | Gri val macro-F1 | Gri val accuracy | Gri val NLL | ΔF1 (gri − RGB) | ΔNLL (gri − RGB) |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline CNN | 3 | 0.977979 ± 0.010928 | 0.979987 ± 0.010446 | 0.061250 ± 0.023603 | −0.022021 ± 0.010928 | +0.057355 ± 0.022614 |
+| Compact Residual CNN | 3 | 0.989693 ± 0.014412 | 0.990828 ± 0.012292 | 0.037945 ± 0.020923 | −0.010307 ± 0.014412 | +0.033394 ± 0.023286 |
+| MobileNetV2 | 1 | 0.983293 | 0.984365 | 0.052119 | −0.016707 | +0.051930 |
+| EfficientNetB0 | 1 | 0.991158 | 0.991870 | 0.017883 | −0.008842 | +0.017543 |
+| ResNet50 | 1 | 1.000000 | 1.000000 | 0.000237 | 0.000000 | +0.000070 |
+
+Farklar aynı modelin (sıfırdan modellerde aynı seed'in) RGB referansına göredir ([Şekil 19](../reports/figures/19_pretrained_e2_grayscale.png)).
+
+- Gri eğitimde MobileNetV2 ve EfficientNetB0 küçük bir F1 kaybı gösterdi (−0,016707 ve −0,008842); ResNet50 1,0'da kaldı. NLL üç modelde de yükseldi.
+- Pretrained değerler sıfırdan modellerin seed aralıklarının içinde (baseline 0,966576–0,988360, residual 0,973224–1,000000). E2a'da pretrained ve sıfırdan modeller arasında bir fark iddia edilmez.
+- Hatalar: MobileNetV2'de 25 görüntü (Nectarine 1 → Peach 1 11, Nectarine 1 → Pear Red 1 9, diğerleri 1–2), EfficientNetB0'da 13 (Nectarine 1 → Peach 1 12, Pear Williams 1 → Apple Golden 1 1). ResNet50'de hata yok.
+
+### E2b — RGB checkpoint'leri gri validation üzerinde
+
+| Model | Seed sayısı | Gri val macro-F1 | Gri val accuracy | Gri val NLL | ΔF1 (gri − RGB) | ΔNLL (gri − RGB) |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline CNN | 3 | 0.199552 ± 0.021349 | 0.312487 ± 0.020717 | 3.426508 ± 0.141940 | −0.800448 ± 0.021349 | +3.422613 ± 0.141477 |
+| Compact Residual CNN | 3 | 0.165813 ± 0.025747 | 0.282885 ± 0.010032 | 4.370185 ± 0.132667 | −0.834187 ± 0.025747 | +4.365635 ± 0.132581 |
+| MobileNetV2 | 1 | 0.463186 | 0.540338 | 3.193123 | −0.536814 | +3.192935 |
+| EfficientNetB0 | 1 | 0.498976 | 0.567855 | 1.634142 | −0.501024 | +1.633802 |
+| ResNet50 | 1 | 0.477935 | 0.533458 | 2.104463 | −0.522065 | +2.104296 |
+
+- RGB'de eğitilen pretrained modeller gri val'de de büyük kayıp verdi: F1 0,463186–0,498976. NLL MobileNetV2'de (3,193) eşit olasılıklı tahminin değerinin (ln 20 ≈ 3,0) üstünde, EfficientNetB0'da (1,634) ve ResNet50'de (2,104) altında.
+- Pretrained modellerin gri val F1'i sıfırdan modellerin altı seed'inin hepsinden yüksek (0,143967–0,221155). Tek seed ve eşit olmayan eğitim koşulları nedeniyle (E1) bu sonuç, ImageNet ön eğitiminin renk kaybına karşı genel olarak daha dayanıklı olduğu biçiminde yorumlanmaz.
+- **Yorum sınırı:** pretrained modellerde normalizasyon eğitimde ve değerlendirmede aynıdır (ImageNet mean/std, görüntü koşulundan bağımsız). Sıfırdan modellerin E2b'sindeki "RGB train istatistikleri gri girdiye uygulanıyor" karışıklığı burada yoktur. Model yine de eğitimde görmediği üç eşit kanallı girdiler alır; kayıp yalnızca renk bilgisinin kaybını değil, bu dağılım kaymasını da içerir.
+
+### E3 — Düşük çözünürlük (EfficientNetB0)
+
+Görüntü PIL `BOX` ile 64 veya 32 px'e küçültülüp bilinear ile 224 px model girişine büyütüldü. E3a koşuları kendi çözünürlüklerindeki val üzerinde seçildi; E3b ana değerlendirmesi 100 px RGB referansının checkpoint'idir. Pretrained modelde iki tarafta da aynı ImageNet normalizasyonu kullanıldığı için E3b tanısal değerlendirmesine gerek yoktur.
+
+| Model | Koşul | Val macro-F1 | Val accuracy | Sınıf dengeli val NLL | ΔF1 (− 100 px) | ΔAccuracy | ΔNLL |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Baseline CNN | E3a 64 | 1.000000 ± 0.000000 | 1.000000 ± 0.000000 | 0.002949 ± 0.000712 | 0.000000 ± 0.000000 | 0.000000 ± 0.000000 | −0.000947 ± 0.001427 |
+| Baseline CNN | E3a 32 | 1.000000 ± 0.000000 | 1.000000 ± 0.000000 | 0.006476 ± 0.002872 | 0.000000 ± 0.000000 | 0.000000 ± 0.000000 | +0.002580 ± 0.003236 |
+| Baseline CNN | E3b 64 | 1.000000 ± 0.000000 | 1.000000 ± 0.000000 | 0.014154 ± 0.000746 | 0.000000 ± 0.000000 | 0.000000 ± 0.000000 | +0.010258 ± 0.001097 |
+| Baseline CNN | E3b 32 | 0.913893 ± 0.023192 | 0.938920 ± 0.017154 | 0.199217 ± 0.032536 | −0.086107 ± 0.023192 | −0.061080 ± 0.017154 | +0.195321 ± 0.031609 |
+| Compact Residual CNN | E3a 64 | 1.000000 ± 0.000000 | 1.000000 ± 0.000000 | 0.018410 ± 0.014916 | 0.000000 ± 0.000000 | 0.000000 ± 0.000000 | +0.013860 ± 0.015063 |
+| Compact Residual CNN | E3a 32 | 1.000000 ± 0.000000 | 1.000000 ± 0.000000 | 0.004919 ± 0.003461 | 0.000000 ± 0.000000 | 0.000000 ± 0.000000 | +0.000369 ± 0.001138 |
+| Compact Residual CNN | E3b 64 | 0.995908 ± 0.007088 | 0.995831 ± 0.007221 | 0.014065 ± 0.017360 | −0.004092 ± 0.007088 | −0.004169 ± 0.007221 | +0.009515 ± 0.012784 |
+| Compact Residual CNN | E3b 32 | 0.983658 ± 0.028305 | 0.985199 ± 0.025636 | 0.054950 ± 0.065156 | −0.016342 ± 0.028305 | −0.014801 ± 0.025636 | +0.050400 ± 0.060592 |
+| EfficientNetB0 | E3a 64 | 1.000000 | 1.000000 | 0.000410 | 0.000000 | 0.000000 | +0.000069 |
+| EfficientNetB0 | E3a 32 | 1.000000 | 1.000000 | 0.003613 | 0.000000 | 0.000000 | +0.003272 |
+| EfficientNetB0 | E3b 64 | 1.000000 | 1.000000 | 0.002485 | 0.000000 | 0.000000 | +0.002144 |
+| EfficientNetB0 | E3b 32 | 0.828279 | 0.838024 | 0.394079 | −0.171721 | −0.161976 | +0.393739 |
+
+| Model | Çözünürlük | ΔF1 (E3a − E3b) | ΔAccuracy (E3a − E3b) | ΔNLL (E3a − E3b) |
+|---|---:|---:|---:|---:|
+| Baseline CNN | 64 | 0.000000 ± 0.000000 | 0.000000 ± 0.000000 | −0.011205 ± 0.001454 |
+| Baseline CNN | 32 | +0.086107 ± 0.023192 | +0.061080 ± 0.017154 | −0.192741 ± 0.034499 |
+| Compact Residual CNN | 64 | +0.004092 ± 0.007088 | +0.004169 ± 0.007221 | +0.004345 ± 0.022181 |
+| Compact Residual CNN | 32 | +0.016342 ± 0.028305 | +0.014801 ± 0.025636 | −0.050031 ± 0.061729 |
+| EfficientNetB0 | 64 | 0.000000 | 0.000000 | −0.002075 |
+| EfficientNetB0 | 32 | +0.171721 | +0.161976 | −0.390466 |
+
+Sıfırdan modellerde E3b değerleri ana değerlendirmedir (100 px train istatistikleri); E3a − E3b farkları bu nedenle normalizasyon farkını da içerir (E3 bölümündeki yorum sınırı). Grafik: [Şekil 20](../reports/figures/20_pretrained_e3_resolution.png).
+
+- **E3a:** 64 ve 32 px'te eğitilip aynı çözünürlükte değerlendirilen EfficientNetB0 doygun (F1 1,0). NLL 32 px'te 0,003613'e yükseldi (100 px: 0,000341).
+- **E3b 64 px:** 100 px EfficientNetB0, 64 px val'de F1 1,0'ı korudu; NLL 0,000341'den 0,002485'e çıktı.
+- **E3b 32 px:** F1 0,828279 (ΔF1 −0,171721), NLL 0,394079. Bu değer sıfırdan modellerin altı seed'inin hepsinden düşük (baseline 0,887157–0,928606; residual 0,950975–1,000000). Tek seed ve farklı eğitim koşulları nedeniyle EfficientNetB0'ın düşük çözünürlüğe genel olarak daha duyarlı olduğu iddia edilmez. Pretrained girişte 32 px görüntü yaklaşık 7 kat, sıfırdan modellerde yaklaşık 3 kat büyütülür; bu farkın sonuca etkisi bu deneyde ayrıca test edilmedi.
+- **E3a − E3b:** pretrained modelde iki taraf aynı normalizasyonu kullanır. 32 px'te eğitilen model 32 px val'de F1'i +0,171721 artırdı ve NLL'yi 0,390466 düşürdü. İki taraf farklı eğitim koşularıdır ve tek seed vardır; fark betimseldir.
+
+### E4 — ColorJitter (EfficientNetB0)
+
+ColorJitter kapalı koşul `e2_efficientnet_b0_rgb_ce_s0`, açık koşul `e4sel_efficientnet_b0_rgb_jitter_ce_s0`; config'ler yalnızca ad ve `data.color_jitter: true` bakımından farklı. ColorJitter parametreleri (parlaklık, kontrast, doygunluk 0,3; hue 0,05; yalnızca train) ve renk kaydırma (parlaklık × 0,803125, doygunluk × 0,703752, hue +0,113751 tur) sıfırdan modellerin E4 koşullarıyla aynıdır. Sıfırdan E4 koşularını B adına A yürütmüştü (`run_by: B`); EfficientNetB0 koşusu pretrained koşularla birlikte `run_by: A` olarak kaydedildi.
+
+| Model | ColorJitter | Temiz macro-F1 | Kaydırılmış macro-F1 | Temiz accuracy | Kaydırılmış accuracy | Temiz NLL | Kaydırılmış NLL |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Baseline CNN | kapalı | 1.000000 ± 0.000000 | 0.258928 ± 0.033413 | 1.000000 ± 0.000000 | 0.332291 ± 0.032099 | 0.003896 ± 0.001102 | 5.311927 ± 0.682162 |
+| Baseline CNN | açık | 1.000000 ± 0.000000 | 0.588223 ± 0.091779 | 1.000000 ± 0.000000 | 0.622055 ± 0.077261 | 0.006853 ± 0.002380 | 1.036623 ± 0.224365 |
+| Compact Residual CNN | kapalı | 1.000000 ± 0.000000 | 0.109031 ± 0.026416 | 1.000000 ± 0.000000 | 0.210757 ± 0.021041 | 0.004550 ± 0.004587 | 8.523577 ± 1.010465 |
+| Compact Residual CNN | açık | 0.994282 ± 0.009904 | 0.366134 ± 0.076420 | 0.993746 ± 0.010832 | 0.424015 ± 0.055828 | 0.043900 ± 0.068853 | 2.398016 ± 0.806271 |
+| EfficientNetB0 | kapalı | 1.000000 | 0.599271 | 1.000000 | 0.653533 | 0.000341 | 1.517212 |
+| EfficientNetB0 | açık | 1.000000 | 0.911962 | 1.000000 | 0.914947 | 0.000306 | 0.267215 |
+
+| Model | Karşılaştırma | ΔF1 | ΔAccuracy | ΔNLL |
+|---|---|---:|---:|---:|
+| Baseline CNN | açık − kapalı, temiz val | 0.000000 ± 0.000000 | 0.000000 ± 0.000000 | +0.002958 ± 0.003474 |
+| Baseline CNN | açık − kapalı, kaydırılmış val | +0.329295 ± 0.109231 | +0.289764 ± 0.094144 | −4.275304 ± 0.853241 |
+| Baseline CNN | kaydırılmış − temiz, kapalı | −0.741072 ± 0.033413 | −0.667709 ± 0.032099 | +5.308032 ± 0.683183 |
+| Baseline CNN | kaydırılmış − temiz, açık | −0.411777 ± 0.091779 | −0.377945 ± 0.077261 | +1.029769 ± 0.226658 |
+| Compact Residual CNN | açık − kapalı, temiz val | −0.005718 ± 0.009904 | −0.006254 ± 0.010832 | +0.039349 ± 0.064268 |
+| Compact Residual CNN | açık − kapalı, kaydırılmış val | +0.257103 ± 0.101170 | +0.213258 ± 0.072105 | −6.125561 ± 1.648214 |
+| Compact Residual CNN | kaydırılmış − temiz, kapalı | −0.890969 ± 0.026416 | −0.789243 ± 0.021041 | +8.519027 ± 1.012369 |
+| Compact Residual CNN | kaydırılmış − temiz, açık | −0.628148 ± 0.066850 | −0.569731 ± 0.045006 | +2.354117 ± 0.740785 |
+| EfficientNetB0 | açık − kapalı, temiz val | 0.000000 | 0.000000 | −0.000034 |
+| EfficientNetB0 | açık − kapalı, kaydırılmış val | +0.312691 | +0.261413 | −1.249997 |
+| EfficientNetB0 | kaydırılmış − temiz, kapalı | −0.400729 | −0.346467 | +1.516872 |
+| EfficientNetB0 | kaydırılmış − temiz, açık | −0.088038 | −0.085053 | +0.266909 |
+
+Grafik: [Şekil 21](../reports/figures/21_pretrained_e4_colorshift.png).
+
+- **Temiz val:** ColorJitter EfficientNetB0'ın temiz val sonucunu değiştirmedi (iki koşulda F1 1,0; NLL farkı −0,000034).
+- **Kaydırılmış val, ColorJitter kapalı:** F1 0,599271, NLL 1,517212. Bu değer sıfırdan modellerin kapalı koşuldaki altı seed'inin hepsinden yüksek (baseline 0,221200–0,284782, residual 0,080829–0,133198).
+- **Kaydırılmış val, ColorJitter açık:** F1 0,911962 (+0,312691), NLL 0,267215 (−1,249997). Kaydırmanın neden olduğu F1 kaybı −0,400729'dan −0,088038'e indi, ancak temiz performansa ulaşılmadı.
+- ColorJitter'ın kaydırılmış val'deki F1 kazancı sıfırdan modellerin ortalama kazançlarıyla aynı büyüklükte (baseline +0,329295 ± 0,109231, residual +0,257103 ± 0,101170). Tek seed olduğu için kazançların büyüklüğü karşılaştırılmaz.
+- Kaydırmanın hue bileşeni (+0,114 tur) ColorJitter'ın eğitim aralığının (±0,05 tur) dışındadır (E4 bölümü).
+
+### Sınıf bazlı analiz
+
+Sayılar `reports/error_analysis/pretrained_confusions.csv` ve `pretrained_per_class.csv` dosyalarından alındı ([Şekil 22](../reports/figures/22_pretrained_per_class_f1.png)). Validation'da her sınıfın desteği 65–148 görüntüdür. Hatasız değerlendirmeler: RGB referansları, E3a koşuları, ColorJitter açık koşunun temiz val'i, ResNet50 E2a ve EfficientNetB0 E3b 64 px.
+
+- **E2a (gri → gri):** MobileNetV2 ve EfficientNetB0'daki hataların çoğu Nectarine 1 → Peach 1 (11 ve 12 görüntü). EDA'da Peach 1 – Nectarine 1 renkte ve griye çevrilmiş görüntüde en zor aile içi çift olarak belirlenmişti (`docs/eda_report.md`). Sıfırdan gri modellerde bu karışıklık neredeyse yok (altı koşu toplamı 1 görüntü, baseline seed 2). Tek seed nedeniyle bunun genel bir eğilim olduğu söylenemez. Golden–Granny Smith, Lemon–Lemon Meyer ve Cherry 1–Plum çiftleri hiçbir pretrained gri modelde birbirine karışmadı.
+- **E2b (RGB → gri):** üç modelde de tahminler en çok Grape Blue 1'de (MobileNetV2 505, EfficientNetB0 323, ResNet50 453 yanlış atama), ikinci olarak Avocado 1'de (107 / 136 / 147) toplanıyor. Sıfırdan baseline'da da gri val tahminleri Grape Blue 1'de toplanmıştı. Lemon 1, Lemon Meyer 1 ve Nectarine 1 üç modelde de F1 < 0,05; Banana 1 ve Pineapple 1 üç modelde de F1 1,0'da kaldı. Cherry 1'in F1'i 0,967 / 0,993 / 1,000; sıfırdan baseline'da Cherry 1 görüntülerinin tamamı her seed'de Grape Blue 1 olarak tahmin edilmişti.
+- **E3b 32 px (EfficientNetB0, 259 hata):** hataların çoğu altı sınıftan geliyor: Pear Red 1 (102 görüntünün 79'u; → Banana 1 49, → Strawberry 1 30), Mango 1 (57; → Apple Granny Smith 1 40, → Grape Blue 1 11), Lemon 1 (39; → Banana 1), Pear Williams 1 (31; → Banana 1), Nectarine 1 (24; → Cherry Rainier 1 22) ve Avocado 1 (14); ayrıca Apple Golden 1, Apple Red Delicious 1 ve Plum 1'de 5'er. Banana 1'e 129 görüntü yanlış atandı (F1 0,534, precision kaybı). Sıfırdan baseline'da 32 px'te tutarlı kayıp Strawberry 1'deydi; EfficientNetB0'da Strawberry 1'in recall'u 1,0 (F1 0,822, precision kaybı). İki model ailesinde düşük çözünürlükte bozulan sınıflar farklı. EDA çiftlerinden Apple Golden 1 → Pear Williams 1 ve Plum 1 → Cherry 1 (5'er görüntü) görüldü; Peach–Nectarine, Lemon–Lemon Meyer ve Golden–Granny Smith karışmadı.
+- **E4 kaydırılmış val (EfficientNetB0):** ColorJitter kapalıyken 554 hata; Lemon Meyer 1 (→ Avocado 1 39, → Mango 1 34), Peach 1 (→ Mango 1 74) ve Kiwi 1'in (→ Avocado 1 70) F1'i 0, Nectarine 1'in 0,027. Yanlış atamalar en çok Avocado 1 (193) ve Mango 1'de (188) toplanıyor. ColorJitter açıkken hata 136'ya indi ve yalnızca üç sınıftan geliyor: Cherry Rainier 1 → Grape White 1 (111 görüntünün 74'ü), Kiwi 1 → Avocado 1 (70 görüntünün 37'si) ve Nectarine 1 (25: → Peach 1 13, → Kiwi 1 10, → Grape White 1 2). En çok kazanan sınıflar Lemon Meyer 1 (0 → 1,000), Peach 1 (0 → 0,919), Nectarine 1 (0,027 → 0,797) ve Lemon 1 (0,352 → 1,000). Cherry Rainier 1 → Grape White 1 iki koşulda da sürdü (75 ve 74); sıfırdan baseline'da da aynı karışıklık iki koşulda görülmüştü. Kaydırmanın hue bileşeninin eğitim aralığı dışında olmasıyla ilişkili olabilir; bu deney bunu ayrıca test etmez.
+
+### Sınırlılıklar
+
+- Pretrained modellerde tek seed (0) var; seed varyansı tahmin edilemez ve bütün pretrained karşılaştırmaları betimseldir. MPS'te aynı seed bit düzeyinde aynı sonucu garanti etmez.
+- Sıfırdan ve pretrained koşular eşit koşullarda değildir: giriş boyutu (100 ve 224 px), normalizasyon (train istatistikleri ve ImageNet), eğitim reçetesi (tek faz, learning rate 0,001, batch 64, en fazla 30 epoch; iki faz, learning rate 0,001 / 0,0001, batch 32, en fazla 18 epoch). Farklar yalnızca ön eğitime veya mimariye bağlanamaz.
+- Temiz validation doygun (RGB, E3a ve E4 temiz: F1 1,0); farklar yalnızca NLL'de ve çapraz koşul değerlendirmelerinde görülebiliyor. E3 ve E4 yalnızca EfficientNetB0 ile yapıldı.
+- Çapraz koşullar tek ve yapay dönüşümlerdir (gri, BOX küçültme ve bilinear büyütme, sabit renk kaydırma); gerçek kamera, ışık veya sıkıştırma bozulmalarını temsil etmez. 100 px görüntüyü 224 px'e büyütmek yeni bilgi eklemez.
+- Validation seti, her sınıf için train'deki aynı fiziksel meyvenin başka açılardan çekilmiş görüntülerinden oluşur (D5, D6) ve arka plan kontrollüdür. ImageNet ön eğitimi olsa da sonuçlar gerçek dünya görüntülerine genelleme iddiası taşımaz.
+- `e3_efficientnet_b0_res32_ce_s0` süre kaydı yaklaşık 15 dakikalık sistem uykusunu içerir (yukarıda).
+- Resmî test setinde değerlendirme yapılmadı. Test sonuçları bütün modeller ve checkpoint'ler sabitlendikten sonra her checkpoint için bir kez üretilecektir.

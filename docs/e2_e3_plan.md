@@ -2,7 +2,8 @@
 
 Durum (2026-12-07): residual RGB referansları (§2), E2 sıfırdan modeller (E2a, E2b, E2b tanısal; PR #15–#17) ve
 E3 sıfırdan modeller (E3a, E3b, E3b tanısal; PR #19) tamamlandı; sonuçlar `docs/experiment_log.md` dosyasında.
-Pretrained kısımların altyapısı ve protokolü `docs/pretrained_models.md` dosyasında; koşular PR C'de. Genel tasarım: `docs/project_plan.md` §4. Koşuları A yürütür.
+Pretrained kısımların altyapısı ve protokolü `docs/pretrained_models.md` dosyasında; koşular ve değerlendirmeler PR C'de
+tamamlandı (sonuçlar `docs/experiment_log.md` "Pretrained modeller" bölümünde). Genel tasarım: `docs/project_plan.md` §4. Koşuları A yürütür.
 
 ## 1. Ortak ilkeler
 
@@ -105,7 +106,7 @@ done
 ```
 
 Pretrained kısım (EfficientNetB0 fabrikasından sonra): MobileNetV2, EfficientNetB0 ve ResNet50 için RGB ve gray,
-seed 0, `normalization: imagenet`, `input_size: 224`. İsimler `e2_<model>_{rgb,gray}_ce_s0`.
+seed 0, `normalization: imagenet`, `input_size: 224`. İsimler `e2_<model>_{rgb,gray}_ce_s0`. Durum: tamamlandı (PR C).
 
 ## 4. E3 — Düşük çözünürlük
 
@@ -198,7 +199,7 @@ done
 ```
 
 Pretrained kısım (fabrikadan sonra): EfficientNetB0, `res64` ve `res32`, seed 0, `input_size: 224`. Referans E2'deki
-`e2_efficientnet_b0_rgb_ce_s0` koşusudur; bu koşu henüz yoktur.
+`e2_efficientnet_b0_rgb_ce_s0` koşusudur. Durum: tamamlandı (PR C).
 
 ## 5. Metrikler ve raporlama
 
@@ -242,7 +243,7 @@ Süreler E1sel/E2 koşularının ölçülen eğitim sürelerine dayanır (`resul
 | E3a sıfırdan | 12 | ~85 dk tahmini (aralık ~55–105 dk); ilk 64/32 koşusunda istatistik hesabı ve örnek başına ek resize maliyeti ölçülmedi |
 | E3b + E3a değerlendirmeleri | 24 değerlendirme | birkaç dakika |
 | E3b tanısal | 12 değerlendirme | birkaç dakika |
-| Pretrained kısımlar | 8 | EfficientNetB0 fabrikasından sonra |
+| Pretrained kısımlar | 9 koşu + 10 değerlendirme | tamamlandı (PR C, toplam eğitim ~5,6 saat) |
 
 ## 7. E4 ve eski checkpoint kuralı
 

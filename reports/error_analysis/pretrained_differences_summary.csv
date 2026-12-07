@@ -1,0 +1,41 @@
+family,model,model_label,comparison,n_seeds,macro_f1_mean,macro_f1_std,accuracy_mean,accuracy_std,balanced_nll_mean,balanced_nll_std
+pretrained,mobilenet_v2,MobileNetV2,e2a_gray,1,-0.016707,,-0.015635,,0.051930,
+pretrained,mobilenet_v2,MobileNetV2,e2b_gray,1,-0.536814,,-0.459662,,3.192935,
+pretrained,efficientnet_b0,EfficientNetB0,e2a_gray,1,-0.008842,,-0.008130,,0.017543,
+pretrained,efficientnet_b0,EfficientNetB0,e2b_gray,1,-0.501024,,-0.432145,,1.633802,
+pretrained,efficientnet_b0,EfficientNetB0,e3a_64,1,0.000000,,0.000000,,0.000069,
+pretrained,efficientnet_b0,EfficientNetB0,e3a_32,1,0.000000,,0.000000,,0.003272,
+pretrained,efficientnet_b0,EfficientNetB0,e3b_64,1,0.000000,,0.000000,,0.002144,
+pretrained,efficientnet_b0,EfficientNetB0,e3b_32,1,-0.171721,,-0.161976,,0.393739,
+pretrained,efficientnet_b0,EfficientNetB0,e3a_minus_e3b_64,1,0.000000,,0.000000,,-0.002075,
+pretrained,efficientnet_b0,EfficientNetB0,e3a_minus_e3b_32,1,0.171721,,0.161976,,-0.390466,
+pretrained,efficientnet_b0,EfficientNetB0,e4_shift_minus_clean_off,1,-0.400729,,-0.346467,,1.516872,
+pretrained,efficientnet_b0,EfficientNetB0,e4_shift_minus_clean_on,1,-0.088038,,-0.085053,,0.266909,
+pretrained,efficientnet_b0,EfficientNetB0,e4_on_minus_off_clean,1,0.000000,,0.000000,,-0.000034,
+pretrained,efficientnet_b0,EfficientNetB0,e4_on_minus_off_shift,1,0.312691,,0.261413,,-1.249997,
+pretrained,resnet50,ResNet50,e2a_gray,1,0.000000,,0.000000,,0.000070,
+pretrained,resnet50,ResNet50,e2b_gray,1,-0.522065,,-0.466542,,2.104296,
+scratch,baseline,Baseline CNN,e2a_gray,3,-0.022021,0.010928,-0.020013,0.010446,0.057355,0.022614
+scratch,baseline,Baseline CNN,e2b_gray,3,-0.800448,0.021349,-0.687513,0.020717,3.422613,0.141477
+scratch,baseline,Baseline CNN,e3a_64,3,0.000000,0.000000,0.000000,0.000000,-0.000947,0.001427
+scratch,baseline,Baseline CNN,e3a_32,3,0.000000,0.000000,0.000000,0.000000,0.002580,0.003236
+scratch,baseline,Baseline CNN,e3b_64,3,0.000000,0.000000,0.000000,0.000000,0.010258,0.001097
+scratch,baseline,Baseline CNN,e3b_32,3,-0.086107,0.023192,-0.061080,0.017154,0.195321,0.031609
+scratch,baseline,Baseline CNN,e3a_minus_e3b_64,3,0.000000,0.000000,0.000000,0.000000,-0.011205,0.001454
+scratch,baseline,Baseline CNN,e3a_minus_e3b_32,3,0.086107,0.023192,0.061080,0.017154,-0.192741,0.034499
+scratch,baseline,Baseline CNN,e4_shift_minus_clean_off,3,-0.741072,0.033413,-0.667709,0.032099,5.308032,0.683183
+scratch,baseline,Baseline CNN,e4_shift_minus_clean_on,3,-0.411777,0.091779,-0.377945,0.077261,1.029769,0.226658
+scratch,baseline,Baseline CNN,e4_on_minus_off_clean,3,0.000000,0.000000,0.000000,0.000000,0.002958,0.003474
+scratch,baseline,Baseline CNN,e4_on_minus_off_shift,3,0.329295,0.109231,0.289764,0.094144,-4.275304,0.853241
+scratch,residual,Compact Residual CNN,e2a_gray,3,-0.010307,0.014412,-0.009172,0.012292,0.033394,0.023286
+scratch,residual,Compact Residual CNN,e2b_gray,3,-0.834187,0.025747,-0.717115,0.010032,4.365635,0.132581
+scratch,residual,Compact Residual CNN,e3a_64,3,0.000000,0.000000,0.000000,0.000000,0.013860,0.015063
+scratch,residual,Compact Residual CNN,e3a_32,3,0.000000,0.000000,0.000000,0.000000,0.000369,0.001138
+scratch,residual,Compact Residual CNN,e3b_64,3,-0.004092,0.007088,-0.004169,0.007221,0.009515,0.012784
+scratch,residual,Compact Residual CNN,e3b_32,3,-0.016342,0.028305,-0.014801,0.025636,0.050400,0.060592
+scratch,residual,Compact Residual CNN,e3a_minus_e3b_64,3,0.004092,0.007088,0.004169,0.007221,0.004345,0.022181
+scratch,residual,Compact Residual CNN,e3a_minus_e3b_32,3,0.016342,0.028305,0.014801,0.025636,-0.050031,0.061729
+scratch,residual,Compact Residual CNN,e4_shift_minus_clean_off,3,-0.890969,0.026416,-0.789243,0.021041,8.519027,1.012369
+scratch,residual,Compact Residual CNN,e4_shift_minus_clean_on,3,-0.628148,0.066850,-0.569731,0.045006,2.354117,0.740785
+scratch,residual,Compact Residual CNN,e4_on_minus_off_clean,3,-0.005718,0.009904,-0.006254,0.010832,0.039349,0.064268
+scratch,residual,Compact Residual CNN,e4_on_minus_off_shift,3,0.257103,0.101170,0.213258,0.072105,-6.125561,1.648214

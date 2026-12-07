@@ -1,0 +1,133 @@
+model,model_label,condition,run,eval_folder,true,pred,count
+efficientnet_b0,EfficientNetB0,e2a_gray,e2_efficientnet_b0_gray_ce_s0,val,Nectarine 1,Peach 1,12
+efficientnet_b0,EfficientNetB0,e2a_gray,e2_efficientnet_b0_gray_ce_s0,val,Pear Williams 1,Apple Golden 1,1
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Grape White 1,Grape Blue 1,73
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Apple Red Delicious 1,Grape Blue 1,68
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Lemon 1,Grape Blue 1,40
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Lemon Meyer 1,Kiwi 1,39
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Nectarine 1,Grape Blue 1,37
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Kiwi 1,Avocado 1,36
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Mango 1,Grape Blue 1,36
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Lemon Meyer 1,Grape Blue 1,34
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Peach 1,Avocado 1,34
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Lemon 1,Kiwi 1,32
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Pear Red 1,Avocado 1,31
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Peach 1,Grape Blue 1,28
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Cherry Rainier 1,Grape White 1,27
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Mango 1,Kiwi 1,27
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Pear Williams 1,Pear Red 1,26
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Pear Williams 1,Apple Golden 1,25
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Strawberry 1,Avocado 1,24
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Nectarine 1,Peach 1,12
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Nectarine 1,Kiwi 1,9
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Nectarine 1,Avocado 1,9
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Pear Williams 1,Kiwi 1,8
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Pear Williams 1,Plum 1,8
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Nectarine 1,Plum 1,7
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Cherry Rainier 1,Grape Blue 1,4
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Mango 1,Peach 1,4
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Mango 1,Plum 1,4
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Apple Golden 1,Plum 1,3
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Apple Granny Smith 1,Grape Blue 1,2
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Cherry 1,Grape Blue 1,1
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Cherry Rainier 1,Avocado 1,1
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Lemon 1,Plum 1,1
+efficientnet_b0,EfficientNetB0,e2b_gray,e2_efficientnet_b0_rgb_ce_s0,val_gray,Lemon Meyer 1,Avocado 1,1
+efficientnet_b0,EfficientNetB0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,val_res32,Pear Red 1,Banana 1,49
+efficientnet_b0,EfficientNetB0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,val_res32,Mango 1,Apple Granny Smith 1,40
+efficientnet_b0,EfficientNetB0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,val_res32,Lemon 1,Banana 1,39
+efficientnet_b0,EfficientNetB0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,val_res32,Pear Williams 1,Banana 1,31
+efficientnet_b0,EfficientNetB0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,val_res32,Pear Red 1,Strawberry 1,30
+efficientnet_b0,EfficientNetB0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,val_res32,Nectarine 1,Cherry Rainier 1,22
+efficientnet_b0,EfficientNetB0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,val_res32,Mango 1,Grape Blue 1,11
+efficientnet_b0,EfficientNetB0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,val_res32,Avocado 1,Banana 1,10
+efficientnet_b0,EfficientNetB0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,val_res32,Apple Golden 1,Pear Williams 1,5
+efficientnet_b0,EfficientNetB0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,val_res32,Apple Red Delicious 1,Cherry 1,5
+efficientnet_b0,EfficientNetB0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,val_res32,Plum 1,Cherry 1,5
+efficientnet_b0,EfficientNetB0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,val_res32,Avocado 1,Apple Granny Smith 1,4
+efficientnet_b0,EfficientNetB0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,val_res32,Mango 1,Grape White 1,3
+efficientnet_b0,EfficientNetB0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,val_res32,Nectarine 1,Strawberry 1,2
+efficientnet_b0,EfficientNetB0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,val_res32,Mango 1,Nectarine 1,2
+efficientnet_b0,EfficientNetB0,e3b_32,e2_efficientnet_b0_rgb_ce_s0,val_res32,Mango 1,Pear Williams 1,1
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Cherry Rainier 1,Grape White 1,75
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Peach 1,Mango 1,74
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Kiwi 1,Avocado 1,70
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Strawberry 1,Avocado 1,51
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Pear Red 1,Pear Williams 1,46
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Lemon 1,Mango 1,46
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Lemon Meyer 1,Avocado 1,39
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Lemon Meyer 1,Mango 1,34
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Nectarine 1,Mango 1,29
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Nectarine 1,Kiwi 1,28
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Pineapple 1,Avocado 1,14
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Pear Williams 1,Avocado 1,12
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Nectarine 1,Pear Williams 1,8
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Nectarine 1,Grape White 1,8
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Lemon 1,Avocado 1,6
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Lemon 1,Apple Granny Smith 1,5
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Pear Red 1,Mango 1,4
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Pear Williams 1,Mango 1,1
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Pear Red 1,Apple Golden 1,1
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Pear Red 1,Avocado 1,1
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Lemon 1,Peach 1,1
+efficientnet_b0,EfficientNetB0,e4_off_shift,e2_efficientnet_b0_rgb_ce_s0,val_colorshift,Lemon Meyer 1,Lemon 1,1
+efficientnet_b0,EfficientNetB0,e4_on_shift,e4sel_efficientnet_b0_rgb_jitter_ce_s0,val_colorshift,Cherry Rainier 1,Grape White 1,74
+efficientnet_b0,EfficientNetB0,e4_on_shift,e4sel_efficientnet_b0_rgb_jitter_ce_s0,val_colorshift,Kiwi 1,Avocado 1,37
+efficientnet_b0,EfficientNetB0,e4_on_shift,e4sel_efficientnet_b0_rgb_jitter_ce_s0,val_colorshift,Nectarine 1,Peach 1,13
+efficientnet_b0,EfficientNetB0,e4_on_shift,e4sel_efficientnet_b0_rgb_jitter_ce_s0,val_colorshift,Nectarine 1,Kiwi 1,10
+efficientnet_b0,EfficientNetB0,e4_on_shift,e4sel_efficientnet_b0_rgb_jitter_ce_s0,val_colorshift,Nectarine 1,Grape White 1,2
+mobilenet_v2,MobileNetV2,e2a_gray,e2_mobilenet_v2_gray_ce_s0,val,Nectarine 1,Peach 1,11
+mobilenet_v2,MobileNetV2,e2a_gray,e2_mobilenet_v2_gray_ce_s0,val,Nectarine 1,Pear Red 1,9
+mobilenet_v2,MobileNetV2,e2a_gray,e2_mobilenet_v2_gray_ce_s0,val,Lemon 1,Pear Williams 1,2
+mobilenet_v2,MobileNetV2,e2a_gray,e2_mobilenet_v2_gray_ce_s0,val,Cherry Rainier 1,Grape White 1,1
+mobilenet_v2,MobileNetV2,e2a_gray,e2_mobilenet_v2_gray_ce_s0,val,Mango 1,Nectarine 1,1
+mobilenet_v2,MobileNetV2,e2a_gray,e2_mobilenet_v2_gray_ce_s0,val,Avocado 1,Kiwi 1,1
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Grape White 1,Grape Blue 1,74
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Peach 1,Grape Blue 1,74
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Lemon Meyer 1,Grape Blue 1,72
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Lemon 1,Grape Blue 1,68
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Apple Red Delicious 1,Grape Blue 1,59
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Mango 1,Grape Blue 1,56
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Strawberry 1,Avocado 1,55
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Nectarine 1,Grape Blue 1,54
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Kiwi 1,Avocado 1,50
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Pear Williams 1,Pear Red 1,37
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Pear Williams 1,Apple Golden 1,35
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Cherry Rainier 1,Grape Blue 1,19
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Nectarine 1,Plum 1,19
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Apple Granny Smith 1,Grape Blue 1,18
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Apple Golden 1,Plum 1,15
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Apple Golden 1,Grape Blue 1,10
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Apple Red Delicious 1,Cherry 1,5
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Lemon 1,Apple Granny Smith 1,4
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Pear Williams 1,Plum 1,2
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Lemon 1,Apple Golden 1,2
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Lemon Meyer 1,Avocado 1,2
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Mango 1,Plum 1,2
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Apple Red Delicious 1,Mango 1,1
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Nectarine 1,Apple Golden 1,1
+mobilenet_v2,MobileNetV2,e2b_gray,e2_mobilenet_v2_rgb_ce_s0,val_gray,Strawberry 1,Grape Blue 1,1
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Apple Red Delicious 1,Grape Blue 1,74
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Lemon Meyer 1,Grape Blue 1,72
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Peach 1,Grape Blue 1,71
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Nectarine 1,Grape Blue 1,71
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Mango 1,Grape Blue 1,65
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Kiwi 1,Avocado 1,53
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Strawberry 1,Avocado 1,50
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Pear Williams 1,Pear Red 1,40
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Pear Red 1,Avocado 1,40
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Lemon 1,Grape Blue 1,37
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Lemon 1,Kiwi 1,37
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Cherry Rainier 1,Grape White 1,31
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Cherry Rainier 1,Grape Blue 1,25
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Apple Golden 1,Pear Red 1,21
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Pear Williams 1,Grape Blue 1,19
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Grape White 1,Grape Blue 1,13
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Pear Williams 1,Apple Golden 1,11
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Pear Red 1,Grape Blue 1,6
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Pear Williams 1,Kiwi 1,3
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Lemon Meyer 1,Kiwi 1,2
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Nectarine 1,Avocado 1,2
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Peach 1,Avocado 1,1
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Nectarine 1,Plum 1,1
+resnet50,ResNet50,e2b_gray,e2_resnet50_rgb_ce_s0,val_gray,Mango 1,Avocado 1,1
