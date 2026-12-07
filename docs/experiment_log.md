@@ -2,6 +2,8 @@
 
 ## B4 / E1 — Sıfırdan CNN’ler
 
+> **Eski checkpoint kuralı — nihai karşılaştırmalarda kullanılmaz.** Bu bölümdeki koşular (`e1_*`) eski kuralla seçildi (val macro-F1'in en yüksek olduğu ilk epoch; NLL yok, `history.csv` NLL içermez). Yerlerini yeni kuralla eğitilen `e1sel_*` koşuları aldı: baseline için "E1 loss seçimi — yeni checkpoint kuralıyla tekrar", residual için "E2/E3 RGB referansı" bölümü. Koşu dosyaları kayıt için korunur.
+
 Duman testi 20 sınıftan dörder örnekle yapıldı. Girdi `(20, 3, 100, 100)`, çıktı `(20, 20)` ve etiketler split dosyasıyla doğrulandı. Altı epoch sonunda eğitim loss’u 2,7347’den 0,9954’e düştü.
 
 Tam koşular 7.609 train ve 1.599 val görüntüsü kullandı. Referans koşul RGB, 100×100, train mean/std, geometrik augmentation açık ve ColorJitter kapalı. Tüm koşuları B yürüttü. Ağırlıklar sıfırdan başlatıldı. AdamW, learning rate 0,001, weight decay 0,0001, batch size 64, cosine scheduler ve en fazla 30 epoch kullanıldı. Val macro-F1 beş epoch boyunca artmadığında eğitim durdu. Resmî test split’i B4’te kullanılmadı.
@@ -41,6 +43,8 @@ python -m fruitcls.train --config results/runs/e1_baseline_rgb_ce_s0/config.yaml
 ```
 
 ## B5 / E4 — ColorJitter validation koşuları
+
+> **Eski checkpoint kuralı — nihai karşılaştırmalarda kullanılmaz.** Bu bölümdeki açık (`e4_*`) ve kapalı (`e1_*`) koşular eski kuralla seçildi. E4, yeni kuralla yeniden koşuldu; nihai sonuçlar "E4 — ColorJitter, yeni checkpoint kuralıyla" bölümündedir. Koşu dosyaları kayıt için korunur.
 
 B4 referans ayarlarıyla aynı seed, mimari, optimizer, learning rate, batch size, epoch sınırı, early stopping ve CE kullanıldı. Altı yeni koşu B tarafından MPS üzerinde sıfırdan eğitildi. Açık ve kapalı koşu yapılandırmaları seed bazında karşılaştırıldı. Yalnız koşu adı ve `data.color_jitter` değişti.
 
@@ -368,3 +372,86 @@ Validation'da her sınıfın desteği 65–148 görüntüdür (Strawberry 1, Pin
 - Validation seti, her sınıf için train'deki aynı fiziksel meyvenin (Lemon 1'de iki limon) başka açılardan çekilmiş görüntülerinden oluşur (D5, D6). Sonuçlar yeni meyvelere veya gerçek dünya görüntülerine genelleme iddiası taşımaz; arka plan ve ışık kontrollüdür.
 - Düşük çözünürlük yapay olarak (BOX küçültme, bilinear büyütme) üretildi; gerçek düşük çözünürlüklü kameraların bozulmalarını (gürültü, sıkıştırma, bulanıklık) temsil etmez. Geometrik augmentation büyütülmüş 100 px görüntüye uygulandığı için düşük çözünürlüklü koşullar ek bir interpolasyon yumuşatması alır.
 - Resmî test setinde değerlendirme yapılmadı. Test sonuçları bütün modeller sabitlendikten sonra her checkpoint için bir kez üretilecektir.
+
+## E4 — ColorJitter, yeni checkpoint kuralıyla
+
+Protokol: `docs/e4_color_augmentation.md`. Eski E4 koşuları eski kuralla seçildiği ve yeni kurala göre yeniden seçilemediği için (`history.csv` NLL içermiyor, yalnızca seçilen checkpoint saklanmış) ColorJitter açık koşular yeni kuralla yeniden eğitildi. Koşuları B adına (`run_by: B`) A yürüttü. Kapalı koşul, yeni kuralla eğitilmiş mevcut RGB referanslarıdır (`e1sel_<model>_rgb_ce_s<seed>`). Açık koşular (`e4sel_<model>_rgb_jitter_ce_s<seed>`) referanslarla ad, `run_by` ve `data.color_jitter: true` dışında aynı config'i kullanır: Baseline CNN ve Compact Residual CNN, ağırlıklar sıfırdan, AdamW, learning rate 0,001, weight decay 0,0001, batch size 64, cosine scheduler, en fazla 30 epoch, standart CE, RGB 100×100, 100 px RGB train mean/std, geometrik augmentation açık. ColorJitter (parlaklık, kontrast, doygunluk 0,3; hue 0,05) yalnızca train'de uygulanır. Checkpoint: val macro-F1, 0,001 altı farkta sınıf dengeli val NLL, sonra erken epoch. Durdurma: patience 5, `nll_min_delta` 0,001. Resmî test kullanılmadı; bütün sonuçlar validation sonuçlarıdır (1.599 görüntü).
+
+Renk kaydırılmış validation: 12 checkpoint (6 açık, 6 kapalı) yeniden eğitilmeden `--set data.color_shift=e4 --tag colorshift` ile değerlendirildi (`eval/val_colorshift/`). Kaydırma her görüntüye aynı parametrelerle, normalizasyondan önce uygulanır: parlaklık × 0,803125, doygunluk × 0,703752, hue +0,113751 tur. Normalizasyon iki koşulda da aynı 100 px RGB train istatistikleriyle yapılır (ColorJitter ve renk kaydırma istatistik hesabına girmez); bu yüzden E2b/E3b'deki normalizasyon karışıklığı burada yoktur ve tanısal değerlendirme yapılmadı. Bu değerlendirmeler seçimde kullanılmadı ve eğitim koşusu olmadıkları için `results/experiment_log.csv` dosyasına yazılmadı. Temiz val değerleri seçilen checkpoint'in eğitimdeki validation sonucudur (kapalı koşulda aynı checkpoint'in `eval/val/` sonucuyla aynı). Tablolar ve figürler `python -m fruitcls.color_shift_report` ile üretildi: `reports/error_analysis/e4_*.csv`, [Şekil 17](../reports/figures/17_e4_colorshift_metrics.png), [Şekil 18](../reports/figures/18_e4_per_class_f1_colorshift.png).
+
+### ColorJitter açık koşular (eğitim)
+
+| Model | Seed | Seçilen / toplam epoch | Temiz val macro-F1 | Temiz val accuracy | Sınıf dengeli val NLL | Süre (s) | Cihaz | Eğriler |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| Baseline CNN | 0 | 14 / 18 | 1.000000 | 1.000000 | 0.006776 | 259.3 | mps | [Eğriler](../results/runs/e4sel_baseline_rgb_jitter_ce_s0/curves.png) |
+| Baseline CNN | 1 | 18 / 20 | 1.000000 | 1.000000 | 0.009272 | 312.3 | mps | [Eğriler](../results/runs/e4sel_baseline_rgb_jitter_ce_s1/curves.png) |
+| Baseline CNN | 2 | 21 / 21 | 1.000000 | 1.000000 | 0.004513 | 325.7 | mps | [Eğriler](../results/runs/e4sel_baseline_rgb_jitter_ce_s2/curves.png) |
+| Compact Residual CNN | 0 | 4 / 9 | 0.982846 | 0.981238 | 0.123400 | 274.0 | mps | [Eğriler](../results/runs/e4sel_residual_rgb_jitter_ce_s0/curves.png) |
+| Compact Residual CNN | 1 | 25 / 27 | 1.000000 | 1.000000 | 0.004873 | 915.5 | mps | [Eğriler](../results/runs/e4sel_residual_rgb_jitter_ce_s1/curves.png) |
+| Compact Residual CNN | 2 | 25 / 30 | 1.000000 | 1.000000 | 0.003426 | 1007.2 | mps | [Eğriler](../results/runs/e4sel_residual_rgb_jitter_ce_s2/curves.png) |
+
+- `e4sel_residual_rgb_jitter_ce_s0` 9 epoch sonra durdu ve temiz val'de 1,0'a ulaşmadı. Epoch 4 (F1 0,982846) seçildi; epoch 7'nin NLL'i daha düşüktü (0,086634), ancak F1'i 0,00127 daha düşük olduğu için (eşitlik toleransı 0,001) iyileşme sayılmadı ve patience 5 doldu. Bu seed'de validation dalgalı seyretti (epoch 1–9 arasında F1 0,851–0,983). Koşu kurala uygundur ve sonuca bakılarak yeniden koşulmadı. Eski kuralla eğitilen `e4_residual_rgb_jitter_ce_s0` da 1,0'a ulaşmayan tek koşuydu (0,973).
+- `e4sel_baseline_rgb_jitter_ce_s2` son epoch'u seçti (21 / 21): son epoch'lar NLL'yi biraz düşürdü, fakat `nll_min_delta` altında kaldığı için patience sayacı sıfırlanmadı. `e4sel_residual_rgb_jitter_ce_s2` 30 epoch sınırına kadar koştu.
+
+### Temiz ve renk kaydırılmış validation
+
+| Model | Seed | ColorJitter | Checkpoint epoch | Macro-F1 temiz → kaydırılmış | Accuracy temiz → kaydırılmış | NLL temiz → kaydırılmış |
+|---|---:|---|---:|---|---|---|
+| Baseline CNN | 0 | kapalı | 10 | 1.000000 → 0.284782 | 1.000000 → 0.358349 | 0.004115 → 4.893804 |
+| Baseline CNN | 0 | açık | 14 | 1.000000 → 0.632965 | 1.000000 → 0.657286 | 0.006776 → 0.973866 |
+| Baseline CNN | 1 | kapalı | 17 | 1.000000 → 0.221200 | 1.000000 → 0.296435 | 0.002700 → 6.099111 |
+| Baseline CNN | 1 | açık | 18 | 1.000000 → 0.649050 | 1.000000 → 0.675422 | 0.009272 → 0.850318 |
+| Baseline CNN | 2 | kapalı | 12 | 1.000000 → 0.270802 | 1.000000 → 0.342089 | 0.004871 → 4.942867 |
+| Baseline CNN | 2 | açık | 21 | 1.000000 → 0.482653 | 1.000000 → 0.533458 | 0.004513 → 1.285684 |
+| Compact Residual CNN | 0 | kapalı | 13 | 1.000000 → 0.133198 | 1.000000 → 0.227017 | 0.009846 → 8.062156 |
+| Compact Residual CNN | 0 | açık | 4 | 0.982846 → 0.280482 | 0.981238 → 0.359600 | 0.123400 → 3.290127 |
+| Compact Residual CNN | 1 | kapalı | 17 | 1.000000 → 0.080829 | 1.000000 → 0.186992 | 0.001813 → 9.682381 |
+| Compact Residual CNN | 1 | açık | 25 | 1.000000 → 0.427340 | 1.000000 → 0.458412 | 0.004873 → 1.721359 |
+| Compact Residual CNN | 2 | kapalı | 15 | 1.000000 → 0.113066 | 1.000000 → 0.218261 | 0.001991 → 7.826195 |
+| Compact Residual CNN | 2 | açık | 25 | 1.000000 → 0.390582 | 1.000000 → 0.454034 | 0.003426 → 2.182563 |
+
+| Model | ColorJitter | Temiz macro-F1 | Kaydırılmış macro-F1 | Temiz accuracy | Kaydırılmış accuracy | Temiz NLL | Kaydırılmış NLL |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Baseline CNN | kapalı | 1.000000 ± 0.000000 | 0.258928 ± 0.033413 | 1.000000 ± 0.000000 | 0.332291 ± 0.032099 | 0.003896 ± 0.001102 | 5.311927 ± 0.682162 |
+| Baseline CNN | açık | 1.000000 ± 0.000000 | 0.588223 ± 0.091779 | 1.000000 ± 0.000000 | 0.622055 ± 0.077261 | 0.006853 ± 0.002380 | 1.036623 ± 0.224365 |
+| Compact Residual CNN | kapalı | 1.000000 ± 0.000000 | 0.109031 ± 0.026416 | 1.000000 ± 0.000000 | 0.210757 ± 0.021041 | 0.004550 ± 0.004587 | 8.523577 ± 1.010465 |
+| Compact Residual CNN | açık | 0.994282 ± 0.009904 | 0.366134 ± 0.076420 | 0.993746 ± 0.010832 | 0.424015 ± 0.055828 | 0.043900 ± 0.068853 | 2.398016 ± 0.806271 |
+
+Eşleştirilmiş farklar (aynı model, aynı seed; ortalama ± örnek std):
+
+| Model | Karşılaştırma | ΔF1 | ΔAccuracy | ΔNLL |
+|---|---|---:|---:|---:|
+| Baseline CNN | açık − kapalı, temiz val | 0.000000 ± 0.000000 | 0.000000 ± 0.000000 | +0.002958 ± 0.003474 |
+| Baseline CNN | açık − kapalı, kaydırılmış val | +0.329295 ± 0.109231 | +0.289764 ± 0.094144 | −4.275304 ± 0.853241 |
+| Baseline CNN | kaydırılmış − temiz, kapalı | −0.741072 ± 0.033413 | −0.667709 ± 0.032099 | +5.308032 ± 0.683183 |
+| Baseline CNN | kaydırılmış − temiz, açık | −0.411777 ± 0.091779 | −0.377945 ± 0.077261 | +1.029769 ± 0.226658 |
+| Compact Residual CNN | açık − kapalı, temiz val | −0.005718 ± 0.009904 | −0.006254 ± 0.010832 | +0.039349 ± 0.064268 |
+| Compact Residual CNN | açık − kapalı, kaydırılmış val | +0.257103 ± 0.101170 | +0.213258 ± 0.072105 | −6.125561 ± 1.648214 |
+| Compact Residual CNN | kaydırılmış − temiz, kapalı | −0.890969 ± 0.026416 | −0.789243 ± 0.021041 | +8.519027 ± 1.012369 |
+| Compact Residual CNN | kaydırılmış − temiz, açık | −0.628148 ± 0.066850 | −0.569731 ± 0.045006 | +2.354117 ± 0.740785 |
+
+- **Temiz val:** ColorJitter temiz validation'ı değiştirmedi (baseline'da üç seed'de, residual'da seed 1 ve 2'de F1 1,0). Residual'daki küçük düşüş ve NLL artışı yalnızca erken duran seed 0'dan geliyor.
+- **Kaydırılmış val, ColorJitter kapalı:** iki model de çöktü (baseline F1 0,221–0,285, residual 0,081–0,133; rastgele tahmin 0,05). NLL, eşit olasılıklı tahminin değerinin (ln 20 ≈ 3,0) çok üstünde; modeller yanlış sınıflara yüksek olasılık veriyor.
+- **Kaydırılmış val, ColorJitter açık:** F1 altı seed çiftinin altısında arttı (baseline +0,212 ile +0,428, residual +0,147 ile +0,347 arası) ve NLL altısında düştü. Ancak hiçbir model temiz performansa yaklaşmadı (baseline F1 0,483–0,649, residual 0,280–0,427).
+- **Kaydırmanın augmentation aralığına göre konumu:** kaydırmanın parlaklık (× 0,803) ve doygunluk (× 0,704) çarpanları ColorJitter'ın eğitimde örneklediği aralıkta (0,7–1,3) kalıyor; doygunluk aralığın alt ucunda. Hue kaydırması (+0,114 tur) ise ColorJitter'ın hue aralığının (±0,05 tur) dışında. Kalan kaybın bir bölümü bu hue farkıyla ilişkili olabilir; bu deney bunu ayrıca test etmez.
+- **Baseline ve residual:** bu üç seed'de baseline kaydırılmış val'de her iki koşulda daha yüksek F1 verdi ve seed aralıkları çakışmıyor (açık: 0,483–0,649 ve 0,280–0,427). Yalnızca üç seed ve tek bir sabit kaydırma olduğu için baseline'ın renk değişimine genel olarak daha dayanıklı olduğu iddia edilmez.
+
+### Sınıf bazlı analiz (kaydırılmış val)
+
+Sayılar `reports/error_analysis/e4_confusions.csv` ve `e4_per_class.csv` dosyalarından, seed 0 / 1 / 2 sırasıyla verilmiştir ([Şekil 18](../reports/figures/18_e4_per_class_f1_colorshift.png)).
+
+- **ColorJitter kapalı — sistematik yeniden etiketleme:** birçok sınıfın val görüntülerinin tamamı veya neredeyse tamamı her iki modelde ve üç seed'de tek bir sınıfa gidiyor: Apple Granny Smith 1 → Mango 1 (74 / 74 / 74), Lemon Meyer 1 → Apple Granny Smith 1 (74 / 74 / 74), Grape White 1 → Mango 1 (74 / 74 / 74), Peach 1 → Apple Granny Smith 1 (74 / 74 / 74), Apple Golden 1 → Mango 1 (73 / 73 / 73), Kiwi 1 → Mango 1 (70 / 70 / 70). Baseline'da ayrıca Cherry Rainier 1 → Grape White 1 (74 / 74 / 72) ve Pear Red 1 → Apple Granny Smith 1 (102 / 35 / 96). Kaydırma, sınıfları renk bakımından başka bir sınıfa benzetiyor; modeller bu sınıfları büyük ölçüde renkle ayırıyor.
+- **ColorJitter açık — en çok kazanan sınıflar:** baseline'da Plum 1 (ortalama F1 0,02 → 0,93), Banana 1 (0,21 → 1,00), Pear Red 1 ve Peach 1 (0,00 → 0,65); residual'da Banana 1 (0,00 → 0,87), Pineapple 1 (0,19 → 0,97), Apple Red Delicious 1 (0,00 → 0,74), Plum 1 (0,00 → 0,72).
+- **ColorJitter açıkken de süren tutarlı hatalar:** Apple Granny Smith 1 → Mango 1 iki modelde ve üç seed'de değişmedi (74 / 74 / 74; F1 0). Lemon Meyer 1'in F1'i iki modelde de 0 kaldı (baseline'da çoğunlukla Apple Golden 1'e: 40 / 47 / 35). Baseline'da Cherry Rainier 1 → Grape White 1 (71 / 62 / 55) ve Nectarine 1 → Apple Golden 1 (37 / 37 / 37); residual'da Lemon 1 → Apple Granny Smith 1 (72 / 72 / 72), Pear Red 1 → Pear Williams 1 (67 / 62 / 68) ve Peach 1 → Apple Granny Smith 1 (57 / 57 / 74).
+- **ColorJitter her sınıfta yardımcı olmadı:** residual'da Pear Williams 1'in ortalama F1'i 0,20'den 0,02'ye düştü; Nectarine 1 (0) ve Cherry 1 (0,27) değişmedi, Apple Golden 1 0'dan 0,004'e çıktı (yalnızca seed 1'de 0,013). Baseline'da Apple Granny Smith 1 ve Lemon Meyer 1 iki koşulda da 0.
+- EDA'da öngörülen benzer çeşit çiftleri (Golden–Granny Smith, Lemon–Lemon Meyer, Peach–Nectarine) kaydırılmış val'de etkileniyor, ancak hatalar çoğunlukla çift içinde değil, başka ailelere (ör. Mango 1, Grape White 1) gidiyor.
+
+### Seed değişkenliği ve sınırlılıklar
+
+- Üç seed istatistiksel anlamlılık iddiası için yeterli değildir; farklar seed standart sapmasıyla birlikte, betimsel olarak okunmalıdır. MPS'te aynı seed bit düzeyinde aynı sonucu garanti etmez.
+- Temiz val doygun (F1 1,0); ColorJitter'ın etkisi yalnızca kaydırılmış val'de görülebiliyor.
+- Renk kaydırma tek ve sabit bir dönüşümdür (her görüntüye aynı parametreler). Sonuçlar bu kaydırmaya karşı dayanıklılığı ölçer; başka ışık, kamera veya renk değişimlerine genellenemez. Hue kaydırması ColorJitter'ın eğitim aralığının dışındadır.
+- `e4sel_residual_rgb_jitter_ce_s0` erken durdu (epoch 4) ve residual açık koşulunun temiz val ortalamasını düşürüyor, NLL ortalamasını yükseltiyor. Residual RGB seed 0 referansı da erken durmuştu.
+- Validation seti, her sınıf için train'deki aynı fiziksel meyvenin (Lemon 1'de iki limon) başka açılardan çekilmiş görüntülerinden oluşur (D5, D6); arka plan ve ışık kontrollüdür. Sonuçlar gerçek dünya görüntülerine genelleme iddiası taşımaz.
+- Eski kuralla seçilen `e1_*` ve `e4_*` koşuları bu karşılaştırmaya girmez; dosyaları kayıt için korunur.
+- Resmî test setinde değerlendirme yapılmadı. Temiz ve renk kaydırılmış test sonuçları bütün modeller sabitlendikten sonra her checkpoint için bir kez üretilecektir.

@@ -1,0 +1,9 @@
+model,comparison,macro_f1_mean,accuracy_mean,balanced_nll_mean,macro_f1_sd,accuracy_sd,balanced_nll_sd
+baseline,on - off (clean),0.000000,0.000000,0.002958,0.000000,0.000000,0.003474
+residual,on - off (clean),-0.005718,-0.006254,0.039349,0.009904,0.010832,0.064268
+baseline,on - off (colorshift),0.329295,0.289764,-4.275304,0.109231,0.094144,0.853241
+residual,on - off (colorshift),0.257103,0.213258,-6.125561,0.101170,0.072105,1.648214
+baseline,colorshift - clean (off),-0.741072,-0.667709,5.308032,0.033413,0.032099,0.683183
+residual,colorshift - clean (off),-0.890969,-0.789243,8.519027,0.026416,0.021041,1.012369
+baseline,colorshift - clean (on),-0.411777,-0.377945,1.029769,0.091779,0.077261,0.226658
+residual,colorshift - clean (on),-0.628148,-0.569731,2.354117,0.066850,0.045006,0.740785

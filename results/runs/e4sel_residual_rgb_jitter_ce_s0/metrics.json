@@ -1,0 +1,20 @@
+{
+  "name": "e4sel_residual_rgb_jitter_ce_s0",
+  "best_epoch": 4,
+  "best_val_macro_f1": 0.982846488794585,
+  "best_val_accuracy": 0.9812382739212008,
+  "best_val_balanced_nll": 0.12340000233452544,
+  "selection_rule": "max val macro-F1; |delta| < 0.001 is a tie, broken by lower class-balanced val NLL, then by the earlier epoch",
+  "f1_tie_tolerance": 0.001,
+  "nll_min_delta": 0.001,
+  "epochs_run": 9,
+  "stopped_early": true,
+  "train_time_s": 274.0,
+  "device": "mps",
+  "n_params": 270740,
+  "n_trainable_params": 270740,
+  "n_train": 7609,
+  "n_val": 1599,
+  "class_weights": null,
+  "torch_version": "2.15.0"
+}
