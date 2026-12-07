@@ -77,6 +77,13 @@ def normalization_values(dataset):
     return None, None
 
 
+def checkpoint_model_cfg(cfg):
+    kwargs = cfg["model"].get("kwargs") or {}
+    if "weights" not in kwargs:
+        return cfg
+    return dict(cfg, model=dict(cfg["model"], kwargs=dict(kwargs, weights=None)))
+
+
 def evaluate(run_dir, split, overrides=None, tag=None, final=False, stats_source="training"):
     if split not in EVAL_SPLITS:
         raise ValueError(f"split must be one of {EVAL_SPLITS}")
@@ -99,7 +106,7 @@ def evaluate(run_dir, split, overrides=None, tag=None, final=False, stats_source
                                       if diagnostic else training_stats_condition(trained["data"]))
     device = select_device(cfg["device"])
     dataset = build_dataset(cfg, split)
-    model = build_model(cfg)
+    model = build_model(checkpoint_model_cfg(cfg))
     checkpoint = torch.load(run_dir / "best.pt", map_location="cpu")
     model.load_state_dict(checkpoint["model_state"])
     mean, std = normalization_values(dataset)
