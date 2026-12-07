@@ -7,6 +7,7 @@ venv/
 data/
 results/**/*.pt
 results/**/*.pth
+results/**/confusion_matrix.png
 checkpoints/
 .env
 claude.md
