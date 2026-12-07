@@ -1,0 +1,45 @@
+{
+  "run": "e3_residual_res64_ce_s0",
+  "split": "val",
+  "tag": null,
+  "checkpoint_epoch": 10,
+  "n": 1599,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "balanced_nll": 0.020172326370938763,
+  "nll_prob_eps": 1e-12,
+  "training_condition": {
+    "color": "rgb",
+    "resolution": 64,
+    "input_size": 100,
+    "color_shift": "none"
+  },
+  "evaluated_condition": {
+    "color": "rgb",
+    "resolution": 64,
+    "input_size": 100,
+    "color_shift": "none"
+  },
+  "cross_condition": false,
+  "overrides": {},
+  "normalization": {
+    "kind": "train_stats",
+    "stats_source": "training",
+    "diagnostic": false,
+    "stats_condition": {
+      "color": "rgb",
+      "resolution": 64,
+      "input_size": 100
+    },
+    "mean": [
+      0.6398421533839062,
+      0.5498167347748557,
+      0.4750672743062071
+    ],
+    "std": [
+      0.32026472556468566,
+      0.3557265823995924,
+      0.38031451195006727
+    ]
+  }
+}
