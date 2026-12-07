@@ -19,8 +19,10 @@ from fruitcls.pretrained_report import (BLUE, CONDITIONS, FIGURE_ROWS, INK, METR
                                         SEQUENTIAL_BLUE, TRAINED_CONDITION, collect_values, differences, draw_points,
                                         family_note, model_label, plot_e2, plot_e3, plot_e4, summarize, text_color)
 from fruitcls.resolution_report import GRID, TEXT, style
+from fruitcls.train import NLL_PROB_EPS
 
 N_TEST = 3552
+CSV_ROUNDING = 5e-7 + 1e-12
 SOURCES = {"rgb": ("rgb", "test"), "e2a_gray": ("gray", "test"), "e2b_gray": ("rgb", "test_gray"),
            "e3a_64": ("res64", "test"), "e3a_32": ("res32", "test"), "e3b_64": ("rgb", "test_res64"),
            "e3b_32": ("rgb", "test_res32"), "e4_off_shift": ("rgb", "test_colorshift"),
@@ -79,6 +81,35 @@ def check(condition, message):
         raise ValueError(message)
 
 
+def per_class_from_predictions(targets, preds, num_classes):
+    matrix = np.zeros((num_classes, num_classes), dtype=np.int64)
+    np.add.at(matrix, (np.asarray(targets), np.asarray(preds)), 1)
+    hits = np.diag(matrix).astype(float)
+    predicted, support = matrix.sum(axis=0), matrix.sum(axis=1)
+    zeros = np.zeros(num_classes)
+    return pd.DataFrame(dict(precision=np.divide(hits, predicted, out=zeros.copy(), where=predicted > 0),
+                             recall=np.divide(hits, support, out=zeros.copy(), where=support > 0),
+                             f1=np.divide(2 * hits, predicted + support, out=zeros.copy(),
+                                          where=predicted + support > 0),
+                             support=support))
+
+
+def check_per_class_metrics(per_class, predictions, metrics, where):
+    expected = per_class_from_predictions(predictions.target, predictions.pred, len(per_class))
+    check(per_class.support.tolist() == expected.support.tolist(),
+          f"{where}: per_class.csv support differs from predictions.csv")
+    for column in ("precision", "recall", "f1"):
+        differing = per_class.cls[(per_class[column] - expected[column]).abs() > CSV_ROUNDING].tolist()
+        check(not differing, f"{where}: per_class.csv {column} differs from predictions.csv for {differing}")
+    eps = metrics["nll_prob_eps"]
+    check(eps == NLL_PROB_EPS, f"{where}: nll_prob_eps {eps} differs from evaluate.py ({NLL_PROB_EPS})")
+    nll = per_class.nll.to_numpy(dtype=float)
+    check(np.isfinite(nll).all() and (nll >= 0).all() and (nll <= -np.log(eps) + CSV_ROUNDING).all(),
+          f"{where}: per_class.csv nll outside [0, -log({eps})]")
+    check(abs(nll.mean() - metrics["balanced_nll"]) <= CSV_ROUNDING,
+          f"{where}: mean per-class nll {nll.mean()} differs from balanced_nll {metrics['balanced_nll']}")
+
+
 def test_value(runs_dir, log, targets, class_counts, condition, run, folder):
     run_dir = runs_dir / run
     where = f"{run}/{folder}"
@@ -125,6 +156,7 @@ def test_value(runs_dir, log, targets, class_counts, condition, run, folder):
     per_class = pd.read_csv(path / "per_class.csv")
     check(per_class.cls.tolist() == config["class_names"] and per_class.support.tolist() == class_counts
           and abs(per_class.f1.mean() - metrics["macro_f1"]) < 1e-5, f"{where}: per_class.csv inconsistent")
+    check_per_class_metrics(per_class, predictions, metrics, where)
     value = dict(checkpoint_epoch=metrics["checkpoint_epoch"], n=metrics["n"], eval_folder=folder,
                  **{m: metrics[m] for m in METRICS})
     return value, per_class, matrix
