@@ -25,6 +25,8 @@ model:
 
 train:
   epochs: 30
+  frozen_epochs: 0
+  frozen_lr: null
   batch_size: 64
   optimizer: adamw
   lr: 0.001

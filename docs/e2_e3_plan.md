@@ -2,7 +2,7 @@
 
 Durum (2026-12-07): residual RGB referansları (§2), E2 sıfırdan modeller (E2a, E2b, E2b tanısal; PR #15–#17) ve
 E3 sıfırdan modeller (E3a, E3b, E3b tanısal; PR #19) tamamlandı; sonuçlar `docs/experiment_log.md` dosyasında.
-Pretrained kısımlar EfficientNetB0 fabrikasını bekliyor. Genel tasarım: `docs/project_plan.md` §4. Koşuları A yürütür.
+Pretrained kısımların altyapısı ve protokolü `docs/pretrained_models.md` dosyasında; koşular PR C'de. Genel tasarım: `docs/project_plan.md` §4. Koşuları A yürütür.
 
 ## 1. Ortak ilkeler
 

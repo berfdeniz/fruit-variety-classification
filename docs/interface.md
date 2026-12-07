@@ -8,7 +8,7 @@ A'nın pretrained modelleri ve eğitim kodu ayrı dosyalarda kalır; ortak bir k
 |---|---|---|---|
 | Dataset + transform'lar | B | `src/fruitcls/data.py` | `data.builder` (varsayılan `fruitcls.data:build_dataset`) |
 | Sıfırdan CNN'ler | B | B'nin seçtiği modül, ör. `src/fruitcls/models/scratch.py` | `model.builder` |
-| Pretrained modeller | A (sonraki aşama) | ayrı bir modül | `model.builder` |
+| Pretrained modeller | A | `src/fruitcls/models/pretrained.py` (`docs/pretrained_models.md`) | `model.builder` |
 | Eğitim / değerlendirme | A | `train.py`, `evaluate.py` | — |
 
 ## 1. Dataset sözleşmesi (B)
@@ -50,6 +50,10 @@ def builder(num_classes: int, **kwargs) -> torch.nn.Module
 - Çıktı ham logit'tir, şekli `(N, num_classes)`; softmax uygulanmaz.
 - `kwargs`, config'teki `model.kwargs` sözlüğünden gelir.
 - Eğitim başlamadan önce `train.py` tek bir örnekle çıktı şeklini kontrol eder ve uyuşmazlıkta hata verir.
+- Omurgası dondurulabilen modeller `backbone` ve `head` alt modüllerini taşır (`fruitcls.models.pretrained.TransferModel`).
+  `train.frozen_epochs > 0` yalnızca bu modellerle çalışır.
+- Pretrained builder'larda `model.kwargs.weights` başlangıç ağırlığının açık adıdır (ör. `IMAGENET1K_V1`); `null`
+  rastgele başlatmadır. Değerlendirme bu değeri `null` yapar, çünkü bütün ağırlıklar `best.pt` içindedir.
 
 ## 3. Config
 
@@ -60,6 +64,9 @@ def builder(num_classes: int, **kwargs) -> torch.nn.Module
 - Deney dosyaları: `configs/experiments/<isim>.yaml`. Yalnızca varsayılandan farklı olan değerler yazılır.
   - `name` ve `model.builder` zorunludur.
   - Pretrained modellerde `data.input_size: 224` ve `data.normalization: imagenet` yazılır.
+- İki fazlı eğitim: `train.frozen_epochs` (varsayılan 0) ve `train.frozen_lr`. Faz 1'de yalnızca baş eğitilir, omurga
+  `eval` modunda kalır; faz 2 `train.epochs` ve `train.lr` ile bütün modeli eğitir. Ayrıntılar:
+  `docs/pretrained_models.md` §3.
 - Komut satırında değer değiştirmek için: `--set train.lr=3e-4 data.color=gray`.
 - Önerilen isim biçimi: `<model>_<koşul>_<loss>_s<seed>`, ör. `baseline_rgb_ce_s0`. `run_by: A` veya `run_by: B` yazılır.
 
@@ -98,6 +105,9 @@ python -m fruitcls.train --config configs/experiments/baseline_rgb_ce_s0.yaml
 - CE / weighted CE seçimi aynı kuralı `metrics.json` değerleri üzerinden uygular (`fruitcls.train.choose_loss`);
   tam eşitlikte standart CE seçilir.
 - Aynı `name` ile daha önce sonuç yazılmış bir klasöre eğitim başlatılamaz (`FileExistsError`); eski sonuçlar korunur.
+- `train.frozen_epochs > 0` ise checkpoint seçimi iki fazın bütün epoch'larını kapsar; erken durdurma yalnızca faz
+  2'de çalışır ve sayacı faz 2 başında sıfırlanır. Faz 1 sabit `train.frozen_lr`, faz 2 kendi uzunluğunda cosine
+  kullanır.
 - `train.loss: weighted_ce` seçilirse ağırlıklar `n / (C · n_c)` formülüyle, yalnızca train veri setinden hesaplanır.
 - Cihaz `device: auto` ise MPS kullanılır, MPS yoksa CPU.
 
@@ -106,10 +116,10 @@ python -m fruitcls.train --config configs/experiments/baseline_rgb_ce_s0.yaml
 | Dosya | İçerik |
 |---|---|
 | `config.yaml` | birleştirilmiş, eksiksiz config |
-| `history.csv` | epoch başına lr, loss, accuracy, macro-F1, sınıf dengeli val NLL (`val_balanced_nll`), süre |
+| `history.csv` | epoch başına faz (`phase`: `frozen` / `full`), lr, loss, accuracy, macro-F1, sınıf dengeli val NLL (`val_balanced_nll`), süre |
 | `curves.png` | loss ve macro-F1 eğrileri |
 | `best.pt` | en iyi checkpoint (git'e girmez) |
-| `metrics.json` | en iyi epoch, val macro-F1/accuracy, `best_val_balanced_nll`, `selection_rule`, `f1_tie_tolerance`, `nll_min_delta`, koşulan epoch sayısı, süre, cihaz, parametre sayısı, class weights |
+| `metrics.json` | en iyi epoch ve fazı (`best_phase`), val macro-F1/accuracy, `best_val_balanced_nll`, `selection_rule`, `f1_tie_tolerance`, `nll_min_delta`, koşulan epoch sayısı, `frozen_epochs`, `frozen_lr`, `pretrained`, süre, cihaz, parametre sayıları, class weights, torch/torchvision sürümü |
 
 Her koşu `results/experiment_log.csv` dosyasına otomatik olarak bir satır ekler. Satırda CLAUDE.md'nin istediği
 bütün alanlar bulunur: mimari, optimizer, lr, batch, epoch, loss, seed, durdurma kuralı, en iyi val metriği, süre,

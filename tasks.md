@@ -51,7 +51,7 @@ pytest
 |---|---|---|
 | Ortak arayüz: Dataset ve model sözleşmesi, config alanları, çıktı formatı | B1'e başlamadan önce | hazır: `docs/interface.md` |
 | `train.py`, `evaluate.py` | B4, B5 | hazır (sentetik veriyle test edildi) |
-| Pretrained model fabrikası (EfficientNetB0) | B5 | sonraki A aşaması |
+| Pretrained model fabrikası (EfficientNetB0) | B5 | altyapı hazır (`docs/pretrained_models.md`); koşular PR C'de |
 | E2 grayscale sonuçları | B6 (RGB/gri karşılaştırması) | B1–B3 bittikten sonra |
 
 A'nın E2 ve E3 deneyleri B'nin transform'larını ve sıfırdan modellerini kullanır. Bu yüzden **B1–B3 önceliklidir.**

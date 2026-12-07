@@ -1,0 +1,16 @@
+name: e1_efficientnet_b0
+run_by: A
+model:
+  builder: fruitcls.models.pretrained:efficientnet_b0
+  pretrained: true
+  kwargs:
+    weights: IMAGENET1K_V1
+data:
+  input_size: 224
+  normalization: imagenet
+train:
+  frozen_epochs: 3
+  frozen_lr: 0.001
+  epochs: 15
+  lr: 0.0001
+  batch_size: 32

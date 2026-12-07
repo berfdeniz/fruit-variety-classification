@@ -16,6 +16,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import torch
+import torchvision
 import yaml
 from sklearn.metrics import f1_score
 from torch import nn
@@ -167,25 +168,72 @@ def build_loss(cfg, train_targets):
     raise ValueError(f"Unknown loss: {kind}")
 
 
-def build_optimizer(cfg, model):
+def build_optimizer(cfg, model, lr=None):
     params = [p for p in model.parameters() if p.requires_grad]
+    lr = cfg["train"]["lr"] if lr is None else lr
     if cfg["train"]["optimizer"] == "adamw":
-        return torch.optim.AdamW(params, lr=cfg["train"]["lr"], weight_decay=cfg["train"]["weight_decay"])
+        return torch.optim.AdamW(params, lr=lr, weight_decay=cfg["train"]["weight_decay"])
     raise ValueError(f"Unknown optimizer: {cfg['train']['optimizer']}")
 
 
-def build_scheduler(cfg, optimizer):
+def build_scheduler(cfg, optimizer, epochs=None):
     kind = cfg["train"]["scheduler"]
     if kind == "cosine":
-        return torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=cfg["train"]["epochs"])
+        return torch.optim.lr_scheduler.CosineAnnealingLR(
+            optimizer, T_max=cfg["train"]["epochs"] if epochs is None else epochs)
     if kind in (None, "none"):
         return None
     raise ValueError(f"Unknown scheduler: {kind}")
 
 
-def run_epoch(model, loader, loss_fn, device, optimizer=None):
+def training_phases(cfg):
+    t = cfg["train"]
+    frozen, full = t.get("frozen_epochs", 0), t["epochs"]
+    for key, value in (("train.frozen_epochs", frozen), ("train.epochs", full)):
+        if type(value) is not int or value < 0:
+            raise ValueError(f"{key} must be a non-negative integer, got {value!r}")
+    if frozen + full == 0:
+        raise ValueError("train.frozen_epochs + train.epochs must be at least 1")
+    phases = []
+    if frozen:
+        if t.get("frozen_lr") is None:
+            raise ValueError("train.frozen_lr is required when train.frozen_epochs > 0")
+        phases.append(("frozen", frozen, t["frozen_lr"]))
+    if full:
+        phases.append(("full", full, t["lr"]))
+    return phases
+
+
+def backbone_of(model):
+    backbone = getattr(model, "backbone", None)
+    if not isinstance(backbone, nn.Module):
+        raise ValueError("train.frozen_epochs > 0 needs a model with a 'backbone' submodule")
+    return backbone
+
+
+def set_backbone_frozen(model, frozen):
+    backbone = backbone_of(model)
+    backbone.requires_grad_(not frozen)
+    return backbone if frozen else None
+
+
+def schedule_label(cfg):
+    t = cfg["train"]
+    if t.get("frozen_epochs", 0):
+        return f"frozen{t['frozen_epochs']}@{t['frozen_lr']}+{t['scheduler']}"
+    return t["scheduler"]
+
+
+def pretrained_label(cfg):
+    kwargs = cfg["model"].get("kwargs") or {}
+    return kwargs["weights"] if "weights" in kwargs else cfg["model"].get("pretrained")
+
+
+def run_epoch(model, loader, loss_fn, device, optimizer=None, frozen=None):
     training = optimizer is not None
     model.train(training)
+    if training and frozen is not None:
+        frozen.eval()
     total, n = 0.0, 0
     targets, logits_all = [], []
     with torch.set_grad_enabled(training):
@@ -298,11 +346,15 @@ def plot_curves(history, path):
     axes[0].plot(history.epoch, history.val_loss, label="val")
     axes[0].set_xlabel("epoch")
     axes[0].set_ylabel("loss")
-    axes[0].legend()
     axes[1].plot(history.epoch, history.train_macro_f1, label="train")
     axes[1].plot(history.epoch, history.val_macro_f1, label="val")
     axes[1].set_xlabel("epoch")
     axes[1].set_ylabel("macro-F1")
+    if "phase" in history and (history.phase == "frozen").any():
+        boundary = history.epoch[history.phase == "frozen"].max() + 0.5
+        for ax in axes:
+            ax.axvline(boundary, color="grey", linestyle="--", linewidth=1, label="backbone unfrozen")
+    axes[0].legend()
     axes[1].legend()
     fig.tight_layout()
     fig.savefig(path, dpi=110)
@@ -320,6 +372,8 @@ def append_csv(path, fields, row):
 
 
 def train(cfg):
+    phases = training_phases(cfg)
+    two_phase = phases[0][0] == "frozen"
     set_seed(cfg["seed"])
     device = select_device(cfg["device"])
     run_dir = project_path(cfg["paths"]["runs_dir"]) / cfg["name"]
@@ -331,69 +385,82 @@ def train(cfg):
     train_ds, val_ds = build_dataset(cfg, "train"), build_dataset(cfg, "val")
     model = build_model(cfg).to(device)
     check_output_shape(model, val_ds, cfg, device)
+    if two_phase:
+        backbone_of(model)
     loss_fn, class_weights = build_loss(cfg, train_ds.targets)
     loss_fn = loss_fn.to(device)
-    optimizer = build_optimizer(cfg, model)
-    scheduler = build_scheduler(cfg, optimizer)
     train_loader, val_loader = make_loader(train_ds, cfg, True), make_loader(val_ds, cfg, False)
 
-    history, best, reference, since_best = [], None, None, 0
+    history, best, reference, n_trainable_frozen = [], None, None, None
     min_delta = cfg["train"]["nll_min_delta"]
+    patience = cfg["train"]["early_stopping_patience"]
+    epoch = 0
     start = time.time()
-    for epoch in range(1, cfg["train"]["epochs"] + 1):
-        t0 = time.time()
-        lr = optimizer.param_groups[0]["lr"]
-        tr_loss, tr_y, tr_p, _ = run_epoch(model, train_loader, loss_fn, device, optimizer)
-        va_loss, va_y, va_p, va_logits = run_epoch(model, val_loader, loss_fn, device)
-        va_nll = class_balanced_nll(va_y, va_logits, cfg["num_classes"])
-        if scheduler:
-            scheduler.step()
-        tr, va = summarize(tr_y, tr_p, cfg["num_classes"]), summarize(va_y, va_p, cfg["num_classes"])
-        history.append(dict(epoch=epoch, lr=lr, train_loss=tr_loss, train_accuracy=tr["accuracy"],
-                            train_macro_f1=tr["macro_f1"], val_loss=va_loss, val_accuracy=va["accuracy"],
-                            val_macro_f1=va["macro_f1"], val_balanced_nll=va_nll,
-                            epoch_time_s=round(time.time() - t0, 2)))
-        print(f"epoch {epoch:3d}  train loss {tr_loss:.4f}  val loss {va_loss:.4f}  "
-              f"val acc {va['accuracy']:.4f}  val macro-F1 {va['macro_f1']:.4f}  val bal-NLL {va_nll:.4f}")
-        candidate = dict(epoch=epoch, val_macro_f1=va["macro_f1"], val_accuracy=va["accuracy"],
-                         val_balanced_nll=va_nll)
-        best, reference, new_best, reset = update_selection(candidate, best, reference, min_delta)
-        if new_best:
-            torch.save(dict(model_state={k: v.cpu() for k, v in model.state_dict().items()},
-                            epoch=epoch, val_macro_f1=va["macro_f1"], val_balanced_nll=va_nll),
-                       run_dir / "best.pt")
-        if reset:
-            since_best = 0
-        else:
-            since_best += 1
-            if since_best >= cfg["train"]["early_stopping_patience"]:
-                break
+    for phase, phase_epochs, phase_lr in phases:
+        frozen = set_backbone_frozen(model, phase == "frozen") if two_phase else None
+        if frozen is not None:
+            n_trainable_frozen = sum(p.numel() for p in model.parameters() if p.requires_grad)
+        optimizer = build_optimizer(cfg, model, phase_lr)
+        scheduler = build_scheduler(cfg, optimizer, phase_epochs) if phase == "full" else None
+        since_best = 0
+        for _ in range(phase_epochs):
+            epoch += 1
+            t0 = time.time()
+            lr = optimizer.param_groups[0]["lr"]
+            tr_loss, tr_y, tr_p, _ = run_epoch(model, train_loader, loss_fn, device, optimizer, frozen)
+            va_loss, va_y, va_p, va_logits = run_epoch(model, val_loader, loss_fn, device)
+            va_nll = class_balanced_nll(va_y, va_logits, cfg["num_classes"])
+            if scheduler:
+                scheduler.step()
+            tr, va = summarize(tr_y, tr_p, cfg["num_classes"]), summarize(va_y, va_p, cfg["num_classes"])
+            history.append(dict(epoch=epoch, phase=phase, lr=lr, train_loss=tr_loss, train_accuracy=tr["accuracy"],
+                                train_macro_f1=tr["macro_f1"], val_loss=va_loss, val_accuracy=va["accuracy"],
+                                val_macro_f1=va["macro_f1"], val_balanced_nll=va_nll,
+                                epoch_time_s=round(time.time() - t0, 2)))
+            print(f"epoch {epoch:3d}  {phase:6s}  train loss {tr_loss:.4f}  val loss {va_loss:.4f}  "
+                  f"val acc {va['accuracy']:.4f}  val macro-F1 {va['macro_f1']:.4f}  val bal-NLL {va_nll:.4f}")
+            candidate = dict(epoch=epoch, phase=phase, val_macro_f1=va["macro_f1"], val_accuracy=va["accuracy"],
+                             val_balanced_nll=va_nll)
+            best, reference, new_best, reset = update_selection(candidate, best, reference, min_delta)
+            if new_best:
+                torch.save(dict(model_state={k: v.cpu() for k, v in model.state_dict().items()},
+                                epoch=epoch, phase=phase, val_macro_f1=va["macro_f1"], val_balanced_nll=va_nll),
+                           run_dir / "best.pt")
+            if reset:
+                since_best = 0
+            else:
+                since_best += 1
+                if phase == "full" and since_best >= patience:
+                    break
     train_time = round(time.time() - start, 1)
 
     history = pd.DataFrame(history)
     history.to_csv(run_dir / "history.csv", index=False)
     plot_curves(history, run_dir / "curves.png")
     n_params = sum(p.numel() for p in model.parameters())
+    data, tr_cfg = cfg["data"], cfg["train"]
+    max_epochs = sum(n for _, n, _ in phases)
+    frozen_epochs = tr_cfg.get("frozen_epochs", 0)
     metrics = dict(
-        name=cfg["name"], best_epoch=best["epoch"], best_val_macro_f1=best["val_macro_f1"],
+        name=cfg["name"], best_epoch=best["epoch"], best_phase=best["phase"], best_val_macro_f1=best["val_macro_f1"],
         best_val_accuracy=best["val_accuracy"], best_val_balanced_nll=best["val_balanced_nll"],
         selection_rule=SELECTION_RULE, f1_tie_tolerance=F1_TIE_TOLERANCE, nll_min_delta=min_delta,
-        epochs_run=len(history),
-        stopped_early=len(history) < cfg["train"]["epochs"], train_time_s=train_time, device=str(device),
+        epochs_run=len(history), stopped_early=len(history) < max_epochs,
+        frozen_epochs=frozen_epochs, frozen_lr=tr_cfg.get("frozen_lr") if frozen_epochs else None,
+        pretrained=pretrained_label(cfg), train_time_s=train_time, device=str(device),
         n_params=n_params, n_trainable_params=sum(p.numel() for p in model.parameters() if p.requires_grad),
-        n_train=len(train_ds), n_val=len(val_ds),
+        n_trainable_params_frozen=n_trainable_frozen, n_train=len(train_ds), n_val=len(val_ds),
         class_weights=class_weights.tolist() if class_weights is not None else None,
-        torch_version=torch.__version__)
+        torch_version=torch.__version__, torchvision_version=torchvision.__version__)
     (run_dir / "metrics.json").write_text(json.dumps(metrics, indent=2))
 
-    data, tr_cfg = cfg["data"], cfg["train"]
     append_csv(project_path(cfg["paths"]["log_file"]), LOG_FIELDS, dict(
         finished_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), name=cfg["name"],
         run_by=cfg.get("run_by", ""), model_builder=spec_name(cfg["model"]["builder"]),
-        pretrained=cfg["model"].get("pretrained"), optimizer=tr_cfg["optimizer"], lr=tr_cfg["lr"],
-        weight_decay=tr_cfg["weight_decay"], batch_size=tr_cfg["batch_size"], max_epochs=tr_cfg["epochs"],
+        pretrained=pretrained_label(cfg), optimizer=tr_cfg["optimizer"], lr=tr_cfg["lr"],
+        weight_decay=tr_cfg["weight_decay"], batch_size=tr_cfg["batch_size"], max_epochs=max_epochs,
         epochs_run=metrics["epochs_run"], early_stopping_patience=tr_cfg["early_stopping_patience"],
-        stopped_early=metrics["stopped_early"], scheduler=tr_cfg["scheduler"], loss=tr_cfg["loss"],
+        stopped_early=metrics["stopped_early"], scheduler=schedule_label(cfg), loss=tr_cfg["loss"],
         seed=cfg["seed"], color=data.get("color"), resolution=data.get("resolution"),
         input_size=data.get("input_size"), normalization=data.get("normalization"), augment=data.get("augment"),
         color_jitter=data.get("color_jitter"), best_epoch=best["epoch"],
