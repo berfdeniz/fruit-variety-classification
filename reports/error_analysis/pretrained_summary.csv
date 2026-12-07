@@ -1,0 +1,37 @@
+family,model,model_label,condition,condition_label,n_seeds,macro_f1_mean,macro_f1_std,accuracy_mean,accuracy_std,balanced_nll_mean,balanced_nll_std
+pretrained,mobilenet_v2,MobileNetV2,rgb,RGB → RGB,1,1.000000,,1.000000,,0.000189,
+pretrained,mobilenet_v2,MobileNetV2,e2a_gray,E2a: gray → gray,1,0.983293,,0.984365,,0.052119,
+pretrained,mobilenet_v2,MobileNetV2,e2b_gray,E2b: RGB → gray,1,0.463186,,0.540338,,3.193123,
+pretrained,efficientnet_b0,EfficientNetB0,rgb,RGB → RGB,1,1.000000,,1.000000,,0.000341,
+pretrained,efficientnet_b0,EfficientNetB0,e2a_gray,E2a: gray → gray,1,0.991158,,0.991870,,0.017883,
+pretrained,efficientnet_b0,EfficientNetB0,e2b_gray,E2b: RGB → gray,1,0.498976,,0.567855,,1.634142,
+pretrained,efficientnet_b0,EfficientNetB0,e3a_64,E3a: 64 px → 64 px,1,1.000000,,1.000000,,0.000410,
+pretrained,efficientnet_b0,EfficientNetB0,e3a_32,E3a: 32 px → 32 px,1,1.000000,,1.000000,,0.003613,
+pretrained,efficientnet_b0,EfficientNetB0,e3b_64,E3b: 100 px → 64 px,1,1.000000,,1.000000,,0.002485,
+pretrained,efficientnet_b0,EfficientNetB0,e3b_32,E3b: 100 px → 32 px,1,0.828279,,0.838024,,0.394079,
+pretrained,efficientnet_b0,EfficientNetB0,e4_off_shift,"E4: jitter off, colour-shifted",1,0.599271,,0.653533,,1.517212,
+pretrained,efficientnet_b0,EfficientNetB0,e4_on_clean,"E4: jitter on, clean",1,1.000000,,1.000000,,0.000306,
+pretrained,efficientnet_b0,EfficientNetB0,e4_on_shift,"E4: jitter on, colour-shifted",1,0.911962,,0.914947,,0.267215,
+pretrained,resnet50,ResNet50,rgb,RGB → RGB,1,1.000000,,1.000000,,0.000167,
+pretrained,resnet50,ResNet50,e2a_gray,E2a: gray → gray,1,1.000000,,1.000000,,0.000237,
+pretrained,resnet50,ResNet50,e2b_gray,E2b: RGB → gray,1,0.477935,,0.533458,,2.104463,
+scratch,baseline,Baseline CNN,rgb,RGB → RGB,3,1.000000,0.000000,1.000000,0.000000,0.003896,0.001102
+scratch,baseline,Baseline CNN,e2a_gray,E2a: gray → gray,3,0.977979,0.010928,0.979987,0.010446,0.061250,0.023603
+scratch,baseline,Baseline CNN,e2b_gray,E2b: RGB → gray,3,0.199552,0.021349,0.312487,0.020717,3.426508,0.141940
+scratch,baseline,Baseline CNN,e3a_64,E3a: 64 px → 64 px,3,1.000000,0.000000,1.000000,0.000000,0.002949,0.000712
+scratch,baseline,Baseline CNN,e3a_32,E3a: 32 px → 32 px,3,1.000000,0.000000,1.000000,0.000000,0.006476,0.002872
+scratch,baseline,Baseline CNN,e3b_64,E3b: 100 px → 64 px,3,1.000000,0.000000,1.000000,0.000000,0.014154,0.000746
+scratch,baseline,Baseline CNN,e3b_32,E3b: 100 px → 32 px,3,0.913893,0.023192,0.938920,0.017154,0.199217,0.032536
+scratch,baseline,Baseline CNN,e4_off_shift,"E4: jitter off, colour-shifted",3,0.258928,0.033413,0.332291,0.032099,5.311927,0.682162
+scratch,baseline,Baseline CNN,e4_on_clean,"E4: jitter on, clean",3,1.000000,0.000000,1.000000,0.000000,0.006853,0.002380
+scratch,baseline,Baseline CNN,e4_on_shift,"E4: jitter on, colour-shifted",3,0.588223,0.091779,0.622055,0.077261,1.036623,0.224365
+scratch,residual,Compact Residual CNN,rgb,RGB → RGB,3,1.000000,0.000000,1.000000,0.000000,0.004550,0.004587
+scratch,residual,Compact Residual CNN,e2a_gray,E2a: gray → gray,3,0.989693,0.014412,0.990828,0.012292,0.037945,0.020923
+scratch,residual,Compact Residual CNN,e2b_gray,E2b: RGB → gray,3,0.165813,0.025747,0.282885,0.010032,4.370185,0.132667
+scratch,residual,Compact Residual CNN,e3a_64,E3a: 64 px → 64 px,3,1.000000,0.000000,1.000000,0.000000,0.018410,0.014916
+scratch,residual,Compact Residual CNN,e3a_32,E3a: 32 px → 32 px,3,1.000000,0.000000,1.000000,0.000000,0.004919,0.003461
+scratch,residual,Compact Residual CNN,e3b_64,E3b: 100 px → 64 px,3,0.995908,0.007088,0.995831,0.007221,0.014065,0.017360
+scratch,residual,Compact Residual CNN,e3b_32,E3b: 100 px → 32 px,3,0.983658,0.028305,0.985199,0.025636,0.054950,0.065156
+scratch,residual,Compact Residual CNN,e4_off_shift,"E4: jitter off, colour-shifted",3,0.109031,0.026416,0.210757,0.021041,8.523577,1.010465
+scratch,residual,Compact Residual CNN,e4_on_clean,"E4: jitter on, clean",3,0.994282,0.009904,0.993746,0.010832,0.043900,0.068853
+scratch,residual,Compact Residual CNN,e4_on_shift,"E4: jitter on, colour-shifted",3,0.366134,0.076420,0.424015,0.055828,2.398016,0.806271

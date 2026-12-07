@@ -60,7 +60,7 @@ Temiz ve kaydırılmış sonuçlarda macro-F1, accuracy ve sınıf dengeli NLL a
 
 ## Durum
 
-Sıfırdan modellerin 6 açık koşusu ve 12 renk kaydırılmış validation değerlendirmesi tamamlandı (2026-12-07); sonuçlar [deney günlüğünde](experiment_log.md) "E4 — ColorJitter, yeni checkpoint kuralıyla" bölümünde. EfficientNetB0'ın iki koşusu pretrained altyapısından sonra yapılacak. Temiz ve renk kaydırılmış resmî test, tüm modeller ve checkpoint’ler sabitlendikten sonra çalıştırılacak.
+Sıfırdan modellerin 6 açık koşusu ve 12 renk kaydırılmış validation değerlendirmesi tamamlandı (2026-12-07); sonuçlar [deney günlüğünde](experiment_log.md) "E4 — ColorJitter, yeni checkpoint kuralıyla" bölümünde. EfficientNetB0'ın iki koşusu ve iki renk kaydırılmış validation değerlendirmesi PR C'de tamamlandı; sonuçlar deney günlüğünün "Pretrained modeller" bölümünde. Temiz ve renk kaydırılmış resmî test, tüm modeller ve checkpoint’ler sabitlendikten sonra çalıştırılacak.
 
 ## Checkpoint seçim kuralı ve eski koşular
 

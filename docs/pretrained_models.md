@@ -1,7 +1,8 @@
 # Pretrained modeller ve iki fazlı transfer öğrenme
 
-Durum (2026-12-07): altyapı, testler ve bu plan hazır (PR B). Henüz hiçbir pretrained koşu yapılmadı ve ImageNet
-ağırlıkları indirilmedi; bu dokümanda sonuç yoktur. Koşular PR B incelenip birleştirildikten sonra PR C'de yapılacak.
+Durum (2026-12-07): altyapı ve testler PR B (#21) ile birleştirildi. PR C'de §6'daki 9 eğitim koşusu ve 10 validation
+değerlendirmesi tamamlandı; sonuçlar `docs/experiment_log.md` "Pretrained modeller" bölümünde. Resmî test henüz
+çalıştırılmadı.
 Genel tasarım: `docs/project_plan.md` §4. Koşuları A yürütür.
 
 ## 1. Modeller
@@ -117,10 +118,11 @@ Bir koşu en fazla 18 epoch sürer.
 | `test_single_phase_runs_keep_their_settings` | tek fazlı koşuların kaydı değişmez |
 | `test_evaluation_rebuilds_without_pretrained_weights` | değerlendirme ağırlık indirmeden eğitimdeki val sonucunu üretir |
 
-## 6. PR C planı (henüz çalıştırılmadı)
+## 6. PR C koşuları (tamamlandı)
 
-Bütün koşular seed 0, `run_by: A`. Önce `e2_efficientnet_b0_rgb_ce_s0` koşulur; E3 ve E4'ün referansıdır. Süre
-tahmini burada yok, çünkü henüz ölçülmedi; ilk koşunun epoch süresi kalan koşuları planlamak için kullanılır.
+Bütün koşular seed 0, `run_by: A`. Önce `e2_efficientnet_b0_rgb_ce_s0` koşuldu; E3 ve E4'ün referansıdır. Ölçülen
+eğitim süresi (MPS, Apple M2) koşu başına 917–4.075 s, dokuz koşuda toplam 20.229 s (yaklaşık 5,6 saat); bu toplam
+`e3_efficientnet_b0_res32_ce_s0` sırasındaki yaklaşık 15 dakikalık sistem uykusunu içerir (`docs/experiment_log.md`).
 
 | Deney | Koşu | Override |
 |---|---|---|

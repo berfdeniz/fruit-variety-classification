@@ -1,0 +1,10 @@
+run,model,model_label,condition,best_epoch,best_phase,epochs_run,stopped_early,n_f1_tied_epochs,selected_by,frozen_end_macro_f1,frozen_end_balanced_nll,best_val_macro_f1,best_val_accuracy,best_val_balanced_nll,train_time_s,median_frozen_epoch_s,median_full_epoch_s,max_epoch_s,n_params,device
+e2_mobilenet_v2_rgb_ce_s0,mobilenet_v2,MobileNetV2,rgb,12,full,14,True,7,balanced_nll,0.971302,0.070445,1.000000,1.000000,0.000189,1381.200000,36.520000,114.250000,118.970000,2249492,mps
+e2_mobilenet_v2_gray_ce_s0,mobilenet_v2,MobileNetV2,e2a_gray,5,full,10,True,2,balanced_nll,0.980349,0.113266,0.983293,0.984365,0.052119,917.000000,36.330000,113.740000,118.770000,2249492,mps
+e2_efficientnet_b0_rgb_ce_s0,efficientnet_b0,EfficientNetB0,rgb,12,full,15,True,12,balanced_nll,0.991317,0.046867,1.000000,1.000000,0.000341,2037.600000,41.240000,157.635000,168.470000,4033168,mps
+e2_efficientnet_b0_gray_ce_s0,efficientnet_b0,EfficientNetB0,e2a_gray,12,full,17,True,1,macro_f1,0.947741,0.172216,0.991158,0.991870,0.017883,2428.600000,43.800000,165.245000,168.470000,4033168,mps
+e3_efficientnet_b0_res64_ce_s0,efficientnet_b0,EfficientNetB0,e3a_64,12,full,13,True,6,balanced_nll,0.986887,0.064850,1.000000,1.000000,0.000410,1750.100000,43.400000,161.500000,162.610000,4033168,mps
+e3_efficientnet_b0_res32_ce_s0,efficientnet_b0,EfficientNetB0,e3a_32,10,full,15,True,5,balanced_nll,0.969657,0.112456,1.000000,1.000000,0.003613,3280.900000,57.030000,189.685000,940.680000,4033168,mps
+e4sel_efficientnet_b0_rgb_jitter_ce_s0,efficientnet_b0,EfficientNetB0,e4_on_clean,13,full,13,True,10,balanced_nll,0.989137,0.060115,1.000000,1.000000,0.000306,2138.200000,56.940000,195.940000,200.760000,4033168,mps
+e2_resnet50_rgb_ce_s0,resnet50,ResNet50,rgb,5,full,9,True,5,balanced_nll,0.983395,0.060566,1.000000,1.000000,0.000167,2220.400000,110.180000,312.965000,319.340000,23549012,mps
+e2_resnet50_gray_ce_s0,resnet50,ResNet50,e2a_gray,14,full,15,True,7,balanced_nll,0.955159,0.164408,1.000000,1.000000,0.000237,4075.100000,110.190000,311.005000,316.770000,23549012,mps
