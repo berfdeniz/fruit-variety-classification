@@ -1,0 +1,841 @@
+model,seed,resolution,condition,run,eval_folder,cls,f1,precision,recall,support
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Pear Williams 1,1.000000,1.000000,1.000000,74
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Pear Red 1,1.000000,1.000000,1.000000,102
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Peach 1,1.000000,1.000000,1.000000,74
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Banana 1,1.000000,1.000000,1.000000,74
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Kiwi 1,1.000000,1.000000,1.000000,70
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Mango 1,1.000000,1.000000,1.000000,74
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Pineapple 1,1.000000,1.000000,1.000000,74
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Strawberry 1,1.000000,1.000000,1.000000,74
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Plum 1,1.000000,1.000000,1.000000,68
+baseline,0,100,reference,e1sel_baseline_rgb_ce_s0,val,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Pear Williams 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Pear Red 1,1.000000,1.000000,1.000000,102
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Peach 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Banana 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Kiwi 1,1.000000,1.000000,1.000000,70
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Mango 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Pineapple 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Strawberry 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Plum 1,1.000000,1.000000,1.000000,68
+baseline,0,64,E3a,e3_baseline_res64_ce_s0,val,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Pear Williams 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Pear Red 1,1.000000,1.000000,1.000000,102
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Peach 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Banana 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Kiwi 1,1.000000,1.000000,1.000000,70
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Mango 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Pineapple 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Strawberry 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Plum 1,1.000000,1.000000,1.000000,68
+baseline,0,64,E3b,e1sel_baseline_rgb_ce_s0,val_res64,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Pear Williams 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Pear Red 1,1.000000,1.000000,1.000000,102
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Peach 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Banana 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Kiwi 1,1.000000,1.000000,1.000000,70
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Mango 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Pineapple 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Strawberry 1,1.000000,1.000000,1.000000,74
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Plum 1,1.000000,1.000000,1.000000,68
+baseline,0,64,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res64_resstats,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Pear Williams 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Pear Red 1,1.000000,1.000000,1.000000,102
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Peach 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Banana 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Kiwi 1,1.000000,1.000000,1.000000,70
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Mango 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Pineapple 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Strawberry 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Plum 1,1.000000,1.000000,1.000000,68
+baseline,0,32,E3a,e3_baseline_res32_ce_s0,val,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Pear Williams 1,0.948718,0.902439,1.000000,74
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Pear Red 1,0.931507,0.871795,1.000000,102
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Peach 1,0.870588,0.770833,1.000000,74
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Nectarine 1,0.942857,1.000000,0.891892,74
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Banana 1,0.967320,0.936709,1.000000,74
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Kiwi 1,0.795455,0.660377,1.000000,70
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Mango 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Pineapple 1,0.935252,1.000000,0.878378,74
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Strawberry 1,0.126582,1.000000,0.067568,74
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Plum 1,1.000000,1.000000,1.000000,68
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Pear Williams 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Pear Red 1,1.000000,1.000000,1.000000,102
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Peach 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Banana 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Kiwi 1,0.853659,0.744681,1.000000,70
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Mango 1,1.000000,1.000000,1.000000,74
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Pineapple 1,0.950355,1.000000,0.905405,74
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Strawberry 1,0.870229,1.000000,0.770270,74
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Plum 1,1.000000,1.000000,1.000000,68
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Pear Williams 1,1.000000,1.000000,1.000000,74
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Pear Red 1,1.000000,1.000000,1.000000,102
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Peach 1,1.000000,1.000000,1.000000,74
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Banana 1,1.000000,1.000000,1.000000,74
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Kiwi 1,1.000000,1.000000,1.000000,70
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Mango 1,1.000000,1.000000,1.000000,74
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Pineapple 1,1.000000,1.000000,1.000000,74
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Strawberry 1,1.000000,1.000000,1.000000,74
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Plum 1,1.000000,1.000000,1.000000,68
+baseline,1,100,reference,e1sel_baseline_rgb_ce_s1,val,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Pear Williams 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Pear Red 1,1.000000,1.000000,1.000000,102
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Peach 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Banana 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Kiwi 1,1.000000,1.000000,1.000000,70
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Mango 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Pineapple 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Strawberry 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Plum 1,1.000000,1.000000,1.000000,68
+baseline,1,64,E3a,e3_baseline_res64_ce_s1,val,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Pear Williams 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Pear Red 1,1.000000,1.000000,1.000000,102
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Peach 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Banana 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Kiwi 1,1.000000,1.000000,1.000000,70
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Mango 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Pineapple 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Strawberry 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Plum 1,1.000000,1.000000,1.000000,68
+baseline,1,64,E3b,e1sel_baseline_rgb_ce_s1,val_res64,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Pear Williams 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Pear Red 1,1.000000,1.000000,1.000000,102
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Peach 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Banana 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Kiwi 1,1.000000,1.000000,1.000000,70
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Mango 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Pineapple 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Strawberry 1,1.000000,1.000000,1.000000,74
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Plum 1,1.000000,1.000000,1.000000,68
+baseline,1,64,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res64_resstats,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Pear Williams 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Pear Red 1,1.000000,1.000000,1.000000,102
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Peach 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Banana 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Kiwi 1,1.000000,1.000000,1.000000,70
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Mango 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Pineapple 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Strawberry 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Plum 1,1.000000,1.000000,1.000000,68
+baseline,1,32,E3a,e3_baseline_res32_ce_s1,val,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Pear Williams 1,0.954839,0.913580,1.000000,74
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Pear Red 1,0.850000,0.739130,1.000000,102
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Peach 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Banana 1,0.836158,0.718447,1.000000,74
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Kiwi 1,0.958904,0.921053,1.000000,70
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Mango 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Pineapple 1,0.972222,1.000000,0.945946,74
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Strawberry 1,0.000000,0.000000,0.000000,74
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Plum 1,1.000000,1.000000,1.000000,68
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Pear Williams 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Pear Red 1,0.864407,0.761194,1.000000,102
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Peach 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Banana 1,0.860465,0.755102,1.000000,74
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Kiwi 1,0.933333,0.875000,1.000000,70
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Mango 1,1.000000,1.000000,1.000000,74
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Pineapple 1,0.993197,1.000000,0.986486,74
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Strawberry 1,0.216867,1.000000,0.121622,74
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Plum 1,1.000000,1.000000,1.000000,68
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Pear Williams 1,1.000000,1.000000,1.000000,74
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Pear Red 1,1.000000,1.000000,1.000000,102
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Peach 1,1.000000,1.000000,1.000000,74
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Banana 1,1.000000,1.000000,1.000000,74
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Kiwi 1,1.000000,1.000000,1.000000,70
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Mango 1,1.000000,1.000000,1.000000,74
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Pineapple 1,1.000000,1.000000,1.000000,74
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Strawberry 1,1.000000,1.000000,1.000000,74
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Plum 1,1.000000,1.000000,1.000000,68
+baseline,2,100,reference,e1sel_baseline_rgb_ce_s2,val,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Pear Williams 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Pear Red 1,1.000000,1.000000,1.000000,102
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Peach 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Banana 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Kiwi 1,1.000000,1.000000,1.000000,70
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Mango 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Pineapple 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Strawberry 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Plum 1,1.000000,1.000000,1.000000,68
+baseline,2,64,E3a,e3_baseline_res64_ce_s2,val,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Pear Williams 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Pear Red 1,1.000000,1.000000,1.000000,102
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Peach 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Banana 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Kiwi 1,1.000000,1.000000,1.000000,70
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Mango 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Pineapple 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Strawberry 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Plum 1,1.000000,1.000000,1.000000,68
+baseline,2,64,E3b,e1sel_baseline_rgb_ce_s2,val_res64,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Pear Williams 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Pear Red 1,1.000000,1.000000,1.000000,102
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Peach 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Banana 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Kiwi 1,1.000000,1.000000,1.000000,70
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Mango 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Pineapple 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Strawberry 1,1.000000,1.000000,1.000000,74
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Plum 1,1.000000,1.000000,1.000000,68
+baseline,2,64,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res64_resstats,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Pear Williams 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Pear Red 1,1.000000,1.000000,1.000000,102
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Peach 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Banana 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Kiwi 1,1.000000,1.000000,1.000000,70
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Mango 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Pineapple 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Strawberry 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Plum 1,1.000000,1.000000,1.000000,68
+baseline,2,32,E3a,e3_baseline_res32_ce_s2,val,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Apple Red Delicious 1,0.875740,0.778947,1.000000,74
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Pear Williams 1,0.930818,0.870588,1.000000,74
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Pear Red 1,0.846473,0.733813,1.000000,102
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Cherry Rainier 1,0.977974,0.956897,1.000000,111
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Lemon 1,0.875740,0.778947,1.000000,74
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Peach 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Banana 1,0.870588,0.770833,1.000000,74
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Kiwi 1,0.921053,0.853659,1.000000,70
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Mango 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Pineapple 1,0.318182,1.000000,0.189189,74
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Strawberry 1,0.126582,1.000000,0.067568,74
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Plum 1,1.000000,1.000000,1.000000,68
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Avocado 1,1.000000,1.000000,1.000000,65
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Apple Golden 1,1.000000,1.000000,1.000000,73
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Apple Red Delicious 1,0.973684,0.948718,1.000000,74
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Pear Williams 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Pear Red 1,1.000000,1.000000,1.000000,102
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Cherry 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Lemon 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Grape Blue 1,1.000000,1.000000,1.000000,148
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Grape White 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Peach 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Nectarine 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Banana 1,0.891566,0.804348,1.000000,74
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Kiwi 1,0.903226,0.823529,1.000000,70
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Mango 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Pineapple 1,0.666667,1.000000,0.500000,74
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Strawberry 1,1.000000,1.000000,1.000000,74
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Plum 1,1.000000,1.000000,1.000000,68
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Avocado 1,1.000000,1.000000,1.000000,65
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Pear Red 1,1.000000,1.000000,1.000000,102
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Cherry 1,1.000000,1.000000,1.000000,74
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Lemon 1,1.000000,1.000000,1.000000,74
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Grape White 1,1.000000,1.000000,1.000000,74
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Peach 1,1.000000,1.000000,1.000000,74
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Nectarine 1,1.000000,1.000000,1.000000,74
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Banana 1,1.000000,1.000000,1.000000,74
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Mango 1,1.000000,1.000000,1.000000,74
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Plum 1,1.000000,1.000000,1.000000,68
+residual,0,100,reference,e1sel_residual_rgb_ce_s0,val,Avocado 1,1.000000,1.000000,1.000000,65
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Pear Red 1,1.000000,1.000000,1.000000,102
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Cherry 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Lemon 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Grape White 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Peach 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Nectarine 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Banana 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Mango 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Plum 1,1.000000,1.000000,1.000000,68
+residual,0,64,E3a,e3_residual_res64_ce_s0,val,Avocado 1,1.000000,1.000000,1.000000,65
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Pear Red 1,0.910714,0.836066,1.000000,102
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Cherry 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Lemon 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Grape White 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Peach 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Nectarine 1,0.843750,1.000000,0.729730,74
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Banana 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Mango 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Plum 1,1.000000,1.000000,1.000000,68
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Avocado 1,1.000000,1.000000,1.000000,65
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Pear Red 1,0.883117,0.790698,1.000000,102
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Cherry 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Lemon 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Grape White 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Peach 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Nectarine 1,0.776860,1.000000,0.635135,74
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Banana 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Mango 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Plum 1,1.000000,1.000000,1.000000,68
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Avocado 1,1.000000,1.000000,1.000000,65
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Pear Red 1,1.000000,1.000000,1.000000,102
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Cherry 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Lemon 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Grape White 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Peach 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Nectarine 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Banana 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Mango 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Plum 1,1.000000,1.000000,1.000000,68
+residual,0,32,E3a,e3_residual_res32_ce_s0,val,Avocado 1,1.000000,1.000000,1.000000,65
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Pear Red 1,0.846473,0.733813,1.000000,102
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Cherry 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Lemon 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Grape White 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Peach 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Nectarine 1,0.666667,1.000000,0.500000,74
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Banana 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Kiwi 1,0.804598,0.673077,1.000000,70
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Mango 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Strawberry 1,0.701754,1.000000,0.540541,74
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Plum 1,1.000000,1.000000,1.000000,68
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Avocado 1,1.000000,1.000000,1.000000,65
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Pear Red 1,0.846473,0.733813,1.000000,102
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Cherry 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Lemon 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Grape White 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Peach 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Nectarine 1,0.666667,1.000000,0.500000,74
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Banana 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Kiwi 1,0.838323,0.721649,1.000000,70
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Mango 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Strawberry 1,0.776860,1.000000,0.635135,74
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Plum 1,1.000000,1.000000,1.000000,68
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Avocado 1,1.000000,1.000000,1.000000,65
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Pear Red 1,1.000000,1.000000,1.000000,102
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Cherry 1,1.000000,1.000000,1.000000,74
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Lemon 1,1.000000,1.000000,1.000000,74
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Grape White 1,1.000000,1.000000,1.000000,74
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Peach 1,1.000000,1.000000,1.000000,74
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Nectarine 1,1.000000,1.000000,1.000000,74
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Banana 1,1.000000,1.000000,1.000000,74
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Mango 1,1.000000,1.000000,1.000000,74
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Plum 1,1.000000,1.000000,1.000000,68
+residual,1,100,reference,e1sel_residual_rgb_ce_s1,val,Avocado 1,1.000000,1.000000,1.000000,65
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Pear Red 1,1.000000,1.000000,1.000000,102
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Cherry 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Lemon 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Grape White 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Peach 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Nectarine 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Banana 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Mango 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Plum 1,1.000000,1.000000,1.000000,68
+residual,1,64,E3a,e3_residual_res64_ce_s1,val,Avocado 1,1.000000,1.000000,1.000000,65
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Pear Red 1,1.000000,1.000000,1.000000,102
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Cherry 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Lemon 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Grape White 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Peach 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Nectarine 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Banana 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Mango 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Plum 1,1.000000,1.000000,1.000000,68
+residual,1,64,E3b,e1sel_residual_rgb_ce_s1,val_res64,Avocado 1,1.000000,1.000000,1.000000,65
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Pear Red 1,1.000000,1.000000,1.000000,102
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Cherry 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Lemon 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Grape White 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Peach 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Nectarine 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Banana 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Mango 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Plum 1,1.000000,1.000000,1.000000,68
+residual,1,64,E3b-diag,e1sel_residual_rgb_ce_s1,val_res64_resstats,Avocado 1,1.000000,1.000000,1.000000,65
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Pear Red 1,1.000000,1.000000,1.000000,102
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Cherry 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Lemon 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Grape White 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Peach 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Nectarine 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Banana 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Mango 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Plum 1,1.000000,1.000000,1.000000,68
+residual,1,32,E3a,e3_residual_res32_ce_s1,val,Avocado 1,1.000000,1.000000,1.000000,65
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Pear Red 1,1.000000,1.000000,1.000000,102
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Cherry 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Lemon 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Grape White 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Peach 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Nectarine 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Banana 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Mango 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Plum 1,1.000000,1.000000,1.000000,68
+residual,1,32,E3b,e1sel_residual_rgb_ce_s1,val_res32,Avocado 1,1.000000,1.000000,1.000000,65
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Pear Red 1,1.000000,1.000000,1.000000,102
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Cherry 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Lemon 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Grape White 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Peach 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Nectarine 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Banana 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Mango 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Plum 1,1.000000,1.000000,1.000000,68
+residual,1,32,E3b-diag,e1sel_residual_rgb_ce_s1,val_res32_resstats,Avocado 1,1.000000,1.000000,1.000000,65
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Pear Red 1,1.000000,1.000000,1.000000,102
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Cherry 1,1.000000,1.000000,1.000000,74
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Lemon 1,1.000000,1.000000,1.000000,74
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Grape White 1,1.000000,1.000000,1.000000,74
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Peach 1,1.000000,1.000000,1.000000,74
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Nectarine 1,1.000000,1.000000,1.000000,74
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Banana 1,1.000000,1.000000,1.000000,74
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Mango 1,1.000000,1.000000,1.000000,74
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Plum 1,1.000000,1.000000,1.000000,68
+residual,2,100,reference,e1sel_residual_rgb_ce_s2,val,Avocado 1,1.000000,1.000000,1.000000,65
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Pear Red 1,1.000000,1.000000,1.000000,102
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Cherry 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Lemon 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Grape White 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Peach 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Nectarine 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Banana 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Mango 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Plum 1,1.000000,1.000000,1.000000,68
+residual,2,64,E3a,e3_residual_res64_ce_s2,val,Avocado 1,1.000000,1.000000,1.000000,65
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Pear Red 1,1.000000,1.000000,1.000000,102
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Cherry 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Lemon 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Grape White 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Peach 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Nectarine 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Banana 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Mango 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Plum 1,1.000000,1.000000,1.000000,68
+residual,2,64,E3b,e1sel_residual_rgb_ce_s2,val_res64,Avocado 1,1.000000,1.000000,1.000000,65
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Pear Red 1,1.000000,1.000000,1.000000,102
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Cherry 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Lemon 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Grape White 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Peach 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Nectarine 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Banana 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Mango 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Plum 1,1.000000,1.000000,1.000000,68
+residual,2,64,E3b-diag,e1sel_residual_rgb_ce_s2,val_res64_resstats,Avocado 1,1.000000,1.000000,1.000000,65
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Pear Red 1,1.000000,1.000000,1.000000,102
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Cherry 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Lemon 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Grape White 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Peach 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Nectarine 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Banana 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Mango 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Plum 1,1.000000,1.000000,1.000000,68
+residual,2,32,E3a,e3_residual_res32_ce_s2,val,Avocado 1,1.000000,1.000000,1.000000,65
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Pear Red 1,1.000000,1.000000,1.000000,102
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Cherry 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Lemon 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Grape White 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Peach 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Nectarine 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Banana 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Mango 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Plum 1,1.000000,1.000000,1.000000,68
+residual,2,32,E3b,e1sel_residual_rgb_ce_s2,val_res32,Avocado 1,1.000000,1.000000,1.000000,65
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Apple Golden 1,1.000000,1.000000,1.000000,73
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Apple Granny Smith 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Apple Red Delicious 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Pear Williams 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Pear Red 1,1.000000,1.000000,1.000000,102
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Cherry 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Cherry Rainier 1,1.000000,1.000000,1.000000,111
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Lemon 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Lemon Meyer 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Grape Blue 1,1.000000,1.000000,1.000000,148
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Grape White 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Peach 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Nectarine 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Banana 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Kiwi 1,1.000000,1.000000,1.000000,70
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Mango 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Pineapple 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Strawberry 1,1.000000,1.000000,1.000000,74
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Plum 1,1.000000,1.000000,1.000000,68
+residual,2,32,E3b-diag,e1sel_residual_rgb_ce_s2,val_res32_resstats,Avocado 1,1.000000,1.000000,1.000000,65

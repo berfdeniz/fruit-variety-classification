@@ -202,3 +202,169 @@ Değerler üç seed ortalamasıdır. E2b'de bu sınıflar sıfıra düşüyor an
 - Checkpoint seçimi ve durdurma gri val üzerinde yapıldı; E2b sonuçları hiçbir seçimde kullanılmadı.
 - Her sınıf tek fiziksel meyveden oluşuyor ve arka plan kontrollü; sonuçlar gerçek dünyaya genelleme iddiası taşımaz (D5). Resmî test sonuçları son aşamada bir kez üretilecektir.
 - E2b yorumu için yukarıdaki normalizasyon sınırı geçerlidir. Tanısal değerlendirme normalizasyon seçiminin etkisini gösterir; renk kaybını izole etmez.
+
+## E3 — Düşük çözünürlük (sıfırdan modeller)
+
+Plan: `docs/e2_e3_plan.md` §4. Koşuları ve değerlendirmeleri A yürüttü. Ayarlar RGB referanslarıyla aynı (§2); tek fark `data.resolution`. Görüntü PIL `BOX` ile 64 veya 32 px'e küçültülüp bilinear ile 100 px model girişine büyütüldü; mimari ve giriş boyutu değişmedi. Resmî test kullanılmadı; bütün sonuçlar validation sonuçlarıdır (1.599 görüntü). Karşılaştırmalar aynı model ve aynı seed'in RGB 100 px referansıyla (`e1sel_<model>_rgb_ce_s<seed>`, `eval/val/`) eşleştirilir.
+
+Normalizasyon için train istatistikleri ham train görüntülerine yalnızca deterministik küçültme/büyütme uygulanarak, augmentation'dan önce hesaplandı (7.609 görüntü):
+
+| Çözünürlük | Mean (R, G, B) | Std (R, G, B) |
+|---|---|---|
+| 100 px | 0.639580, 0.549652, 0.474989 | 0.324946, 0.360747, 0.385605 |
+| 64 px | 0.639842, 0.549817, 0.475067 | 0.320265, 0.355727, 0.380315 |
+| 32 px | 0.641108, 0.551390, 0.476828 | 0.312845, 0.347964, 0.372352 |
+
+Düşük çözünürlükte kanal ortalamaları neredeyse değişmiyor; std 64 px'te yaklaşık %1,4, 32 px'te yaklaşık %3,6 azalıyor.
+
+Değerlendirme klasörleri birbirinden ayrıdır: E3a `e3_*/eval/val/`, E3b ana `e1sel_*/eval/val_res{64,32}/`, E3b tanısal `e1sel_*/eval/val_res{64,32}_resstats/`. Çapraz koşul ve tanısal değerlendirmeler eğitim koşusu olmadığı için `results/experiment_log.csv` dosyasına yazılmadı. Bütün değerlendirmeler her koşunun eğitimde seçilen `best.pt` checkpoint'iyle yapıldı (checkpoint epoch'ları aşağıdaki tablolarda). Tablolar ve figürler `python -m fruitcls.resolution_report` ile mevcut değerlendirme çıktılarından üretildi: `reports/error_analysis/e3_*.csv`, [Şekil 15](../reports/figures/15_e3_resolution_metrics.png), [Şekil 16](../reports/figures/16_e3_per_class_f1_32px.png).
+
+### E3a — Düşük çözünürlükte eğitim ve validation
+
+Her koşu kendi çözünürlüğündeki val üzerinde seçildi ve kendi çözünürlüğünün train istatistikleriyle normalize edildi. Config'ler RGB referanslarıyla ad ve `data.resolution` dışında aynı. Bütün koşularda birden fazla epoch val macro-F1 = 1,0'a ulaştı; seçimi sınıf dengeli val NLL belirledi.
+
+| Model | Çözünürlük | Seed | Seçilen / toplam epoch | Val macro-F1 | Val accuracy | Sınıf dengeli val NLL | ΔNLL (E3a − 100 px) | Süre (s) | Cihaz | Eğriler |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| Baseline CNN | 64 | 0 | 17 / 22 | 1.000000 | 1.000000 | 0.003713 | −0.000402 | 296.2 | mps | [Eğriler](../results/runs/e3_baseline_res64_ce_s0/curves.png) |
+| Baseline CNN | 64 | 1 | 24 / 24 | 1.000000 | 1.000000 | 0.002829 | +0.000128 | 346.4 | mps | [Eğriler](../results/runs/e3_baseline_res64_ce_s1/curves.png) |
+| Baseline CNN | 64 | 2 | 17 / 20 | 1.000000 | 1.000000 | 0.002305 | −0.002566 | 307.6 | mps | [Eğriler](../results/runs/e3_baseline_res64_ce_s2/curves.png) |
+| Baseline CNN | 32 | 0 | 10 / 15 | 1.000000 | 1.000000 | 0.009610 | +0.005495 | 194.7 | mps | [Eğriler](../results/runs/e3_baseline_res32_ce_s0/curves.png) |
+| Baseline CNN | 32 | 1 | 17 / 19 | 1.000000 | 1.000000 | 0.005848 | +0.003148 | 507.0 | mps | [Eğriler](../results/runs/e3_baseline_res32_ce_s1/curves.png) |
+| Baseline CNN | 32 | 2 | 17 / 20 | 1.000000 | 1.000000 | 0.003970 | −0.000901 | 306.6 | mps | [Eğriler](../results/runs/e3_baseline_res32_ce_s2/curves.png) |
+| Compact Residual CNN | 64 | 0 | 10 / 14 | 1.000000 | 1.000000 | 0.020172 | +0.010326 | 405.1 | mps | [Eğriler](../results/runs/e3_residual_res64_ce_s0/curves.png) |
+| Compact Residual CNN | 64 | 1 | 17 / 22 | 1.000000 | 1.000000 | 0.002691 | +0.000878 | 673.8 | mps | [Eğriler](../results/runs/e3_residual_res64_ce_s1/curves.png) |
+| Compact Residual CNN | 64 | 2 | 3 / 8 | 1.000000 | 1.000000 | 0.032366 | +0.030375 | 282.9 | mps | [Eğriler](../results/runs/e3_residual_res64_ce_s2/curves.png) |
+| Compact Residual CNN | 32 | 0 | 26 / 26 | 1.000000 | 1.000000 | 0.008908 | −0.000938 | 800.4 | mps | [Eğriler](../results/runs/e3_residual_res32_ce_s0/curves.png) |
+| Compact Residual CNN | 32 | 1 | 17 / 19 | 1.000000 | 1.000000 | 0.002718 | +0.000905 | 637.5 | mps | [Eğriler](../results/runs/e3_residual_res32_ce_s1/curves.png) |
+| Compact Residual CNN | 32 | 2 | 15 / 20 | 1.000000 | 1.000000 | 0.003131 | +0.001140 | 706.2 | mps | [Eğriler](../results/runs/e3_residual_res32_ce_s2/curves.png) |
+
+| Model | Çözünürlük | Val macro-F1 | Val accuracy | Sınıf dengeli val NLL | Eşleştirilmiş ΔNLL (E3a − 100 px) |
+|---|---:|---:|---:|---:|---:|
+| Baseline CNN | 100 (referans) | 1.000000 ± 0.000000 | 1.000000 ± 0.000000 | 0.003896 ± 0.001102 | — |
+| Baseline CNN | 64 | 1.000000 ± 0.000000 | 1.000000 ± 0.000000 | 0.002949 ± 0.000712 | −0.000947 ± 0.001427 |
+| Baseline CNN | 32 | 1.000000 ± 0.000000 | 1.000000 ± 0.000000 | 0.006476 ± 0.002872 | +0.002580 ± 0.003236 |
+| Compact Residual CNN | 100 (referans) | 1.000000 ± 0.000000 | 1.000000 ± 0.000000 | 0.004550 ± 0.004587 | — |
+| Compact Residual CNN | 64 | 1.000000 ± 0.000000 | 1.000000 ± 0.000000 | 0.018410 ± 0.014916 | +0.013860 ± 0.015063 |
+| Compact Residual CNN | 32 | 1.000000 ± 0.000000 | 1.000000 ± 0.000000 | 0.004919 ± 0.003461 | +0.000369 ± 0.001138 |
+
+Değerler üç seed ortalaması ± örnek standart sapmadır. Düşük çözünürlükte eğitilip aynı çözünürlükte değerlendirilen bütün modeller validation'da doygun (F1 ve accuracy 1,0). NLL farkları binde birler düzeyinde ve seed değişkenliğiyle aynı büyüklükte; bu koşulda çözünürlüğün etkisi validation'da ölçülemiyor.
+
+**`e3_residual_res64_ce_s2` erken durması.** Koşu 8 epoch sonra durdu ve epoch 3'ü seçti (val NLL 0,032366). Epoch 6'da val macro-F1 geçici olarak 0,851'e düştü (val NLL 0,823); epoch 3'ten sonra NLL `nll_min_delta` (0,001) kadar iyileşmediği için patience 5 doldu. Koşu onaylanan kurala uygundur ve sonuca bakılarak yeniden koşulmadı. Etkisi: residual 64 px NLL ortalaması 0,018410'dur; bu koşu çıkarılsa diğer iki seed'in ortalaması 0,011432 olurdu (seed 0 da 0,020172 ile yüksek). Residual 64 px'in eşleştirilmiş ΔNLL'si (+0,013860) büyük ölçüde bu koşudan (+0,030375) gelir. Bu nedenle residual E3a 64 px NLL ortalaması çözünürlük etkisi olarak yorumlanmamalıdır.
+
+Durma ve seçim kuralı ayrıca şunu gösterir: `e3_baseline_res64_ce_s1` (24 / 24) ve `e3_residual_res32_ce_s0` (26 / 26) son epoch'u seçti, ancak 30 epoch'tan önce durdu. Son epoch'lar NLL'yi biraz düşürdü (yeni en iyi checkpoint), fakat iyileşme `nll_min_delta` altında kaldığı için patience sayacı sıfırlanmadı.
+
+### E3b — 100 px modeller düşük çözünürlüklü validation'da (ana değerlendirme)
+
+Altı RGB referans checkpoint'i yeniden eğitilmeden 64 ve 32 px val üzerinde değerlendirildi. Normalizasyon modelin eğitim koşuluna sabitlendi (100 px RGB train istatistikleri, `stats_source` training). Metadata: `training_condition` 100 px, `evaluated_condition` 64 / 32 px, `cross_condition` true. 100 px karşılaştırma değeri aynı checkpoint'in `eval/val/` sonucudur (macro-F1 ve accuracy her seed'de 1,0; NLL yukarıdaki referans satırları).
+
+| Model | Seed | Checkpoint epoch | Macro-F1 64 / 32 | Accuracy 64 / 32 | NLL 64 / 32 |
+|---|---:|---:|---|---|---|
+| Baseline CNN | 0 | 10 | 1.000000 / 0.925914 | 1.000000 / 0.946216 | 0.013409 / 0.185005 |
+| Baseline CNN | 1 | 17 | 1.000000 / 0.928606 | 1.000000 / 0.951220 | 0.014151 / 0.176205 |
+| Baseline CNN | 2 | 12 | 1.000000 / 0.887157 | 1.000000 / 0.919325 | 0.014901 / 0.236441 |
+| Compact Residual CNN | 0 | 13 | 0.987723 / 0.950975 | 0.987492 / 0.955597 | 0.034093 / 0.129962 |
+| Compact Residual CNN | 1 | 17 | 1.000000 / 1.000000 | 1.000000 / 1.000000 | 0.004762 / 0.022460 |
+| Compact Residual CNN | 2 | 15 | 1.000000 / 1.000000 | 1.000000 / 1.000000 | 0.003340 / 0.012428 |
+
+| Model | Çözünürlük | Val macro-F1 | Val accuracy | Sınıf dengeli val NLL | ΔF1 (E3b − 100 px) | ΔAccuracy | ΔNLL |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Baseline CNN | 64 | 1.000000 ± 0.000000 | 1.000000 ± 0.000000 | 0.014154 ± 0.000746 | 0.000000 ± 0.000000 | 0.000000 ± 0.000000 | +0.010258 ± 0.001097 |
+| Baseline CNN | 32 | 0.913893 ± 0.023192 | 0.938920 ± 0.017154 | 0.199217 ± 0.032536 | −0.086107 ± 0.023192 | −0.061080 ± 0.017154 | +0.195321 ± 0.031609 |
+| Compact Residual CNN | 64 | 0.995908 ± 0.007088 | 0.995831 ± 0.007221 | 0.014065 ± 0.017360 | −0.004092 ± 0.007088 | −0.004169 ± 0.007221 | +0.009515 ± 0.012784 |
+| Compact Residual CNN | 32 | 0.983658 ± 0.028305 | 0.985199 ± 0.025636 | 0.054950 ± 0.065156 | −0.016342 ± 0.028305 | −0.014801 ± 0.025636 | +0.050400 ± 0.060592 |
+
+Değerler üç seed ortalaması ± örnek standart sapmadır; farklar aynı checkpoint'in 100 px sonucuna göre seed bazında hesaplandı.
+
+- **64 px:** 100 px'te eğitilen modeller 64 px val'de F1'i büyük ölçüde korudu. Tek düşüş residual seed 0'da (0,988); baseline'da üç seed'de de F1 1,0. NLL altı checkpoint'in altısında yükseldi.
+- **32 px:** baseline'da F1 üç seed'in üçünde düştü (0,887–0,929). Residual'da yalnızca seed 0 düştü (0,951); seed 1 ve 2 F1 1,0'da kaldı. NLL altı checkpoint'in altısında yükseldi.
+- Residual'ın ortalama düşüşü daha küçük, ancak bu fark tek bir seed'den geliyor ve seed standart sapması ortalama farktan büyük. Residual'ın düşük çözünürlüğe daha dayanıklı olduğu sonucu çıkarılmaz (aşağıdaki sınıf bazlı analiz ve sınırlılıklar).
+
+### E3b tanısal değerlendirme — 64/32 px train istatistikleriyle
+
+Aynı altı checkpoint 64 ve 32 px val üzerinde bir kez daha, bu sefer değerlendirilen çözünürlüğün train istatistikleriyle normalize edilerek değerlendirildi (`evaluate.py --stats-source evaluated`, tanısal mod). Metadata: `normalization.stats_source` evaluated, `normalization.diagnostic` true, `normalization.mean/std` 64 / 32 px istatistikleri. Çıktılar `results/runs/e1sel_*/eval/val_res{64,32}_resstats/` altında. Bu sonuçlar E3b ana sonuçlarının yerine geçmez ve hiçbir seçimde kullanılmadı.
+
+| Model | Seed | Checkpoint epoch | Macro-F1 64 / 32 | Accuracy 64 / 32 | NLL 64 / 32 |
+|---|---:|---:|---|---|---|
+| Baseline CNN | 0 | 10 | 1.000000 / 0.983712 | 1.000000 / 0.984991 | 0.010774 / 0.122878 |
+| Baseline CNN | 1 | 17 | 1.000000 / 0.943413 | 1.000000 / 0.958724 | 0.010609 / 0.123381 |
+| Baseline CNN | 2 | 12 | 1.000000 / 0.971757 | 1.000000 / 0.976861 | 0.012296 / 0.172591 |
+| Compact Residual CNN | 0 | 13 | 0.982999 / 0.956416 | 0.983114 / 0.959975 | 0.031324 / 0.094631 |
+| Compact Residual CNN | 1 | 17 | 1.000000 / 1.000000 | 1.000000 / 1.000000 | 0.003304 / 0.008952 |
+| Compact Residual CNN | 2 | 15 | 1.000000 / 1.000000 | 1.000000 / 1.000000 | 0.002724 / 0.006052 |
+
+| Model | Çözünürlük | Val macro-F1 | Val accuracy | Sınıf dengeli val NLL | ΔF1 (tanısal − E3b) | ΔAccuracy | ΔNLL |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Baseline CNN | 64 | 1.000000 ± 0.000000 | 1.000000 ± 0.000000 | 0.011226 ± 0.000930 | 0.000000 ± 0.000000 | 0.000000 ± 0.000000 | −0.002927 ± 0.000532 |
+| Baseline CNN | 32 | 0.966294 ± 0.020697 | 0.973525 ± 0.013447 | 0.139617 ± 0.028558 | +0.052402 ± 0.035208 | +0.034605 ± 0.025275 | −0.059600 ± 0.005932 |
+| Compact Residual CNN | 64 | 0.994333 ± 0.009816 | 0.994371 ± 0.009749 | 0.012451 ± 0.016347 | −0.001575 ± 0.002728 | −0.001459 ± 0.002527 | −0.001614 ± 0.001085 |
+| Compact Residual CNN | 32 | 0.985472 ± 0.025163 | 0.986658 ± 0.023108 | 0.036545 ± 0.050325 | +0.001814 ± 0.003142 | +0.001459 ± 0.002527 | −0.018405 ± 0.015086 |
+
+Δ = tanısal − E3b ana (aynı checkpoint). Değerler üç seed ortalaması ± örnek standart sapmadır.
+
+- Düşük çözünürlüğün train istatistiklerine geçmek NLL'yi altı checkpoint'in altısında, her iki çözünürlükte düşürdü.
+- Baseline 32 px'te F1 üç seed'in üçünde arttı (+0,058, +0,015, +0,085), ancak hiçbir seed'de 1,0'a dönmedi.
+- Residual'da F1 değişimi küçük: 64 px seed 0'da düştü (0,988 → 0,983), 32 px seed 0'da arttı (0,951 → 0,956); seed 1 ve 2 değişmedi.
+- E2b tanısal değerlendirmenin aksine burada normalizasyon değişikliği performansı düzeltme yönünde etkiliyor; E3b'nin büyüklüğü normalizasyon seçimine duyarlıdır.
+
+### E3a ile E3b karşılaştırması
+
+| Model | Çözünürlük | ΔF1 (E3a − E3b) | ΔNLL (E3a − E3b) | ΔF1 (E3a − E3b tanısal) | ΔNLL (E3a − E3b tanısal) |
+|---|---:|---:|---:|---:|---:|
+| Baseline CNN | 64 | 0.000000 ± 0.000000 | −0.011205 ± 0.001454 | 0.000000 ± 0.000000 | −0.008277 ± 0.001527 |
+| Baseline CNN | 32 | +0.086107 ± 0.023192 | −0.192741 ± 0.034499 | +0.033706 ± 0.020697 | −0.133141 ± 0.030801 |
+| Compact Residual CNN | 64 | +0.004092 ± 0.007088 | +0.004345 ± 0.022181 | +0.005667 ± 0.009816 | +0.005959 ± 0.021176 |
+| Compact Residual CNN | 32 | +0.016342 ± 0.028305 | −0.050031 ± 0.061729 | +0.014528 ± 0.025163 | −0.031626 ± 0.046879 |
+
+Farklar aynı model ve aynı seed çiftleri üzerinden hesaplandı (`e3_<model>_res<r>_ce_s<k>` ↔ `e1sel_<model>_rgb_ce_s<k>`). Accuracy farkları `reports/error_analysis/e3_paired_summary.csv` dosyasındadır.
+
+**Yorum sınırı:** E3a − E3b karşılaştırması aynı çözünürlükte yapılsa da iki taraf farklı normalizasyon kullanır: E3a kendi çözünürlüğünün train istatistiklerini, E3b ana değerlendirmesi 100 px train istatistiklerini. Bu nedenle E3a − E3b farkı tek başına eğitim çözünürlüğünün etkisini göstermez. E3a − E3b tanısal karşılaştırması iki tarafta da aynı çözünürlüğün train istatistiklerini kullanır ve normalizasyon farkını kaldırır; ancak modeller farklı koşullarda eğitildiği için bu da tamamlayıcı, betimsel bir analizdir.
+
+- Baseline 32 px'te E3a − E3b F1 farkının (+0,086) bir bölümü normalizasyondan geliyor: aynı normalizasyon altında fark +0,034'e iniyor. Kalan fark üç seed'in üçünde pozitif (+0,016, +0,057, +0,028).
+- Residual'da iki karşılaştırma birbirine yakın (32 px: +0,016 ve +0,015); fark yalnızca seed 0'dan geliyor.
+- 64 px'te F1 farkları sıfır veya seed 0'a bağlı; NLL farkları baseline'da E3a lehine, residual'da `e3_residual_res64_ce_s2` erken durması nedeniyle E3b lehine.
+
+### Sınıf bazlı analiz
+
+Validation'da her sınıfın desteği 65–148 görüntüdür (Strawberry 1, Pineapple 1 ve Nectarine 1 için 74). Sayılar `reports/error_analysis/e3_confusions.csv` ve `e3_per_class.csv` dosyalarından, seed 0 / 1 / 2 sırasıyla verilmiştir. E3a koşularında hiçbir sınıfta hata yok. E3b ve tanısal değerlendirmede 64 px'te baseline'da hata yok; residual'da yalnızca seed 0'da Nectarine 1 → Pear Red 1 (E3b 20, tanısal 27) görülüyor.
+
+**Baseline 32 px, E3b ana** ([Şekil 16](../reports/figures/16_e3_per_class_f1_32px.png)):
+
+| Gerçek → tahmin | Seed 0 / 1 / 2 | Görüldüğü seed |
+|---|---|---|
+| Strawberry 1 → Pear Red 1 | 10 / 36 / 37 | üçü (tutarlı) |
+| Strawberry 1 → Banana 1 | 5 / 25 / 16 | üçü (tutarlı) |
+| Strawberry 1 → Pear Williams 1 | 8 / 7 / 11 | üçü (tutarlı) |
+| Strawberry 1 → Kiwi 1 | 27 / 6 / 0 | iki seed |
+| Pineapple 1 → Kiwi 1 | 9 / 0 / 12 | iki seed |
+| Pineapple 1 → Banana 1 | 0 / 4 / 6 | iki seed |
+| Pineapple 1 → Apple Red Delicious 1 | 0 / 0 / 21 | tek seed |
+| Pineapple 1 → Lemon 1 | 0 / 0 / 21 | tek seed |
+| Strawberry 1 → Peach 1 | 19 / 0 / 0 | tek seed |
+| Strawberry 1 → Cherry Rainier 1 | 0 / 0 / 5 | tek seed |
+| Nectarine 1 → Pear Red 1 | 5 / 0 / 0 | tek seed |
+| Nectarine 1 → Peach 1 | 3 / 0 / 0 | tek seed |
+
+- **Tutarlı kayıp: Strawberry 1.** Recall 0,068 / 0,000 / 0,068, F1 0,127 / 0,000 / 0,127. Görüntülerin büyük bölümü üç seed'de de Pear Red 1, Banana 1 ve Pear Williams 1 olarak tahmin ediliyor.
+- **Seed'e bağlı kayıp: Pineapple 1.** Recall 0,878 / 0,946 / 0,189. Seed 2'deki büyük düşüş (Apple Red Delicious 1 ve Lemon 1'e 21'er görüntü) diğer seed'lerde yok.
+- **Tek seed: Nectarine 1** (seed 0, recall 0,892).
+- Hatalar yalnızca bu üç sınıfın görüntülerinden geliyor; diğer sınıfların recall'u 1,0. Pear Red 1, Banana 1, Kiwi 1, Pear Williams 1, Peach 1, Apple Red Delicious 1, Lemon 1 ve Cherry Rainier 1'deki F1 düşüşleri, bu sınıflara yanlış atanan görüntülerden (precision kaybı) kaynaklanıyor.
+- EDA'da öngörülen benzer çeşit çiftleri (Golden–Granny Smith, Lemon–Lemon Meyer, Cherry 1–Plum, Peach–Nectarine) 32 px'te neredeyse hiç karışmadı; tek istisna seed 0'da Nectarine 1 → Peach 1 (3 görüntü). Hatalar ağırlıklı olarak farklı aileler arasında (Strawberry → armut, muz, kivi).
+
+**Tanısal normalizasyonun etkisi (baseline 32 px):**
+
+- Strawberry 1 F1: 0,127 → 0,870 (seed 0), 0,000 → 0,217 (seed 1), 0,127 → 1,000 (seed 2). Seed 1'de Strawberry 1 → Pear Red 1 (32) ve → Banana 1 (23) hataları sürüyor; iyileşme seed'e bağlı.
+- Pineapple 1 F1: seed 2'de 0,318 → 0,667. Apple Red Delicious 1'e giden hatalar 21 → 4'e, Lemon 1'e giden hatalar 21 → 0'a indi; ancak Banana 1'e giden hatalar 6 → 18'e, Kiwi 1'e gidenler 12 → 15'e çıktı.
+- Nectarine 1 seed 0'da tamamen düzeldi (8 → 0 hata).
+- Tanısal normalizasyon tek bir sınıfta tutarlı bir iyileşme sağlamadı; hatalar azaldı ama bazı karışıklıklar başka sınıflara kaydı.
+
+**Residual 32 px:** Seed 1 ve 2'de hiçbir sınıfta hata yok. Seed 0'da Nectarine 1 → Pear Red 1 (E3b 37, tanısal 37) ve Strawberry 1 → Kiwi 1 (E3b 34, tanısal 27). Residual'daki bütün E3b hataları seed 0'dan geliyor. Bu checkpoint, RGB referanslar içinde erken duran ve NLL'i diğer residual seed'lerin yaklaşık beş katı olan koşudur (yukarıdaki referans bölümü). Üç seed ile mimari etkisi seed etkisinden ayrılamaz; residual'ın daha dayanıklı olduğu sonucu çıkarılmaz.
+
+### Seed değişkenliği ve sınırlılıklar
+
+- Üç seed istatistiksel anlamlılık iddiası için yeterli değildir; ortalama farklar seed standart sapmasıyla birlikte, betimsel olarak okunmalıdır. MPS'te aynı seed bit düzeyinde aynı sonucu garanti etmez.
+- E3a validation'da doygun (F1 ve accuracy 1,0). Farklar yalnızca NLL'de ve çapraz koşul değerlendirmelerinde görülebiliyor.
+- `e3_residual_res64_ce_s2` erken durdu (epoch 3 seçildi) ve residual E3a 64 px NLL ortalamasını yükseltiyor (yukarıda). Residual RGB seed 0 referansı da erken durmuştu; residual'ın E3b sonuçlarındaki bütün kayıplar bu checkpoint'ten geliyor.
+- E3a − E3b farkı normalizasyon farkı nedeniyle tek başına çözünürlük etkisini göstermez; E3a − E3b tanısal karşılaştırması tamamlayıcı ve betimseldir.
+- Validation seti, her sınıf için train'deki aynı fiziksel meyvenin (Lemon 1'de iki limon) başka açılardan çekilmiş görüntülerinden oluşur (D5, D6). Sonuçlar yeni meyvelere veya gerçek dünya görüntülerine genelleme iddiası taşımaz; arka plan ve ışık kontrollüdür.
+- Düşük çözünürlük yapay olarak (BOX küçültme, bilinear büyütme) üretildi; gerçek düşük çözünürlüklü kameraların bozulmalarını (gürültü, sıkıştırma, bulanıklık) temsil etmez. Geometrik augmentation büyütülmüş 100 px görüntüye uygulandığı için düşük çözünürlüklü koşullar ek bir interpolasyon yumuşatması alır.
+- Resmî test setinde değerlendirme yapılmadı. Test sonuçları bütün modeller sabitlendikten sonra her checkpoint için bir kez üretilecektir.

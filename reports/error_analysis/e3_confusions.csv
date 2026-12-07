@@ -1,0 +1,37 @@
+model,seed,resolution,condition,run,eval_folder,true,pred,count
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Nectarine 1,Pear Red 1,5
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Nectarine 1,Peach 1,3
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Pineapple 1,Kiwi 1,9
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Strawberry 1,Pear Williams 1,8
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Strawberry 1,Pear Red 1,10
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Strawberry 1,Peach 1,19
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Strawberry 1,Banana 1,5
+baseline,0,32,E3b,e1sel_baseline_rgb_ce_s0,val_res32,Strawberry 1,Kiwi 1,27
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Pineapple 1,Kiwi 1,7
+baseline,0,32,E3b-diag,e1sel_baseline_rgb_ce_s0,val_res32_resstats,Strawberry 1,Kiwi 1,17
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Pineapple 1,Banana 1,4
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Strawberry 1,Pear Williams 1,7
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Strawberry 1,Pear Red 1,36
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Strawberry 1,Banana 1,25
+baseline,1,32,E3b,e1sel_baseline_rgb_ce_s1,val_res32,Strawberry 1,Kiwi 1,6
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Pineapple 1,Banana 1,1
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Strawberry 1,Pear Red 1,32
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Strawberry 1,Banana 1,23
+baseline,1,32,E3b-diag,e1sel_baseline_rgb_ce_s1,val_res32_resstats,Strawberry 1,Kiwi 1,10
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Pineapple 1,Apple Red Delicious 1,21
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Pineapple 1,Lemon 1,21
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Pineapple 1,Banana 1,6
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Pineapple 1,Kiwi 1,12
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Strawberry 1,Pear Williams 1,11
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Strawberry 1,Pear Red 1,37
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Strawberry 1,Cherry Rainier 1,5
+baseline,2,32,E3b,e1sel_baseline_rgb_ce_s2,val_res32,Strawberry 1,Banana 1,16
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Pineapple 1,Apple Red Delicious 1,4
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Pineapple 1,Banana 1,18
+baseline,2,32,E3b-diag,e1sel_baseline_rgb_ce_s2,val_res32_resstats,Pineapple 1,Kiwi 1,15
+residual,0,64,E3b,e1sel_residual_rgb_ce_s0,val_res64,Nectarine 1,Pear Red 1,20
+residual,0,64,E3b-diag,e1sel_residual_rgb_ce_s0,val_res64_resstats,Nectarine 1,Pear Red 1,27
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Nectarine 1,Pear Red 1,37
+residual,0,32,E3b,e1sel_residual_rgb_ce_s0,val_res32,Strawberry 1,Kiwi 1,34
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Nectarine 1,Pear Red 1,37
+residual,0,32,E3b-diag,e1sel_residual_rgb_ce_s0,val_res32_resstats,Strawberry 1,Kiwi 1,27
