@@ -1,0 +1,19 @@
+run,family,model,model_label,color,seed,true,pred,count
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,Lemon 1,Pear Williams 1,2
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,Mango 1,Nectarine 1,5
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,Avocado 1,Nectarine 1,22
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,Mango 1,Nectarine 1,17
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,Pear Williams 1,Apple Golden 1,30
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,Nectarine 1,Apple Golden 1,19
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,Nectarine 1,Peach 1,1
+e2_residual_gray_ce_s0,scratch,residual,Compact Residual CNN,gray,0,Cherry Rainier 1,Lemon 1,5
+e2_residual_gray_ce_s0,scratch,residual,Compact Residual CNN,gray,0,Lemon 1,Apple Golden 1,2
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,Pear Williams 1,Apple Golden 1,37
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,Cherry Rainier 1,Grape White 1,1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,Lemon 1,Pear Williams 1,2
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,Nectarine 1,Pear Red 1,9
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,Nectarine 1,Peach 1,11
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,Mango 1,Nectarine 1,1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,Avocado 1,Kiwi 1,1
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,Pear Williams 1,Apple Golden 1,1
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,Nectarine 1,Peach 1,12

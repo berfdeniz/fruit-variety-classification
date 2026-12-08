@@ -1,0 +1,179 @@
+run,family,model,model_label,color,seed,index,path,true_class,predicted_class
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,619,Training/Lemon 1/r_0_100.jpg,Lemon 1,Pear Williams 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,620,Training/Lemon 1/r_1_100.jpg,Lemon 1,Pear Williams 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1283,Training/Mango 1/r_175_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1284,Training/Mango 1/r_176_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1285,Training/Mango 1/r_177_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1286,Training/Mango 1/r_178_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1291,Training/Mango 1/r_183_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1562,Training/Avocado 1/r_100_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1563,Training/Avocado 1/r_101_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1564,Training/Avocado 1/r_102_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1565,Training/Avocado 1/r_103_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1566,Training/Avocado 1/r_104_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1567,Training/Avocado 1/r_105_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1568,Training/Avocado 1/r_106_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1569,Training/Avocado 1/r_107_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1570,Training/Avocado 1/r_108_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1571,Training/Avocado 1/r_109_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1572,Training/Avocado 1/r_110_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1573,Training/Avocado 1/r_111_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1574,Training/Avocado 1/r_112_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1575,Training/Avocado 1/r_113_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1576,Training/Avocado 1/r_114_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1577,Training/Avocado 1/r_115_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1578,Training/Avocado 1/r_116_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1581,Training/Avocado 1/r_119_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1582,Training/Avocado 1/r_120_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1583,Training/Avocado 1/r_121_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1584,Training/Avocado 1/r_122_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,1585,Training/Avocado 1/r_123_100.jpg,Avocado 1,Nectarine 1
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,1281,Training/Mango 1/r_173_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,1282,Training/Mango 1/r_174_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,1283,Training/Mango 1/r_175_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,1284,Training/Mango 1/r_176_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,1285,Training/Mango 1/r_177_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,1286,Training/Mango 1/r_178_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,1287,Training/Mango 1/r_179_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,1288,Training/Mango 1/r_180_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,1289,Training/Mango 1/r_181_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,1290,Training/Mango 1/r_182_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,1291,Training/Mango 1/r_183_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,1292,Training/Mango 1/r_184_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,1293,Training/Mango 1/r_185_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,1294,Training/Mango 1/r_186_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,1295,Training/Mango 1/r_187_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,1297,Training/Mango 1/r_189_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,1299,Training/Mango 1/r_191_100.jpg,Mango 1,Nectarine 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,258,Training/Pear Williams 1/r_71_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,259,Training/Pear Williams 1/r_72_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,260,Training/Pear Williams 1/r_73_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,261,Training/Pear Williams 1/r_74_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,262,Training/Pear Williams 1/r_75_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,263,Training/Pear Williams 1/r_76_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,264,Training/Pear Williams 1/r_77_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,265,Training/Pear Williams 1/r_78_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,266,Training/Pear Williams 1/r_79_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,267,Training/Pear Williams 1/r_80_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,268,Training/Pear Williams 1/r_81_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,269,Training/Pear Williams 1/r_82_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,270,Training/Pear Williams 1/r_83_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,271,Training/Pear Williams 1/r_84_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,272,Training/Pear Williams 1/r_85_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,273,Training/Pear Williams 1/r_86_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,274,Training/Pear Williams 1/r_87_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,275,Training/Pear Williams 1/r_88_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,276,Training/Pear Williams 1/r_89_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,278,Training/Pear Williams 1/r_91_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,280,Training/Pear Williams 1/r_93_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,281,Training/Pear Williams 1/r_94_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,282,Training/Pear Williams 1/r_95_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,283,Training/Pear Williams 1/r_96_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,284,Training/Pear Williams 1/r_97_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,285,Training/Pear Williams 1/r_98_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,286,Training/Pear Williams 1/r_99_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,287,Training/Pear Williams 1/r_100_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,288,Training/Pear Williams 1/r_101_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,289,Training/Pear Williams 1/r_102_100.jpg,Pear Williams 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1031,Training/Nectarine 1/105_100.jpg,Nectarine 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1032,Training/Nectarine 1/106_100.jpg,Nectarine 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1037,Training/Nectarine 1/111_100.jpg,Nectarine 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1045,Training/Nectarine 1/119_100.jpg,Nectarine 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1047,Training/Nectarine 1/121_100.jpg,Nectarine 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1048,Training/Nectarine 1/122_100.jpg,Nectarine 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1049,Training/Nectarine 1/123_100.jpg,Nectarine 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1050,Training/Nectarine 1/124_100.jpg,Nectarine 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1051,Training/Nectarine 1/125_100.jpg,Nectarine 1,Peach 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1052,Training/Nectarine 1/126_100.jpg,Nectarine 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1053,Training/Nectarine 1/127_100.jpg,Nectarine 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1054,Training/Nectarine 1/128_100.jpg,Nectarine 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1055,Training/Nectarine 1/129_100.jpg,Nectarine 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1056,Training/Nectarine 1/130_100.jpg,Nectarine 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1057,Training/Nectarine 1/131_100.jpg,Nectarine 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1058,Training/Nectarine 1/132_100.jpg,Nectarine 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1059,Training/Nectarine 1/133_100.jpg,Nectarine 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1060,Training/Nectarine 1/134_100.jpg,Nectarine 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1061,Training/Nectarine 1/135_100.jpg,Nectarine 1,Apple Golden 1
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,1062,Training/Nectarine 1/136_100.jpg,Nectarine 1,Apple Golden 1
+e2_residual_gray_ce_s0,scratch,residual,Compact Residual CNN,gray,0,471,Training/Cherry Rainier 1/123_100.jpg,Cherry Rainier 1,Lemon 1
+e2_residual_gray_ce_s0,scratch,residual,Compact Residual CNN,gray,0,545,Training/Cherry Rainier 1/r_83_100.jpg,Cherry Rainier 1,Lemon 1
+e2_residual_gray_ce_s0,scratch,residual,Compact Residual CNN,gray,0,546,Training/Cherry Rainier 1/r_84_100.jpg,Cherry Rainier 1,Lemon 1
+e2_residual_gray_ce_s0,scratch,residual,Compact Residual CNN,gray,0,547,Training/Cherry Rainier 1/r_85_100.jpg,Cherry Rainier 1,Lemon 1
+e2_residual_gray_ce_s0,scratch,residual,Compact Residual CNN,gray,0,548,Training/Cherry Rainier 1/r_87_100.jpg,Cherry Rainier 1,Lemon 1
+e2_residual_gray_ce_s0,scratch,residual,Compact Residual CNN,gray,0,619,Training/Lemon 1/r_0_100.jpg,Lemon 1,Apple Golden 1
+e2_residual_gray_ce_s0,scratch,residual,Compact Residual CNN,gray,0,620,Training/Lemon 1/r_1_100.jpg,Lemon 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,221,Training/Pear Williams 1/6_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,222,Training/Pear Williams 1/7_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,223,Training/Pear Williams 1/8_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,224,Training/Pear Williams 1/9_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,225,Training/Pear Williams 1/10_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,226,Training/Pear Williams 1/11_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,227,Training/Pear Williams 1/12_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,228,Training/Pear Williams 1/13_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,229,Training/Pear Williams 1/14_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,230,Training/Pear Williams 1/15_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,231,Training/Pear Williams 1/16_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,232,Training/Pear Williams 1/17_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,233,Training/Pear Williams 1/18_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,234,Training/Pear Williams 1/19_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,235,Training/Pear Williams 1/20_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,236,Training/Pear Williams 1/21_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,237,Training/Pear Williams 1/22_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,238,Training/Pear Williams 1/23_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,239,Training/Pear Williams 1/24_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,240,Training/Pear Williams 1/25_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,241,Training/Pear Williams 1/310_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,242,Training/Pear Williams 1/311_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,243,Training/Pear Williams 1/313_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,244,Training/Pear Williams 1/314_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,245,Training/Pear Williams 1/315_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,246,Training/Pear Williams 1/316_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,247,Training/Pear Williams 1/317_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,248,Training/Pear Williams 1/318_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,249,Training/Pear Williams 1/319_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,250,Training/Pear Williams 1/320_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,251,Training/Pear Williams 1/321_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,252,Training/Pear Williams 1/322_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,253,Training/Pear Williams 1/323_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,254,Training/Pear Williams 1/324_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,255,Training/Pear Williams 1/325_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,256,Training/Pear Williams 1/326_100.jpg,Pear Williams 1,Apple Golden 1
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,257,Training/Pear Williams 1/327_100.jpg,Pear Williams 1,Apple Golden 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,471,Training/Cherry Rainier 1/123_100.jpg,Cherry Rainier 1,Grape White 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,619,Training/Lemon 1/r_0_100.jpg,Lemon 1,Pear Williams 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,620,Training/Lemon 1/r_1_100.jpg,Lemon 1,Pear Williams 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1026,Training/Nectarine 1/100_100.jpg,Nectarine 1,Pear Red 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1027,Training/Nectarine 1/101_100.jpg,Nectarine 1,Pear Red 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1028,Training/Nectarine 1/102_100.jpg,Nectarine 1,Pear Red 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1029,Training/Nectarine 1/103_100.jpg,Nectarine 1,Peach 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1030,Training/Nectarine 1/104_100.jpg,Nectarine 1,Peach 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1031,Training/Nectarine 1/105_100.jpg,Nectarine 1,Pear Red 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1032,Training/Nectarine 1/106_100.jpg,Nectarine 1,Pear Red 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1033,Training/Nectarine 1/107_100.jpg,Nectarine 1,Pear Red 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1037,Training/Nectarine 1/111_100.jpg,Nectarine 1,Pear Red 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1038,Training/Nectarine 1/112_100.jpg,Nectarine 1,Pear Red 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1039,Training/Nectarine 1/113_100.jpg,Nectarine 1,Peach 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1040,Training/Nectarine 1/114_100.jpg,Nectarine 1,Peach 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1042,Training/Nectarine 1/116_100.jpg,Nectarine 1,Pear Red 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1054,Training/Nectarine 1/128_100.jpg,Nectarine 1,Peach 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1055,Training/Nectarine 1/129_100.jpg,Nectarine 1,Peach 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1057,Training/Nectarine 1/131_100.jpg,Nectarine 1,Peach 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1058,Training/Nectarine 1/132_100.jpg,Nectarine 1,Peach 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1059,Training/Nectarine 1/133_100.jpg,Nectarine 1,Peach 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1060,Training/Nectarine 1/134_100.jpg,Nectarine 1,Peach 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1062,Training/Nectarine 1/136_100.jpg,Nectarine 1,Peach 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1288,Training/Mango 1/r_180_100.jpg,Mango 1,Nectarine 1
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,1537,Training/Avocado 1/3_100.jpg,Avocado 1,Kiwi 1
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,264,Training/Pear Williams 1/r_77_100.jpg,Pear Williams 1,Apple Golden 1
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,1026,Training/Nectarine 1/100_100.jpg,Nectarine 1,Peach 1
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,1030,Training/Nectarine 1/104_100.jpg,Nectarine 1,Peach 1
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,1031,Training/Nectarine 1/105_100.jpg,Nectarine 1,Peach 1
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,1032,Training/Nectarine 1/106_100.jpg,Nectarine 1,Peach 1
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,1033,Training/Nectarine 1/107_100.jpg,Nectarine 1,Peach 1
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,1035,Training/Nectarine 1/109_100.jpg,Nectarine 1,Peach 1
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,1036,Training/Nectarine 1/110_100.jpg,Nectarine 1,Peach 1
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,1037,Training/Nectarine 1/111_100.jpg,Nectarine 1,Peach 1
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,1038,Training/Nectarine 1/112_100.jpg,Nectarine 1,Peach 1
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,1039,Training/Nectarine 1/113_100.jpg,Nectarine 1,Peach 1
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,1040,Training/Nectarine 1/114_100.jpg,Nectarine 1,Peach 1
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,1042,Training/Nectarine 1/116_100.jpg,Nectarine 1,Peach 1

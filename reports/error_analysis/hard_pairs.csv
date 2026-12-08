@@ -1,43 +1,91 @@
-run,class_a,class_b,a_as_b,b_as_a,a_support,b_support
-e1_baseline_rgb_ce_s0,Peach 1,Nectarine 1,0,0,74,74
-e1_baseline_rgb_ce_s0,Lemon 1,Lemon Meyer 1,0,0,74,74
-e1_baseline_rgb_ce_s0,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
-e1_baseline_rgb_ce_s0,Apple Golden 1,Pear Williams 1,0,0,73,74
-e1_baseline_rgb_ce_s0,Cherry 1,Plum 1,0,0,74,68
-e1_baseline_rgb_ce_s0,Grape Blue 1,Plum 1,0,0,148,68
-e1_baseline_rgb_ce_s1,Peach 1,Nectarine 1,0,0,74,74
-e1_baseline_rgb_ce_s1,Lemon 1,Lemon Meyer 1,0,0,74,74
-e1_baseline_rgb_ce_s1,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
-e1_baseline_rgb_ce_s1,Apple Golden 1,Pear Williams 1,0,0,73,74
-e1_baseline_rgb_ce_s1,Cherry 1,Plum 1,0,0,74,68
-e1_baseline_rgb_ce_s1,Grape Blue 1,Plum 1,0,0,148,68
-e1_baseline_rgb_ce_s2,Peach 1,Nectarine 1,0,0,74,74
-e1_baseline_rgb_ce_s2,Lemon 1,Lemon Meyer 1,0,0,74,74
-e1_baseline_rgb_ce_s2,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
-e1_baseline_rgb_ce_s2,Apple Golden 1,Pear Williams 1,0,0,73,74
-e1_baseline_rgb_ce_s2,Cherry 1,Plum 1,0,0,74,68
-e1_baseline_rgb_ce_s2,Grape Blue 1,Plum 1,0,0,148,68
-e1_residual_rgb_ce_s0,Peach 1,Nectarine 1,0,0,74,74
-e1_residual_rgb_ce_s0,Lemon 1,Lemon Meyer 1,0,0,74,74
-e1_residual_rgb_ce_s0,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
-e1_residual_rgb_ce_s0,Apple Golden 1,Pear Williams 1,0,0,73,74
-e1_residual_rgb_ce_s0,Cherry 1,Plum 1,0,0,74,68
-e1_residual_rgb_ce_s0,Grape Blue 1,Plum 1,0,0,148,68
-e1_residual_rgb_ce_s1,Peach 1,Nectarine 1,0,0,74,74
-e1_residual_rgb_ce_s1,Lemon 1,Lemon Meyer 1,0,0,74,74
-e1_residual_rgb_ce_s1,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
-e1_residual_rgb_ce_s1,Apple Golden 1,Pear Williams 1,0,0,73,74
-e1_residual_rgb_ce_s1,Cherry 1,Plum 1,0,0,74,68
-e1_residual_rgb_ce_s1,Grape Blue 1,Plum 1,0,0,148,68
-e1_residual_rgb_ce_s2,Peach 1,Nectarine 1,0,0,74,74
-e1_residual_rgb_ce_s2,Lemon 1,Lemon Meyer 1,0,0,74,74
-e1_residual_rgb_ce_s2,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
-e1_residual_rgb_ce_s2,Apple Golden 1,Pear Williams 1,0,0,73,74
-e1_residual_rgb_ce_s2,Cherry 1,Plum 1,0,0,74,68
-e1_residual_rgb_ce_s2,Grape Blue 1,Plum 1,0,0,148,68
-e4_residual_rgb_jitter_ce_s0,Peach 1,Nectarine 1,2,0,74,74
-e4_residual_rgb_jitter_ce_s0,Lemon 1,Lemon Meyer 1,0,0,74,74
-e4_residual_rgb_jitter_ce_s0,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
-e4_residual_rgb_jitter_ce_s0,Apple Golden 1,Pear Williams 1,0,0,73,74
-e4_residual_rgb_jitter_ce_s0,Cherry 1,Plum 1,0,0,74,68
-e4_residual_rgb_jitter_ce_s0,Grape Blue 1,Plum 1,0,0,148,68
+run,family,model,model_label,color,seed,class_a,class_b,a_as_b,b_as_a,a_support,b_support
+e1sel_baseline_rgb_ce_s0,scratch,baseline,Baseline CNN,rgb,0,Peach 1,Nectarine 1,0,0,74,74
+e1sel_baseline_rgb_ce_s0,scratch,baseline,Baseline CNN,rgb,0,Lemon 1,Lemon Meyer 1,0,0,74,74
+e1sel_baseline_rgb_ce_s0,scratch,baseline,Baseline CNN,rgb,0,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e1sel_baseline_rgb_ce_s0,scratch,baseline,Baseline CNN,rgb,0,Apple Golden 1,Pear Williams 1,0,0,73,74
+e1sel_baseline_rgb_ce_s0,scratch,baseline,Baseline CNN,rgb,0,Cherry 1,Plum 1,0,0,74,68
+e1sel_baseline_rgb_ce_s0,scratch,baseline,Baseline CNN,rgb,0,Grape Blue 1,Plum 1,0,0,148,68
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,Peach 1,Nectarine 1,0,0,74,74
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,Lemon 1,Lemon Meyer 1,0,0,74,74
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,Apple Golden 1,Pear Williams 1,0,0,73,74
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,Cherry 1,Plum 1,0,0,74,68
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,Grape Blue 1,Plum 1,0,0,148,68
+e1sel_baseline_rgb_ce_s1,scratch,baseline,Baseline CNN,rgb,1,Peach 1,Nectarine 1,0,0,74,74
+e1sel_baseline_rgb_ce_s1,scratch,baseline,Baseline CNN,rgb,1,Lemon 1,Lemon Meyer 1,0,0,74,74
+e1sel_baseline_rgb_ce_s1,scratch,baseline,Baseline CNN,rgb,1,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e1sel_baseline_rgb_ce_s1,scratch,baseline,Baseline CNN,rgb,1,Apple Golden 1,Pear Williams 1,0,0,73,74
+e1sel_baseline_rgb_ce_s1,scratch,baseline,Baseline CNN,rgb,1,Cherry 1,Plum 1,0,0,74,68
+e1sel_baseline_rgb_ce_s1,scratch,baseline,Baseline CNN,rgb,1,Grape Blue 1,Plum 1,0,0,148,68
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,Peach 1,Nectarine 1,0,0,74,74
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,Lemon 1,Lemon Meyer 1,0,0,74,74
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,Apple Golden 1,Pear Williams 1,0,0,73,74
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,Cherry 1,Plum 1,0,0,74,68
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,Grape Blue 1,Plum 1,0,0,148,68
+e1sel_baseline_rgb_ce_s2,scratch,baseline,Baseline CNN,rgb,2,Peach 1,Nectarine 1,0,0,74,74
+e1sel_baseline_rgb_ce_s2,scratch,baseline,Baseline CNN,rgb,2,Lemon 1,Lemon Meyer 1,0,0,74,74
+e1sel_baseline_rgb_ce_s2,scratch,baseline,Baseline CNN,rgb,2,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e1sel_baseline_rgb_ce_s2,scratch,baseline,Baseline CNN,rgb,2,Apple Golden 1,Pear Williams 1,0,0,73,74
+e1sel_baseline_rgb_ce_s2,scratch,baseline,Baseline CNN,rgb,2,Cherry 1,Plum 1,0,0,74,68
+e1sel_baseline_rgb_ce_s2,scratch,baseline,Baseline CNN,rgb,2,Grape Blue 1,Plum 1,0,0,148,68
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,Peach 1,Nectarine 1,0,1,74,74
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,Lemon 1,Lemon Meyer 1,0,0,74,74
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,Apple Golden 1,Pear Williams 1,0,30,73,74
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,Cherry 1,Plum 1,0,0,74,68
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,Grape Blue 1,Plum 1,0,0,148,68
+e1sel_residual_rgb_ce_s0,scratch,residual,Compact Residual CNN,rgb,0,Peach 1,Nectarine 1,0,0,74,74
+e1sel_residual_rgb_ce_s0,scratch,residual,Compact Residual CNN,rgb,0,Lemon 1,Lemon Meyer 1,0,0,74,74
+e1sel_residual_rgb_ce_s0,scratch,residual,Compact Residual CNN,rgb,0,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e1sel_residual_rgb_ce_s0,scratch,residual,Compact Residual CNN,rgb,0,Apple Golden 1,Pear Williams 1,0,0,73,74
+e1sel_residual_rgb_ce_s0,scratch,residual,Compact Residual CNN,rgb,0,Cherry 1,Plum 1,0,0,74,68
+e1sel_residual_rgb_ce_s0,scratch,residual,Compact Residual CNN,rgb,0,Grape Blue 1,Plum 1,0,0,148,68
+e2_residual_gray_ce_s0,scratch,residual,Compact Residual CNN,gray,0,Peach 1,Nectarine 1,0,0,74,74
+e2_residual_gray_ce_s0,scratch,residual,Compact Residual CNN,gray,0,Lemon 1,Lemon Meyer 1,0,0,74,74
+e2_residual_gray_ce_s0,scratch,residual,Compact Residual CNN,gray,0,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e2_residual_gray_ce_s0,scratch,residual,Compact Residual CNN,gray,0,Apple Golden 1,Pear Williams 1,0,0,73,74
+e2_residual_gray_ce_s0,scratch,residual,Compact Residual CNN,gray,0,Cherry 1,Plum 1,0,0,74,68
+e2_residual_gray_ce_s0,scratch,residual,Compact Residual CNN,gray,0,Grape Blue 1,Plum 1,0,0,148,68
+e1sel_residual_rgb_ce_s1,scratch,residual,Compact Residual CNN,rgb,1,Peach 1,Nectarine 1,0,0,74,74
+e1sel_residual_rgb_ce_s1,scratch,residual,Compact Residual CNN,rgb,1,Lemon 1,Lemon Meyer 1,0,0,74,74
+e1sel_residual_rgb_ce_s1,scratch,residual,Compact Residual CNN,rgb,1,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e1sel_residual_rgb_ce_s1,scratch,residual,Compact Residual CNN,rgb,1,Apple Golden 1,Pear Williams 1,0,0,73,74
+e1sel_residual_rgb_ce_s1,scratch,residual,Compact Residual CNN,rgb,1,Cherry 1,Plum 1,0,0,74,68
+e1sel_residual_rgb_ce_s1,scratch,residual,Compact Residual CNN,rgb,1,Grape Blue 1,Plum 1,0,0,148,68
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,Peach 1,Nectarine 1,0,0,74,74
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,Lemon 1,Lemon Meyer 1,0,0,74,74
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,Apple Golden 1,Pear Williams 1,0,37,73,74
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,Cherry 1,Plum 1,0,0,74,68
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,Grape Blue 1,Plum 1,0,0,148,68
+e1sel_residual_rgb_ce_s2,scratch,residual,Compact Residual CNN,rgb,2,Peach 1,Nectarine 1,0,0,74,74
+e1sel_residual_rgb_ce_s2,scratch,residual,Compact Residual CNN,rgb,2,Lemon 1,Lemon Meyer 1,0,0,74,74
+e1sel_residual_rgb_ce_s2,scratch,residual,Compact Residual CNN,rgb,2,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e1sel_residual_rgb_ce_s2,scratch,residual,Compact Residual CNN,rgb,2,Apple Golden 1,Pear Williams 1,0,0,73,74
+e1sel_residual_rgb_ce_s2,scratch,residual,Compact Residual CNN,rgb,2,Cherry 1,Plum 1,0,0,74,68
+e1sel_residual_rgb_ce_s2,scratch,residual,Compact Residual CNN,rgb,2,Grape Blue 1,Plum 1,0,0,148,68
+e2_residual_gray_ce_s2,scratch,residual,Compact Residual CNN,gray,2,Peach 1,Nectarine 1,0,0,74,74
+e2_residual_gray_ce_s2,scratch,residual,Compact Residual CNN,gray,2,Lemon 1,Lemon Meyer 1,0,0,74,74
+e2_residual_gray_ce_s2,scratch,residual,Compact Residual CNN,gray,2,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e2_residual_gray_ce_s2,scratch,residual,Compact Residual CNN,gray,2,Apple Golden 1,Pear Williams 1,0,0,73,74
+e2_residual_gray_ce_s2,scratch,residual,Compact Residual CNN,gray,2,Cherry 1,Plum 1,0,0,74,68
+e2_residual_gray_ce_s2,scratch,residual,Compact Residual CNN,gray,2,Grape Blue 1,Plum 1,0,0,148,68
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,Peach 1,Nectarine 1,0,11,74,74
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,Lemon 1,Lemon Meyer 1,0,0,74,74
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,Apple Golden 1,Pear Williams 1,0,0,73,74
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,Cherry 1,Plum 1,0,0,74,68
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,Grape Blue 1,Plum 1,0,0,148,68
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,Peach 1,Nectarine 1,0,12,74,74
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,Lemon 1,Lemon Meyer 1,0,0,74,74
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,Apple Golden 1,Pear Williams 1,0,1,73,74
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,Cherry 1,Plum 1,0,0,74,68
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,Grape Blue 1,Plum 1,0,0,148,68
+e2_resnet50_gray_ce_s0,pretrained,resnet50,ResNet50,gray,0,Peach 1,Nectarine 1,0,0,74,74
+e2_resnet50_gray_ce_s0,pretrained,resnet50,ResNet50,gray,0,Lemon 1,Lemon Meyer 1,0,0,74,74
+e2_resnet50_gray_ce_s0,pretrained,resnet50,ResNet50,gray,0,Apple Golden 1,Apple Granny Smith 1,0,0,73,74
+e2_resnet50_gray_ce_s0,pretrained,resnet50,ResNet50,gray,0,Apple Golden 1,Pear Williams 1,0,0,73,74
+e2_resnet50_gray_ce_s0,pretrained,resnet50,ResNet50,gray,0,Cherry 1,Plum 1,0,0,74,68
+e2_resnet50_gray_ce_s0,pretrained,resnet50,ResNet50,gray,0,Grape Blue 1,Plum 1,0,0,148,68
