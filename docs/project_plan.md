@@ -64,17 +64,9 @@ Reference condition: RGB, native 100 px, no color augmentation. One factor chang
 
 Seeds: 3 for scratch models, 1 (seed 0) for pretrained models.
 
-## 5. Task allocation
+## 5. Team and contributions
 
-| Person A | Person B |
-|---|---|
-| Environment, repo structure ✅ | Validation split, leakage tests, `dataset_decisions.md` (done by A at the team's request ✅) |
-| Download 20 classes ✅, EDA (incl. period/buffer analysis) ✅ | Transforms (normalization, grayscale, low-res, ColorJitter) |
-| `train.py`, `evaluate.py`, shared interface ✅ | Baseline CNN + compact residual CNN, E1 (incl. CE vs weighted CE) |
-| Pretrained models + transfer learning, E1 | E4 color augmentation |
-| E2 grayscale, E3 resolution | Similar-variety error analysis |
-| Comparison tables and figures | |
-| Report and presentation (shared) | Report and presentation (shared) |
+The four team members and what each of them did are listed in [docs/contributions.md](contributions.md).
 
 ## 6. Roadmap
 
@@ -87,4 +79,6 @@ Seeds: 3 for scratch models, 1 (seed 0) for pretrained models.
 7. ✅ Pretrained models (E1): MobileNetV2, EfficientNetB0, ResNet50 (`docs/pretrained_models.md`)
 8. ✅ E2, E3, E4 (`docs/experiment_log.md`)
 9. ✅ Official test evaluation (`docs/test_results.md`), error analysis (`docs/error_analysis.md`), tables and figures (`reports/`)
-10. ⏳ Report, presentation, contributions record
+10. ✅ Published weights (release `weights-v1`, `python -m fruitcls.weights`), demo (`python -m fruitcls.predict`),
+    model size and inference time (`docs/benchmark.md`), contributions record (`docs/contributions.md`)
+11. ⏳ Report and presentation (kept outside the repository)
