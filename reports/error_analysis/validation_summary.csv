@@ -1,8 +1,16 @@
-run,images,errors
-e1_baseline_rgb_ce_s0,1599,0
-e1_baseline_rgb_ce_s1,1599,0
-e1_baseline_rgb_ce_s2,1599,0
-e1_residual_rgb_ce_s0,1599,0
-e1_residual_rgb_ce_s1,1599,0
-e1_residual_rgb_ce_s2,1599,0
-e4_residual_rgb_jitter_ce_s0,1599,46
+run,family,model,model_label,color,seed,checkpoint_epoch,images,errors,accuracy,macro_f1
+e1sel_baseline_rgb_ce_s0,scratch,baseline,Baseline CNN,rgb,0,10,1599,0,1.0,1.0
+e2_baseline_gray_ce_s0,scratch,baseline,Baseline CNN,gray,0,9,1599,29,0.981863664790494,0.9790006791787615
+e1sel_baseline_rgb_ce_s1,scratch,baseline,Baseline CNN,rgb,1,17,1599,0,1.0,1.0
+e2_baseline_gray_ce_s1,scratch,baseline,Baseline CNN,gray,1,11,1599,17,0.9893683552220137,0.9883599352301642
+e1sel_baseline_rgb_ce_s2,scratch,baseline,Baseline CNN,rgb,2,12,1599,0,1.0,1.0
+e2_baseline_gray_ce_s2,scratch,baseline,Baseline CNN,gray,2,16,1599,50,0.9687304565353346,0.9665759625593191
+e1sel_residual_rgb_ce_s0,scratch,residual,Compact Residual CNN,rgb,0,13,1599,0,1.0,1.0
+e2_residual_gray_ce_s0,scratch,residual,Compact Residual CNN,gray,0,16,1599,7,0.9956222639149468,0.9958543697969034
+e1sel_residual_rgb_ce_s1,scratch,residual,Compact Residual CNN,rgb,1,17,1599,0,1.0,1.0
+e2_residual_gray_ce_s1,scratch,residual,Compact Residual CNN,gray,1,12,1599,37,0.9768605378361476,0.973224043715847
+e1sel_residual_rgb_ce_s2,scratch,residual,Compact Residual CNN,rgb,2,15,1599,0,1.0,1.0
+e2_residual_gray_ce_s2,scratch,residual,Compact Residual CNN,gray,2,15,1599,0,1.0,1.0
+e2_mobilenet_v2_gray_ce_s0,pretrained,mobilenet_v2,MobileNetV2,gray,0,5,1599,25,0.9843652282676673,0.9832929136931551
+e2_efficientnet_b0_gray_ce_s0,pretrained,efficientnet_b0,EfficientNetB0,gray,0,12,1599,13,0.991869918699187,0.9911579631852743
+e2_resnet50_gray_ce_s0,pretrained,resnet50,ResNet50,gray,0,14,1599,0,1.0,1.0

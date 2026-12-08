@@ -11,10 +11,10 @@ Status legend: ✅ done · 🔄 in progress · ⏳ pending
 | Classes | 20 classes listed in `configs/classes.yaml` (10,590 train / 3,552 test) |
 | Official folders | `Training/` and `Test/` kept unchanged; test is used only for final evaluation |
 | Class imbalance | No capping, no data deletion. Imbalance (max/min ≈ 2.3, Grape Blue 984 vs Avocado 427) is reported |
-| Loss function | Baseline stage compares standard CE vs class-weighted CE (weights from training split only), same model and settings; the one with higher validation macro-F1 is fixed for all later experiments. No weighted sampler, no combination of balancing methods |
+| Loss function | Baseline stage compares standard CE vs class-weighted CE (weights from training split only), same model and settings; the one with higher validation macro-F1 is fixed for all later experiments. No weighted sampler, no combination of balancing methods. **Outcome:** standard CE, chosen by the predefined rule (macro-F1 tie, lower class-balanced validation NLL); no superiority over weighted CE is claimed, see `docs/dataset_decisions.md` D3 |
 | Validation | Circular angular sector + per-video buffer `max(B50_RMSE, B50_corr)` + empirical near-duplicate exclusion; implemented (`splits/split.csv`: 7,609 train / 1,599 val / 1,382 unused), see `docs/dataset_decisions.md` D7 |
 | Primary metric | Macro-F1 (plus accuracy, per-class P/R/F1, confusion matrix) |
-| Checkpointing | Best checkpoint by validation macro-F1 |
+| Checkpointing | Best checkpoint by validation macro-F1. Since 2026-12-06 a difference < 0.001 is a tie, broken by the lower class-balanced validation NLL, then the earlier epoch (`docs/dataset_decisions.md` D3); final comparisons use runs trained under this rule |
 
 ## 2. Selected classes
 
@@ -62,7 +62,7 @@ Reference condition: RGB, native 100 px, no color augmentation. One factor chang
 | E3 | Resolution 64 / 32 px (area down, bilinear up): train+test low; high-trained on low test | baseline, residual, EfficientNetB0 |
 | E4 | Color augmentation (ColorJitter b=0.3 c=0.3 s=0.3 h=0.05) on/off; clean and color-shifted test | baseline, residual, EfficientNetB0 |
 
-Seeds: 3 for scratch models, 1 for pretrained models (more if time allows).
+Seeds: 3 for scratch models, 1 (seed 0) for pretrained models.
 
 ## 5. Task allocation
 
@@ -81,10 +81,10 @@ Seeds: 3 for scratch models, 1 for pretrained models (more if time allows).
 1. ✅ Environment (`.venv`, `requirements.txt`), repo structure, download + integrity tests
 2. ✅ EDA (`docs/eda_report.md`, `reports/figures/`), validation recommendation approved
 3. ✅ Validation split + automated leakage tests + `dataset_decisions.md` D7
-4. ⏳ Data pipeline and transforms, visual check of processed samples
-5. 🔄 Shared interface (`docs/interface.md`), `train.py`, `evaluate.py` ✅ (tested on synthetic data); smoke test on real data waits for B1–B2
-6. ⏳ Baseline CNN (CE vs weighted CE), residual CNN
-7. ⏳ Pretrained models (E1)
-8. ⏳ E2, E3, E4
-9. ⏳ Evaluation, error analysis, tables, figures
+4. ✅ Data pipeline and transforms, visual check of processed samples (`docs/transforms.md`, figure 11)
+5. ✅ Shared interface (`docs/interface.md`), `train.py`, `evaluate.py`; smoke test on real data (B4, `docs/experiment_log.md`)
+6. ✅ Baseline CNN (CE vs weighted CE, decision `ce`, D3), residual CNN (`docs/scratch_models.md`)
+7. ✅ Pretrained models (E1): MobileNetV2, EfficientNetB0, ResNet50 (`docs/pretrained_models.md`)
+8. ✅ E2, E3, E4 (`docs/experiment_log.md`)
+9. ✅ Official test evaluation (`docs/test_results.md`), error analysis (`docs/error_analysis.md`), tables and figures (`reports/`)
 10. ⏳ Report, presentation, contributions record
