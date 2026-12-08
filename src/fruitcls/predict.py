@@ -83,7 +83,7 @@ def top_k(probabilities, class_names, k):
 
 def plot_predictions(loaded, images, names, rankings, path):
     fig, axes = plt.subplots(len(images), 2, figsize=(8.2, 2.1 * len(images)), squeeze=False,
-                             gridspec_kw=dict(width_ratios=[1, 2.4]))
+                             gridspec_kw=dict(width_ratios=[1, 2.4]), layout="constrained")
     for (image_ax, bar_ax), image, name, ranking in zip(axes, images, names, rankings):
         image_ax.imshow(loaded.display(image).permute(1, 2, 0).numpy())
         image_ax.set_axis_off()
@@ -105,7 +105,6 @@ def plot_predictions(loaded, images, names, rankings, path):
             bar_ax.spines[side].set_color(TEXT)
     changed = {k: v for k, v in loaded.cfg["data"].items() if k in DEMO_OVERRIDES}
     fig.suptitle(f"{loaded.name}  ({', '.join(f'{k}={v}' for k, v in changed.items())})", fontsize=9, color=TEXT)
-    fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
 
