@@ -1,0 +1,12 @@
+{
+  "measured_at": "2026-12-08T03:22:45+00:00",
+  "chip": "Apple M2",
+  "memory_gb": 16.0,
+  "os": "macOS-15.5-arm64-arm-64bit",
+  "python": "3.11.2",
+  "torch": "2.15.0",
+  "torchvision": "0.29.2",
+  "cpu_threads": 4,
+  "mps_available": true,
+  "power_source": "AC Power"
+}

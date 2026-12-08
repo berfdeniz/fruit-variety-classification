@@ -52,6 +52,56 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
+## Model weights
+
+The checkpoints of the 39 final models (the ones evaluated on the official test set) are published as assets of the
+GitHub release [`weights-v1`](https://github.com/berfdeniz/fruit-variety-classification/releases/tag/weights-v1):
+one file per run, 306 MB in total (scratch CNNs about 1 MB, MobileNetV2 9 MB, EfficientNetB0 16 MB, ResNet50 90 MB).
+
+```bash
+python -m fruitcls.weights download --run e1sel_baseline_rgb_ce_s0   # one run
+python -m fruitcls.weights download                                  # all 39 final runs
+python -m fruitcls.weights verify                                    # check local files
+```
+
+Each file is checked against the size and SHA-256 in `results/checkpoints.csv` and saved as
+`results/runs/<run>/best.pt`; an existing file with different content is never overwritten. With the weights in place,
+the evaluation commands below work without retraining (they still need the dataset). The normalization of every run is
+stored in `results/runs/<run>/normalization.json` (training-split statistics for the scratch CNNs, ImageNet mean/std
+for the pretrained ones), so the demo does not need the dataset.
+
+## Demo
+
+Predict the class of an unseen image with a saved model:
+
+```bash
+python -m fruitcls.weights download --run e1sel_baseline_rgb_ce_s0
+python -m fruitcls.predict --run results/runs/e1sel_baseline_rgb_ce_s0 --image demo/samples/Peach_1__3_100.jpg
+```
+
+```
+demo/samples/Peach_1__3_100.jpg
+  1. Peach 1                   99.94%
+  2. Nectarine 1                0.02%
+  3. Pear Red 1                 0.01%
+  4. ...
+```
+
+- `--image` accepts several files; `--top` sets the number of classes shown; `--save figure.png` writes the images
+  with their predictions; `--device` selects `cpu` (default), `mps`, `cuda` or `auto`. Any run directory works.
+- `--set data.color=gray`, `--set data.resolution=32` or `--set data.color_shift=e4` shows the same image under an
+  experimental condition. For example, the RGB baseline above predicts Grape Blue 1 for the same peach in grayscale,
+  which is the E2b failure seen in the test results.
+- [`demo/samples/`](demo/samples/README.md) holds 20 unmodified test images, one per class, chosen by a fixed rule
+  (first test image of each class in `splits/split.csv`).
+- The demo uses the deterministic evaluation preprocessing. On validation images it reproduces the saved predictions
+  exactly (all 1,599 images for seven run/condition pairs, including grayscale, colour-shift and 32 px inputs;
+  `tests/test_predict.py` repeats this on a subset when the dataset and checkpoints are present).
+- The README example uses the Baseline CNN, RGB, seed 0: all five RGB reference models reach validation macro-F1
+  1.000, and this one is the smallest and fastest.
+- Images that are not 100×100 are resized with a warning. The models were trained on one fruit per class on a white
+  background; predictions for photographs of other fruits or scenes are not supported by any of our results.
+
 ## Data
 
 Downloads only the 20 selected class folders (official `Training/` and `Test/` layout, unchanged) into
@@ -115,6 +165,24 @@ The official test evaluation (`--split test --final`) has already been run once 
 (76 evaluations, logged in `results/test_evaluations.csv`). Do not run it again: `evaluate.py` overwrites existing
 evaluation folders, and test results must not be used for any training or selection decision.
 
+## Model size and inference time
+
+```bash
+python -m fruitcls.benchmark
+```
+
+Measures the checkpoint size and the forward-pass time of the final RGB reference model of each architecture on CPU and
+MPS, batch 1 and 32, with random inputs (no data). Median of 50 timed passes after 10 warm-up passes, Apple M2 / 16 GB,
+on AC power. Results in `reports/benchmark/`; protocol and discussion in [docs/benchmark.md](docs/benchmark.md).
+
+| Model | Input | Parameters | Checkpoint (MB) | CPU, batch 1 (ms/image) | MPS, batch 1 (ms/image) | MPS, batch 32 (images/s) |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline CNN | 100 px | 243,764 | 0.98 | 1.39 | 2.08 | 2,231 |
+| Compact Residual CNN | 100 px | 270,740 | 1.11 | 4.64 | 1.85 | 1,334 |
+| MobileNetV2 | 224 px | 2,249,492 | 9.22 | 24.17 | 5.94 | 465 |
+| EfficientNetB0 | 224 px | 4,033,168 | 16.39 | 116.27 | 6.33 | 291 |
+| ResNet50 | 224 px | 23,549,012 | 94.49 | 31.00 | 12.17 | 130 |
+
 ## Reports and figures
 
 These commands do not train or evaluate any model. They read the saved run outputs under `results/`
@@ -144,7 +212,7 @@ Part of the documentation is written in Turkish.
 
 | File | Contents |
 |---|---|
-| [docs/project_plan.md](docs/project_plan.md) | Agreed decisions, experiment design, task allocation, roadmap |
+| [docs/project_plan.md](docs/project_plan.md) | Agreed decisions, experiment design, roadmap |
 | [docs/dataset_decisions.md](docs/dataset_decisions.md) | Dataset decisions D1–D7, including the validation split and leakage limitations |
 | [docs/eda_report.md](docs/eda_report.md) | Exploratory data analysis |
 | [docs/interface.md](docs/interface.md) | Dataset, model, config, training and evaluation contract |
@@ -156,17 +224,34 @@ Part of the documentation is written in Turkish.
 | [docs/experiment_log.md](docs/experiment_log.md) | All training runs and validation results |
 | [docs/error_analysis.md](docs/error_analysis.md) | B6 similar-variety error analysis (validation) |
 | [docs/test_results.md](docs/test_results.md) | Official test results |
+| [docs/benchmark.md](docs/benchmark.md) | Model size and inference time |
 | [docs/contributions.md](docs/contributions.md) | Individual contributions |
+
+## Acknowledgements
+
+- **Dataset:** Fruits-360, 100×100 version, by Mihai Oltean (<https://github.com/fruits-360/fruits-360-100x100>,
+  commit `bed1c24`); H. Mureşan and M. Oltean, "Fruit recognition from images using deep learning", Acta Univ.
+  Sapientiae, Informatica 10(1), 2018. Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  The demo images in `demo/samples/` and the published weights are shared under the same license.
+- **Pretrained models:** torchvision `IMAGENET1K_V1` weights of MobileNetV2, EfficientNetB0 and ResNet50, pretrained
+  on ImageNet-1K (ILSVRC-2012). ImageNet-1K was collected from web images by 2012, while the Fruits-360 frames were
+  recorded by the dataset authors and first released in 2017, so overlap between the pretraining data and our
+  validation or test images is implausible. We did not search ImageNet for near-duplicates.
+- **Libraries:** PyTorch, torchvision, NumPy, pandas, scikit-learn, Matplotlib, Pillow, PyYAML and pytest
+  (`requirements.txt`). Apart from these libraries, no third-party code was reused.
 
 ## Structure
 
 ```
 configs/          class list, defaults and base experiment configs
 docs/             plans, dataset decisions, experiment log, error analysis, test results
-src/fruitcls/     package: download, EDA, split, data, transforms, models, training, evaluation, reports
+src/fruitcls/     package: download, EDA, split, data, transforms, models, training, evaluation, reports,
+                  weights download, demo prediction, benchmark
+demo/samples/     20 test images for the demo (CC BY-SA 4.0, see demo/samples/README.md)
 tests/            automated tests (data integrity, split leakage, transforms, models, training, evaluation, reports)
 data/             raw data (git-ignored)
 splits/           validation split (tracked, reproducible)
 reports/          figures (reports/figures), analysis tables (reports/error_analysis), EDA and split tables
-results/          run outputs, evaluations, experiment and test logs (checkpoints git-ignored)
+results/          run outputs, evaluations, experiment and test logs; checkpoints are git-ignored and published
+                  in the weights-v1 release (results/checkpoints.csv)
 ```
