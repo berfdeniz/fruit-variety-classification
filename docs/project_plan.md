@@ -66,7 +66,7 @@ Seeds: 3 for scratch models, 1 (seed 0) for pretrained models.
 
 ## 5. Team and contributions
 
-The four team members and what each of them did are listed in [docs/contributions.md](contributions.md).
+The five team members, the task allocation (one lead and one supporting member per activity) and each member's roles are listed in [docs/contributions.md](contributions.md).
 
 ## 6. Roadmap
 
