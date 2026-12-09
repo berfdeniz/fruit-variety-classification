@@ -72,6 +72,20 @@ for the pretrained ones), so the demo does not need the dataset.
 
 ## Demo
 
+### Interactive interface
+
+```bash
+python -m fruitcls.weights download --run e1sel_baseline_rgb_ce_s0
+streamlit run demo/app.py
+```
+
+The browser opens at <http://localhost:8501>. Pick one of the 20 sample images or upload a JPG/PNG, choose a saved
+checkpoint and an input condition (original, grayscale, 32 px or colour shift); every change runs a new prediction and
+shows the top 5 classes, the true class for sample images and the inference time. The interface calls the same
+functions as the command line below (`fruitcls.predict`). Usage statistics are switched off in `.streamlit/config.toml`.
+
+### Command line
+
 Predict the class of an unseen image with a saved model:
 
 ```bash
@@ -247,6 +261,7 @@ configs/          class list, defaults and base experiment configs
 docs/             plans, dataset decisions, experiment log, error analysis, test results
 src/fruitcls/     package: download, EDA, split, data, transforms, models, training, evaluation, reports,
                   weights download, demo prediction, benchmark
+demo/app.py       interactive Streamlit interface for the demo
 demo/samples/     20 test images for the demo (CC BY-SA 4.0, see demo/samples/README.md)
 tests/            automated tests (data integrity, split leakage, transforms, models, training, evaluation, reports)
 data/             raw data (git-ignored)
