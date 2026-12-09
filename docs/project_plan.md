@@ -51,7 +51,7 @@ partitions) and of possible distribution differences between validation and the 
 ## 4. Models and experiments
 
 Models: baseline CNN (scratch), compact residual CNN (scratch), MobileNetV2, EfficientNetB0, ResNet50
-(ImageNet weights, two-stage transfer learning). VGG16 and DenseNet121 excluded for compute reasons on Apple M2 / 16 GB.
+(ImageNet weights, two-stage transfer learning). VGG16 and DenseNet121 excluded for compute reasons on our Apple-silicon laptops (Apple M2 16 GB and Apple M3 Pro).
 
 Reference condition: RGB, native 100 px, no color augmentation. One factor changed at a time:
 
