@@ -240,7 +240,7 @@ Part of the documentation is written in Turkish.
 | [docs/error_analysis.md](docs/error_analysis.md) | B6 similar-variety error analysis (validation) |
 | [docs/test_results.md](docs/test_results.md) | Official test results |
 | [docs/benchmark.md](docs/benchmark.md) | Model size and inference time |
-| [docs/contributions.md](docs/contributions.md) | Individual contributions |
+| [docs/contributions.md](docs/contributions.md) | Task allocation and individual contributions |
 
 ## Acknowledgements
 
