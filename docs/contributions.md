@@ -10,14 +10,14 @@ Ekip beş kişiden oluşur. Görev dağılımını ekip belirledi: her etkinlik 
 | Deneyler | E1–E4: mimari ve loss fonksiyonu, grayscale, düşük çözünürlük, renk augmentation | Selin Orhun | Fazıl Berk İşkar |
 | Değerlendirme | Resmî test değerlendirmesi, hata analizi, model boyutu ve çıkarım süresi | Fazıl Berk İşkar | Emre Edremit |
 | Raporlama | Rapor, dokümantasyon, model ağırlıklarının yayınlanması | Emre Edremit | Aylin Çetinçay |
-| Sunum | Slaytlar ve canlı demo | Berfin Deniz Doğan | Selin Orhun |
+| Sunum | Slaytlar ve canlı demo | Selin Orhun | Berfin Deniz Doğan |
 
 ## Kişi bazlı özet
 
 | Üye | Lead | Supporting member |
 |---|---|---|
-| Berfin Deniz Doğan | Veri hazırlama; Sunum | – |
+| Berfin Deniz Doğan | Veri hazırlama | Sunum |
 | Aylin Çetinçay | Model geliştirme | Veri hazırlama; Raporlama |
-| Selin Orhun | Deneyler | Model geliştirme; Sunum |
+| Selin Orhun | Deneyler; Sunum | Model geliştirme |
 | Emre Edremit | Raporlama | Değerlendirme |
 | Fazıl Berk İşkar | Değerlendirme | Deneyler |
