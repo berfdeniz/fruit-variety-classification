@@ -1,14 +1,17 @@
+import csv
+import random
 import time
 import warnings
 from pathlib import Path
 
 import streamlit as st
 
-from fruitcls.config import PROJECT_ROOT
+from fruitcls.config import PROJECT_ROOT, load_dataset_config
 from fruitcls.predict import load_run, predict, read_image, top_k
 from fruitcls.weights import CHECKPOINT_FILE, RUNS_DIR, final_runs
 
 SAMPLES_DIR = PROJECT_ROOT / "demo" / "samples"
+SPLIT_CSV = PROJECT_ROOT / "splits" / "split.csv"
 DEFAULT_RUN = "e1sel_baseline_rgb_ce_s0"
 CONDITIONS = {
     "Original": None,
@@ -32,6 +35,25 @@ def get_run(run, condition):
     return load_run(RUNS_DIR / run, CONDITIONS[condition])
 
 
+@st.cache_data
+def test_images(data_root):
+    images = {}
+    with SPLIT_CSV.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            if row["split"] == "test":
+                images.setdefault(row["cls"], []).append((row["video"], int(row["idx"]), row["path"]))
+    root = Path(data_root)
+    if not all((root / path).is_file() for rows in images.values() for *_, path in rows):
+        return {}
+    return {name: sorted(rows) for name, rows in images.items()}
+
+
+def pick_random_test_image(images):
+    name = random.choice(sorted(images))
+    st.session_state.test_class = name
+    st.session_state.test_position = random.randint(1, len(images[name]))
+
+
 st.set_page_config(page_title="Fruit classifier demo", layout="wide")
 st.title("Fruit Variety Classification · live demo")
 st.caption("A saved CNN checkpoint classifies the image into one of 20 Fruits-360 classes. "
@@ -43,17 +65,36 @@ if not runs:
              f"python -m fruitcls.weights download --run {DEFAULT_RUN}")
     st.stop()
 
+data_root = load_dataset_config().local_dir
+tests = test_images(str(data_root))
+
 with st.sidebar:
     st.header("Model")
     run = st.selectbox("Checkpoint", runs, index=runs.index(DEFAULT_RUN) if DEFAULT_RUN in runs else 0)
     condition = st.radio("Input condition", list(CONDITIONS),
                          help="Applies an experimental condition to the image before the prediction.")
     st.header("Image")
-    source = st.radio("Source", ["Sample image", "Upload"], horizontal=True)
+    sources = ["Sample image", "Test set", "Upload"] if tests else ["Sample image", "Upload"]
+    source = st.radio("Source", sources, horizontal=True)
+    truth = None
     if source == "Sample image":
         samples = sorted(SAMPLES_DIR.glob("*.jpg"))
         chosen = st.selectbox("Sample (unmodified test image)", samples, format_func=class_label)
-        name, handle = chosen.name, chosen
+        name, handle, truth = chosen.name, chosen, class_label(chosen.name)
+        if not tests:
+            st.caption("Download the dataset (python -m fruitcls.download) to browse all 3,552 official test images.")
+    elif source == "Test set":
+        classes = sorted(tests)
+        st.session_state.setdefault("test_class", classes[0])
+        st.session_state.setdefault("test_position", 1)
+        st.button("Random test image", on_click=pick_random_test_image, args=(tests,), width="stretch")
+        truth = st.selectbox("Class", classes, key="test_class",
+                             on_change=lambda: st.session_state.update(test_position=1))
+        rows = tests[truth]
+        position = st.slider(f"Image (1–{len(rows)})", 1, len(rows), key="test_position")
+        video, frame, path = rows[position - 1]
+        name, handle = path, data_root / path
+        st.caption(f"Official test image: video {video}, frame {frame}")
     else:
         upload = st.file_uploader("JPG or PNG image", type=["jpg", "jpeg", "png"])
         name, handle = (upload.name, upload) if upload else (None, None)
@@ -70,7 +111,7 @@ start = time.perf_counter()
 probabilities = predict(loaded, [image])
 elapsed_ms = (time.perf_counter() - start) * 1000
 ranking = top_k(probabilities, loaded.class_names, TOP)[0]
-truth = class_label(name) if class_label(name) in loaded.class_names else None
+truth = truth if truth in loaded.class_names else None
 shown = loaded.display(image).permute(1, 2, 0).numpy()
 
 left, right = st.columns([1, 1.5], gap="large")
