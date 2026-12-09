@@ -79,9 +79,10 @@ python -m fruitcls.weights download --run e1sel_baseline_rgb_ce_s0
 streamlit run demo/app.py
 ```
 
-The browser opens at <http://localhost:8501>. Pick one of the 20 sample images or upload a JPG/PNG, choose a saved
+The browser opens at <http://localhost:8501>. Pick one of the 20 sample images, browse the 3,552 official test images
+(once the dataset has been downloaded with `python -m fruitcls.download`) or upload a JPG/PNG, choose a saved
 checkpoint and an input condition (original, grayscale, 32 px or colour shift); every change runs a new prediction and
-shows the top 5 classes, the true class for sample images and the inference time. The interface calls the same
+shows the top 5 classes, the true class for sample and test images and the inference time. The interface calls the same
 functions as the command line below (`fruitcls.predict`). Usage statistics are switched off in `.streamlit/config.toml`.
 
 ### Command line
