@@ -74,6 +74,16 @@ for the pretrained ones), so the demo does not need the dataset.
 
 ### Interactive interface
 
+One command from the project folder (creates `.venv` and installs the requirements if needed, downloads eight demo
+checkpoints from the `weights-v1` release, then opens the interface):
+
+```bash
+bash demo/run_app.sh
+```
+
+`ALL_WEIGHTS=1` downloads all 39 checkpoints, `WITH_TEST_SET=1` also downloads the dataset (about 180 MB) so that the
+official test images can be browsed, and `PORT=8502` changes the port. The same steps by hand:
+
 ```bash
 python -m fruitcls.weights download --run e1sel_baseline_rgb_ce_s0
 streamlit run demo/app.py
@@ -262,7 +272,7 @@ configs/          class list, defaults and base experiment configs
 docs/             plans, dataset decisions, experiment log, error analysis, test results
 src/fruitcls/     package: download, EDA, split, data, transforms, models, training, evaluation, reports,
                   weights download, demo prediction, benchmark
-demo/app.py       interactive Streamlit interface for the demo
+demo/app.py       interactive Streamlit interface for the demo; demo/run_app.sh starts it with one command
 demo/samples/     20 test images for the demo (CC BY-SA 4.0, see demo/samples/README.md)
 tests/            automated tests (data integrity, split leakage, transforms, models, training, evaluation, reports)
 data/             raw data (git-ignored)
