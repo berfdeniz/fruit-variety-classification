@@ -53,8 +53,8 @@ pip install -e .
 ```
 
 On Windows (PowerShell or Command Prompt) create and activate the environment with `py -3.11 -m venv .venv` and
-`.venv\Scripts\activate`; the `pip` and `python -m fruitcls...` commands are the same. `demo/run_app.sh` needs a bash
-shell (Git Bash or WSL); without one, use the two commands shown under *Interactive interface*.
+`.venv\Scripts\activate`; the `pip` and `python -m fruitcls...` commands are the same. `demo/run_app.sh` runs on macOS,
+Linux and WSL; in a plain Windows shell, use the two commands shown under *Interactive interface*.
 
 ## Model weights
 
