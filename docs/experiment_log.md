@@ -621,3 +621,32 @@ Sayılar `reports/error_analysis/pretrained_confusions.csv` ve `pretrained_per_c
 - Validation seti, her sınıf için train'deki aynı fiziksel meyvenin başka açılardan çekilmiş görüntülerinden oluşur (D5, D6) ve arka plan kontrollüdür. ImageNet ön eğitimi olsa da sonuçlar gerçek dünya görüntülerine genelleme iddiası taşımaz.
 - `e3_efficientnet_b0_res32_ce_s0` süre kaydı yaklaşık 15 dakikalık sistem uykusunu içerir (yukarıda).
 - Resmî test setinde değerlendirme yapılmadı. Test sonuçları bütün modeller ve checkpoint'ler sabitlendikten sonra her checkpoint için bir kez üretilecektir.
+
+
+## Transfer learning: ince ayar derinliği (2026-12-11)
+
+Amaç: workflow'un 8. adımındaki "önce omurgayı dondur, sonra seçili son blokları küçük öğrenme oranıyla çöz" önerisini
+tam ince ayarla karşılaştırmak. Koşuları A yürüttü (`run_by: A`). Altı koşu (`tl_late_<model>_<renk>_ce_s0`), karşılık
+gelen `e2_<model>_<renk>_ce_s0` koşusuyla ad ve `train.finetune: late` dışında aynı config'i kullanır (config'ler
+karşılaştırılarak doğrulandı). Faz 1 aynıdır ve iki varyantta da aynı sonuçları verdi. Faz 2'de yalnızca omurganın son
+aşaması ve baş eğitilir: MobileNetV2 `features[17:]` (886.080 parametre, omurganın %40'ı), EfficientNetB0
+`features[7:]` (1.129.392, %28), ResNet50 `layer4` (14.964.736, %64). Dondurulmuş katmanlar `eval` modunda kalır,
+BatchNorm istatistikleri değişmez (otomatik test). Karşılaştırma yalnızca validation'da yapıldı; final modeller
+(`e2_*`, tam ince ayar) ve resmî test sonuçları bu deneyden önce sabitlenmişti ve değiştirilmedi.
+
+| Model | Renk | Faz 1 sonu val macro-F1 | NLL | Son aşama: val macro-F1 | NLL | Epoch (seçilen / koşulan) | Tüm ağ: val macro-F1 | NLL | Epoch | Eğitilen parametre (son aşama) | Faz 2 epoch süresi, s (son aşama / tüm ağ, medyan) | Süre (dk, son aşama) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| MobileNetV2 | RGB | 0,9713 | 0,0704 | 0,9959 | 0,0114 | 8 / 12 | 1,0000 | 0,0002 | 12 / 14 | 911.700 | 35,8 / 114,2 | 7,0 |
+| MobileNetV2 | gri | 0,9803 | 0,1133 | 0,9942 | 0,0218 | 8 / 13 | 0,9833 | 0,0521 | 5 / 10 | 911.700 | 36,4 / 113,7 | 7,8 |
+| EfficientNetB0 | RGB | 0,9913 | 0,0469 | 0,9913 \* | 0,0469 | 3 / 8 | 1,0000 | 0,0003 | 12 / 15 | 1.155.012 | 50,0 / 157,6 | 6,5 |
+| EfficientNetB0 | gri | 0,9477 | 0,1722 | 0,9725 | 0,1043 | 10 / 15 | 0,9912 | 0,0179 | 12 / 17 | 1.155.012 | 49,5 / 165,2 | 12,2 |
+| ResNet50 | RGB | 0,9834 | 0,0606 | 1,0000 | 0,0001 | 12 / 13 | 1,0000 | 0,0002 | 5 / 9 | 15.005.716 | 129,9 / 313,0 | 26,6 |
+| ResNet50 | gri | 0,9552 | 0,1644 | 0,9724 | 0,1227 | 10 / 15 | 1,0000 | 0,0002 | 14 / 15 | 15.005.716 | 135,9 / 311,0 | 32,4 |
+
+\* Faz 2'deki hiçbir epoch faz 1 checkpoint'ini geçemedi; seçilen checkpoint faz 1'den.
+
+- Son aşamayı çözmek, altı koşunun beşinde dondurulmuş omurgaya göre val macro-F1'i artırdı (EfficientNetB0 RGB hariç).
+- Tüm ağı çözmek dört koşuda daha yüksek val macro-F1 verdi, ResNet50 RGB'de eşit (1,0000; NLL 0,0001'e karşı 0,0002),
+  MobileNetV2 gri'de daha düşük (0,9833'e karşı 0,9942). En büyük fark gri girdide EfficientNetB0 ve ResNet50'de.
+- Son aşama eğitimi epoch başına MobileNetV2 ve EfficientNetB0'da yaklaşık 3, ResNet50'de yaklaşık 2,4 kat daha hızlı.
+- Tek seed olduğu için farklar kesin değildir; validation'da final modellerdeki tam ince ayar tercihini destekler.

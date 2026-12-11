@@ -52,6 +52,10 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
+On Windows (PowerShell or Command Prompt) create and activate the environment with `py -3.11 -m venv .venv` and
+`.venv\Scripts\activate`; the `pip` and `python -m fruitcls...` commands are the same. `demo/run_app.sh` needs a bash
+shell (Git Bash or WSL); without one, use the two commands shown under *Interactive interface*.
+
 ## Model weights
 
 The checkpoints of the 39 final models (the ones evaluated on the official test set) are published as assets of the
@@ -168,7 +172,9 @@ python -m fruitcls.train --config configs/experiments/e1_<model>.yaml --set name
 `configs/defaults.yaml`; the dataset/model contract, config keys and outputs are described in
 [docs/interface.md](docs/interface.md). Each run writes its resolved `config.yaml`, `history.csv`, `metrics.json`,
 `curves.png` and `best.pt` (not tracked) to `results/runs/<name>/` and appends a row to `results/experiment_log.csv`.
-Training refuses to write into a run directory that already holds results.
+Training refuses to write into a run directory that already holds results. For the pretrained models,
+`--set train.finetune=late` unfreezes only the last stage of the backbone in phase 2 instead of the whole network
+(used for the fine-tuning depth comparison, `tl_late_*` runs).
 
 The exact names, seeds and overrides of every experiment are listed in [docs/e2_e3_plan.md](docs/e2_e3_plan.md),
 [docs/pretrained_models.md](docs/pretrained_models.md), [docs/e4_color_augmentation.md](docs/e4_color_augmentation.md)

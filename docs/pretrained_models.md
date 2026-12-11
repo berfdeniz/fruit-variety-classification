@@ -78,6 +78,15 @@ ImageNet ağırlıklarını bozmasını önlemektir.
 **Faz 2.** `requires_grad` geri açılır, bütün model `train` modunda eğitilir ve yeni bir AdamW oluşturulur (faz 1'in
 Adam momentleri taşınmaz).
 
+**Faz 2, yalnızca son blok (`train.finetune: late`).** Varsayılan `full` yukarıdaki gibi bütün modeli eğitir. `late`
+seçilirse faz 2'de yalnızca omurganın son aşaması ve baş eğitilir: MobileNetV2'de `features[17:]` (son inverted
+residual blok ve son 1×1 konvolüsyon, 886.080 parametre), EfficientNetB0'da `features[7:]` (son MBConv aşaması ve son
+konvolüsyon, 1.129.392), ResNet50'de `layer4` (14.964.736). Omurganın geri kalanı `requires_grad=False` ve `eval`
+modunda kalır, yani BatchNorm istatistikleri değişmez; son blok `train` modunda çalışır. Faz adı `history.csv`'de
+`late` olarak yazılır, öğrenme oranı, scheduler, checkpoint kuralı ve erken durdurma `full` ile aynıdır. Bu seçenek
+yalnızca workflow'un 8. adımındaki "dondurulmuş omurga / kısmi ince ayar / tam ince ayar" karşılaştırması için
+kullanıldı (`tl_late_*` koşuları, yalnızca validation; deney günlüğünde "Transfer learning: ince ayar derinliği").
+
 **Checkpoint seçimi.** Kural değişmez: val macro-F1; fark 0,001'den küçükse sınıf dengeli val NLL; sonra erken epoch.
 Kural iki fazın bütün epoch'larına uygulanır; `best.pt` faz 1'den de gelebilir. Epoch numaraları kesintisizdir
 (1–3 `frozen`, 4–18 `full`).

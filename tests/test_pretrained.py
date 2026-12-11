@@ -11,9 +11,9 @@ from torchvision import models
 from fruitcls.config import PROJECT_ROOT
 from fruitcls.evaluate import evaluate
 from fruitcls.models import pretrained
-from fruitcls.models.pretrained import TransferModel, resolve_weights
+from fruitcls.models.pretrained import TransferModel, late_blocks, resolve_weights
 from fruitcls.train import (build_optimizer, is_better_checkpoint, load_config, run_epoch, set_backbone_frozen,
-                            set_seed, train, training_phases)
+                            set_phase_trainable, set_seed, train, training_phases)
 from test_train_eval import BUILDERS, make_cfg
 
 ARCHS = {
@@ -21,6 +21,7 @@ ARCHS = {
     "efficientnet_b0": (models.efficientnet_b0, models.EfficientNet_B0_Weights, "classifier", 1280, 4_033_168),
     "resnet50": (models.resnet50, models.ResNet50_Weights, "fc", 2048, 23_549_012),
 }
+LATE_PARAMS = {"mobilenet_v2": 886_080, "efficientnet_b0": 1_129_392, "resnet50": 14_964_736}
 CPU = torch.device("cpu")
 OPTIMIZER_CFG = {"train": {"optimizer": "adamw", "lr": 1e-3, "weight_decay": 1e-4}}
 RECORDED_WEIGHTS = []
@@ -301,3 +302,78 @@ def test_evaluation_rebuilds_without_pretrained_weights(tmp_path):
     assert summary["macro_f1"] == pytest.approx(metrics["best_val_macro_f1"])
     assert summary["checkpoint_epoch"] == metrics["best_epoch"]
     assert pd.read_csv(tmp_path / "experiment_log.csv").pretrained[0] == "IMAGENET1K_V1"
+
+
+def bn_state(layers):
+    return [t.clone() for m in layers for t in (m.running_mean, m.running_var, m.num_batches_tracked)]
+
+
+@pytest.mark.parametrize("name", ARCHS)
+def test_late_blocks_are_the_last_stage_of_each_backbone(name):
+    model = build(name)
+    late = late_blocks(model)
+    assert sum(p.numel() for p in late.parameters()) == LATE_PARAMS[name]
+    assert {id(p) for p in late.parameters()} < {id(p) for p in model.backbone.parameters()}
+
+
+@pytest.mark.parametrize("name", ARCHS)
+def test_late_phase_trains_only_the_late_blocks_and_the_head(name):
+    torch.manual_seed(0)
+    model = build(name)
+    frozen, active = set_phase_trainable(model, "late")
+    late_ids = {id(p) for p in active.parameters()}
+    early = [p for p in model.backbone.parameters() if id(p) not in late_ids]
+    optimizer = build_optimizer(OPTIMIZER_CFG, model, 1e-4)
+    optimized = {id(p) for group in optimizer.param_groups for p in group["params"]}
+    assert optimized == late_ids | {id(p) for p in model.head.parameters()}
+    late_bn = bn_layers(active)
+    early_bn = [m for m in bn_layers(model.backbone) if all(m is not x for x in late_bn)]
+    early_stats, late_stats = bn_state(early_bn), bn_state(late_bn)
+    early_before, late_before = snapshot(early), snapshot(active.parameters())
+    head_before = snapshot(model.head.parameters())
+    modes = {"early": [], "late": []}
+    handles = [m.register_forward_pre_hook(lambda mod, _: modes["early"].append(mod.training)) for m in early_bn]
+    handles += [m.register_forward_pre_hook(lambda mod, _: modes["late"].append(mod.training)) for m in late_bn]
+    run_epoch(model, batches(), nn.CrossEntropyLoss(), CPU, optimizer, frozen, active)
+    for handle in handles:
+        handle.remove()
+    assert modes["early"] and not any(modes["early"])
+    assert modes["late"] and all(modes["late"])
+    assert all_equal(bn_state(early_bn), early_stats)
+    assert not all_equal(bn_state(late_bn), late_stats)
+    assert all_equal(snapshot(early), early_before)
+    assert all(p.grad is None for p in early)
+    assert not all_equal(snapshot(active.parameters()), late_before)
+    assert not all_equal(snapshot(model.head.parameters()), head_before)
+
+
+def test_late_finetuning_run_keeps_early_layers_fixed(tmp_path, monkeypatch):
+    monkeypatch.setattr("fruitcls.train.late_blocks", lambda model: model.backbone[1:2])
+    cfg = two_phase_cfg(tmp_path, finetune="late")
+    set_seed(cfg["seed"])
+    initial = tiny_transfer(3)
+    run_dir, metrics = train(cfg)
+    history = pd.read_csv(run_dir / "history.csv")
+    assert history.phase.tolist() == ["frozen"] * 2 + ["late"] * 4
+    head_params = sum(p.numel() for p in initial.head.parameters())
+    late_params = sum(p.numel() for p in initial.backbone[1].parameters())
+    assert metrics["finetune"] == "late"
+    assert metrics["n_trainable_params_frozen"] == head_params
+    assert metrics["n_trainable_params"] == head_params + late_params
+    saved = torch.load(run_dir / "best.pt")["model_state"]
+    assert torch.equal(saved["backbone.0.weight"], initial.backbone[0].weight)
+    assert torch.equal(saved["backbone.0.bias"], initial.backbone[0].bias)
+    row = pd.read_csv(tmp_path / "experiment_log.csv").iloc[0]
+    assert row.scheduler == "frozen2@0.05+late+cosine"
+
+
+@pytest.mark.parametrize("overrides", [dict(finetune="partial"), dict(finetune="late", frozen_epochs=0)])
+def test_invalid_finetune_settings_are_rejected_before_the_run_starts(tmp_path, overrides):
+    with pytest.raises(ValueError, match="finetune"):
+        train(two_phase_cfg(tmp_path, **overrides))
+    assert not (tmp_path / "runs" / "tl").exists()
+
+
+def test_full_finetuning_stays_the_default():
+    cfg = load_config(overrides=dict(name="x", model=dict(builder="m:f")))
+    assert cfg["train"]["finetune"] == "full"
