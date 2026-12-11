@@ -23,6 +23,7 @@ from torch import nn
 from torch.utils.data import DataLoader
 
 from fruitcls.config import PROJECT_ROOT, load_dataset_config
+from fruitcls.models.pretrained import late_blocks
 
 DEFAULTS = PROJECT_ROOT / "configs" / "defaults.yaml"
 TRAINING_SPLITS = ("train", "val")
@@ -186,9 +187,17 @@ def build_scheduler(cfg, optimizer, epochs=None):
     raise ValueError(f"Unknown scheduler: {kind}")
 
 
+FINETUNE_MODES = ("full", "late")
+
+
 def training_phases(cfg):
     t = cfg["train"]
     frozen, full = t.get("frozen_epochs", 0), t["epochs"]
+    finetune = t.get("finetune", "full")
+    if finetune not in FINETUNE_MODES:
+        raise ValueError(f"train.finetune must be one of {FINETUNE_MODES}, got {finetune!r}")
+    if finetune == "late" and not frozen:
+        raise ValueError("train.finetune=late needs a frozen phase (train.frozen_epochs > 0)")
     for key, value in (("train.frozen_epochs", frozen), ("train.epochs", full)):
         if type(value) is not int or value < 0:
             raise ValueError(f"{key} must be a non-negative integer, got {value!r}")
@@ -200,7 +209,7 @@ def training_phases(cfg):
             raise ValueError("train.frozen_lr is required when train.frozen_epochs > 0")
         phases.append(("frozen", frozen, t["frozen_lr"]))
     if full:
-        phases.append(("full", full, t["lr"]))
+        phases.append((finetune, full, t["lr"]))
     return phases
 
 
@@ -217,10 +226,20 @@ def set_backbone_frozen(model, frozen):
     return backbone if frozen else None
 
 
+def set_phase_trainable(model, phase):
+    if phase != "late":
+        return set_backbone_frozen(model, phase == "frozen"), None
+    backbone = set_backbone_frozen(model, True)
+    late = late_blocks(model)
+    late.requires_grad_(True)
+    return backbone, late
+
+
 def schedule_label(cfg):
     t = cfg["train"]
     if t.get("frozen_epochs", 0):
-        return f"frozen{t['frozen_epochs']}@{t['frozen_lr']}+{t['scheduler']}"
+        late = "late+" if t.get("finetune", "full") == "late" else ""
+        return f"frozen{t['frozen_epochs']}@{t['frozen_lr']}+{late}{t['scheduler']}"
     return t["scheduler"]
 
 
@@ -229,11 +248,13 @@ def pretrained_label(cfg):
     return kwargs["weights"] if "weights" in kwargs else cfg["model"].get("pretrained")
 
 
-def run_epoch(model, loader, loss_fn, device, optimizer=None, frozen=None):
+def run_epoch(model, loader, loss_fn, device, optimizer=None, frozen=None, active=None):
     training = optimizer is not None
     model.train(training)
     if training and frozen is not None:
         frozen.eval()
+    if training and active is not None:
+        active.train()
     total, n = 0.0, 0
     targets, logits_all = [], []
     with torch.set_grad_enabled(training):
@@ -397,17 +418,17 @@ def train(cfg):
     epoch = 0
     start = time.time()
     for phase, phase_epochs, phase_lr in phases:
-        frozen = set_backbone_frozen(model, phase == "frozen") if two_phase else None
-        if frozen is not None:
+        frozen, active = set_phase_trainable(model, phase) if two_phase else (None, None)
+        if phase == "frozen":
             n_trainable_frozen = sum(p.numel() for p in model.parameters() if p.requires_grad)
         optimizer = build_optimizer(cfg, model, phase_lr)
-        scheduler = build_scheduler(cfg, optimizer, phase_epochs) if phase == "full" else None
+        scheduler = build_scheduler(cfg, optimizer, phase_epochs) if phase != "frozen" else None
         since_best = 0
         for _ in range(phase_epochs):
             epoch += 1
             t0 = time.time()
             lr = optimizer.param_groups[0]["lr"]
-            tr_loss, tr_y, tr_p, _ = run_epoch(model, train_loader, loss_fn, device, optimizer, frozen)
+            tr_loss, tr_y, tr_p, _ = run_epoch(model, train_loader, loss_fn, device, optimizer, frozen, active)
             va_loss, va_y, va_p, va_logits = run_epoch(model, val_loader, loss_fn, device)
             va_nll = class_balanced_nll(va_y, va_logits, cfg["num_classes"])
             if scheduler:
@@ -430,7 +451,7 @@ def train(cfg):
                 since_best = 0
             else:
                 since_best += 1
-                if phase == "full" and since_best >= patience:
+                if phase != "frozen" and since_best >= patience:
                     break
     train_time = round(time.time() - start, 1)
 
@@ -447,6 +468,7 @@ def train(cfg):
         selection_rule=SELECTION_RULE, f1_tie_tolerance=F1_TIE_TOLERANCE, nll_min_delta=min_delta,
         epochs_run=len(history), stopped_early=len(history) < max_epochs,
         frozen_epochs=frozen_epochs, frozen_lr=tr_cfg.get("frozen_lr") if frozen_epochs else None,
+        finetune=tr_cfg.get("finetune", "full"),
         pretrained=pretrained_label(cfg), train_time_s=train_time, device=str(device),
         n_params=n_params, n_trainable_params=sum(p.numel() for p in model.parameters() if p.requires_grad),
         n_trainable_params_frozen=n_trainable_frozen, n_train=len(train_ds), n_val=len(val_ds),

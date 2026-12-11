@@ -1,0 +1,45 @@
+{
+  "run": "tl_late_efficientnet_b0_rgb_ce_s0",
+  "split": "val",
+  "tag": null,
+  "checkpoint_epoch": 3,
+  "n": 1599,
+  "accuracy": 0.9924953095684803,
+  "macro_f1": 0.9913171781977921,
+  "balanced_nll": 0.046867098480952635,
+  "nll_prob_eps": 1e-12,
+  "training_condition": {
+    "color": "rgb",
+    "resolution": 100,
+    "input_size": 224,
+    "color_shift": "none"
+  },
+  "evaluated_condition": {
+    "color": "rgb",
+    "resolution": 100,
+    "input_size": 224,
+    "color_shift": "none"
+  },
+  "cross_condition": false,
+  "overrides": {},
+  "normalization": {
+    "kind": "imagenet",
+    "stats_source": "training",
+    "diagnostic": false,
+    "stats_condition": {
+      "color": "rgb",
+      "resolution": 100,
+      "input_size": 224
+    },
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  }
+}
