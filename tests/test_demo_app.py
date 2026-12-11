@@ -87,3 +87,14 @@ def test_test_set_option_needs_the_dataset(monkeypatch, tmp_path):
     app = start()
     assert app.sidebar.radio[1].options == ["Sample image", "Upload"]
     assert any("python -m fruitcls.download" in caption.value for caption in app.sidebar.caption)
+
+
+def test_run_app_script_downloads_published_checkpoints():
+    import re
+
+    from fruitcls.weights import read_manifest
+
+    script = (PROJECT_ROOT / "demo" / "run_app.sh").read_text()
+    default_runs = re.search(r'RUNS="\$\{RUNS:-([^}]*)\}"', script).group(1).split()
+    assert default_runs and set(default_runs) <= set(read_manifest())
+    assert "e1sel_baseline_rgb_ce_s0" in default_runs
